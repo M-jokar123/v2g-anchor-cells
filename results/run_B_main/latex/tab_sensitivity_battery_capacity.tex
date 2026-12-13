@@ -1,0 +1,25 @@
+\begin{table}
+\caption{Sensitivity to stationary backup-battery capacity.}
+\label{tab:sensitivity_battery_capacity}
+\begin{tabular}{llrrrrrrrrr}
+\toprule
+setting & policy & n\_scenarios & mean\_mtr\_pct & ci95\_lo\_pct & ci95\_hi\_pct & p10\_mtr\_pct & cvar95\_loss\_pct & survival\_h & v2g\_kwh & migration\_pct \\
+\midrule
+battery\_scale=0.5; median\_autonomy\_h\_at\_nominal=1.17415 & independent & 136 & 33.836 & 29.966 & 37.876 & 7.465 & 94.332 & 1.440 & 0.000 & 0.000 \\
+battery\_scale=0.5; median\_autonomy\_h\_at\_nominal=1.17415 & static\_anchor & 136 & 51.075 & 47.714 & 54.270 & 27.044 & 76.816 & 1.654 & 19.672 & 4.714 \\
+battery\_scale=0.5; median\_autonomy\_h\_at\_nominal=1.17415 & lyapunov\_anchor & 136 & 55.245 & 51.723 & 59.262 & 29.755 & 73.986 & 1.802 & 20.890 & 4.007 \\
+battery\_scale=0.75; median\_autonomy\_h\_at\_nominal=1.76122 & independent & 136 & 49.621 & 44.456 & 54.932 & 11.618 & 90.880 & 1.987 & 0.000 & 0.000 \\
+battery\_scale=0.75; median\_autonomy\_h\_at\_nominal=1.76122 & static\_anchor & 136 & 63.817 & 59.581 & 67.563 & 32.642 & 71.133 & 2.252 & 20.730 & 3.512 \\
+battery\_scale=0.75; median\_autonomy\_h\_at\_nominal=1.76122 & lyapunov\_anchor & 136 & 66.162 & 62.195 & 70.618 & 34.664 & 69.073 & 2.360 & 21.487 & 3.167 \\
+battery\_scale=1; median\_autonomy\_h\_at\_nominal=2.34829 & independent & 136 & 59.049 & 53.402 & 64.565 & 15.828 & 87.547 & 2.369 & 0.000 & 0.000 \\
+battery\_scale=1; median\_autonomy\_h\_at\_nominal=2.34829 & static\_anchor & 136 & 71.355 & 66.986 & 75.071 & 36.515 & 66.742 & 2.689 & 21.349 & 3.168 \\
+battery\_scale=1; median\_autonomy\_h\_at\_nominal=2.34829 & lyapunov\_anchor & 136 & 73.685 & 69.749 & 78.461 & 39.290 & 64.645 & 2.785 & 21.824 & 2.682 \\
+battery\_scale=1.25; median\_autonomy\_h\_at\_nominal=2.93537 & independent & 136 & 65.280 & 59.747 & 70.729 & 19.980 & 84.183 & 2.699 & 0.000 & 0.000 \\
+battery\_scale=1.25; median\_autonomy\_h\_at\_nominal=2.93537 & static\_anchor & 136 & 76.176 & 72.135 & 79.778 & 40.886 & 62.817 & 3.020 & 21.661 & 2.866 \\
+battery\_scale=1.25; median\_autonomy\_h\_at\_nominal=2.93537 & lyapunov\_anchor & 136 & 78.280 & 74.420 & 82.687 & 43.851 & 60.387 & 3.134 & 22.016 & 2.342 \\
+battery\_scale=1.5; median\_autonomy\_h\_at\_nominal=3.52244 & independent & 136 & 69.915 & 64.114 & 75.276 & 24.038 & 80.758 & 2.963 & 0.000 & 0.000 \\
+battery\_scale=1.5; median\_autonomy\_h\_at\_nominal=3.52244 & static\_anchor & 136 & 79.686 & 75.752 & 83.082 & 45.155 & 59.180 & 3.314 & 21.841 & 2.617 \\
+battery\_scale=1.5; median\_autonomy\_h\_at\_nominal=3.52244 & lyapunov\_anchor & 136 & 81.463 & 77.870 & 85.434 & 47.856 & 56.330 & 3.450 & 22.137 & 2.098 \\
+\bottomrule
+\end{tabular}
+\end{table}

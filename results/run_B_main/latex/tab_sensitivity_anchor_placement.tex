@@ -1,0 +1,42 @@
+\begin{table}
+\caption{Sensitivity to the placement of the three V2G anchors.}
+\label{tab:sensitivity_anchor_placement}
+\begin{tabular}{llrrrrrrrrr}
+\toprule
+setting & policy & n\_scenarios & mean\_mtr\_pct & ci95\_lo\_pct & ci95\_hi\_pct & p10\_mtr\_pct & cvar95\_loss\_pct & survival\_h & v2g\_kwh & migration\_pct \\
+\midrule
+placement=baseline; anchors=BS04,BS06,BS12 & independent & 136 & 59.049 & 53.402 & 64.565 & 15.828 & 87.547 & 2.369 & 0.000 & 0.000 \\
+placement=baseline; anchors=BS04,BS06,BS12 & local\_v2g\_only & 136 & 68.281 & 63.750 & 72.848 & 33.204 & 70.013 & 2.579 & 20.259 & 0.000 \\
+placement=baseline; anchors=BS04,BS06,BS12 & static\_anchor & 136 & 71.355 & 66.986 & 75.071 & 36.515 & 66.742 & 2.689 & 21.349 & 3.168 \\
+placement=baseline; anchors=BS04,BS06,BS12 & lyapunov\_anchor & 136 & 73.685 & 69.749 & 78.461 & 39.290 & 64.645 & 2.785 & 21.824 & 2.682 \\
+placement=most\_central; anchors=BS05,BS06,BS07 & independent & 136 & 59.049 & 53.402 & 64.565 & 15.828 & 87.547 & 2.369 & 0.000 & 0.000 \\
+placement=most\_central; anchors=BS05,BS06,BS07 & local\_v2g\_only & 136 & 69.378 & 64.964 & 73.834 & 34.400 & 69.767 & 2.643 & 22.410 & 0.000 \\
+placement=most\_central; anchors=BS05,BS06,BS07 & static\_anchor & 136 & 72.356 & 68.219 & 76.124 & 39.029 & 66.403 & 2.740 & 23.542 & 3.088 \\
+placement=most\_central; anchors=BS05,BS06,BS07 & lyapunov\_anchor & 136 & 74.665 & 70.914 & 79.286 & 41.269 & 64.103 & 2.851 & 24.103 & 2.575 \\
+placement=least\_central; anchors=BS01,BS03,BS04 & independent & 136 & 59.049 & 53.402 & 64.565 & 15.828 & 87.547 & 2.369 & 0.000 & 0.000 \\
+placement=least\_central; anchors=BS01,BS03,BS04 & local\_v2g\_only & 136 & 66.092 & 61.649 & 70.699 & 31.149 & 71.865 & 2.471 & 17.133 & 0.000 \\
+placement=least\_central; anchors=BS01,BS03,BS04 & static\_anchor & 136 & 69.074 & 64.692 & 73.070 & 35.223 & 68.529 & 2.574 & 18.175 & 3.065 \\
+placement=least\_central; anchors=BS01,BS03,BS04 & lyapunov\_anchor & 136 & 71.242 & 67.213 & 76.085 & 36.876 & 66.491 & 2.664 & 18.472 & 2.514 \\
+placement=random\_1; anchors=BS01,BS04,BS11 & independent & 136 & 59.049 & 53.402 & 64.565 & 15.828 & 87.547 & 2.369 & 0.000 & 0.000 \\
+placement=random\_1; anchors=BS01,BS04,BS11 & local\_v2g\_only & 136 & 66.107 & 61.624 & 70.714 & 31.003 & 72.485 & 2.468 & 17.215 & 0.000 \\
+placement=random\_1; anchors=BS01,BS04,BS11 & static\_anchor & 136 & 69.164 & 64.747 & 73.081 & 35.282 & 68.881 & 2.570 & 18.286 & 3.129 \\
+placement=random\_1; anchors=BS01,BS04,BS11 & lyapunov\_anchor & 136 & 71.147 & 67.150 & 75.967 & 37.330 & 67.017 & 2.664 & 18.553 & 2.458 \\
+placement=random\_2; anchors=BS02,BS05,BS10 & independent & 136 & 59.049 & 53.402 & 64.565 & 15.828 & 87.547 & 2.369 & 0.000 & 0.000 \\
+placement=random\_2; anchors=BS02,BS05,BS10 & local\_v2g\_only & 136 & 68.103 & 63.592 & 72.727 & 32.745 & 70.582 & 2.581 & 20.283 & 0.000 \\
+placement=random\_2; anchors=BS02,BS05,BS10 & static\_anchor & 136 & 71.515 & 67.114 & 75.240 & 36.431 & 66.858 & 2.694 & 21.461 & 3.498 \\
+placement=random\_2; anchors=BS02,BS05,BS10 & lyapunov\_anchor & 136 & 73.634 & 69.661 & 78.428 & 39.145 & 64.833 & 2.779 & 21.884 & 2.829 \\
+placement=random\_3; anchors=BS02,BS11,BS12 & independent & 136 & 59.049 & 53.402 & 64.565 & 15.828 & 87.547 & 2.369 & 0.000 & 0.000 \\
+placement=random\_3; anchors=BS02,BS11,BS12 & local\_v2g\_only & 136 & 66.506 & 62.024 & 71.159 & 30.555 & 72.419 & 2.483 & 18.317 & 0.000 \\
+placement=random\_3; anchors=BS02,BS11,BS12 & static\_anchor & 136 & 70.115 & 65.715 & 73.958 & 35.122 & 68.300 & 2.624 & 19.614 & 3.684 \\
+placement=random\_3; anchors=BS02,BS11,BS12 & lyapunov\_anchor & 136 & 71.883 & 67.783 & 76.587 & 37.198 & 66.656 & 2.691 & 19.821 & 2.805 \\
+placement=random\_4; anchors=BS04,BS05,BS12 & independent & 136 & 59.049 & 53.402 & 64.565 & 15.828 & 87.547 & 2.369 & 0.000 & 0.000 \\
+placement=random\_4; anchors=BS04,BS05,BS12 & local\_v2g\_only & 136 & 68.186 & 63.663 & 72.755 & 33.144 & 70.122 & 2.572 & 20.171 & 0.000 \\
+placement=random\_4; anchors=BS04,BS05,BS12 & static\_anchor & 136 & 71.277 & 66.905 & 74.995 & 36.429 & 66.813 & 2.685 & 21.256 & 3.188 \\
+placement=random\_4; anchors=BS04,BS05,BS12 & lyapunov\_anchor & 136 & 73.628 & 69.686 & 78.406 & 39.195 & 64.716 & 2.774 & 21.726 & 2.679 \\
+placement=random\_5; anchors=BS01,BS06,BS10 & independent & 136 & 59.049 & 53.402 & 64.565 & 15.828 & 87.547 & 2.369 & 0.000 & 0.000 \\
+placement=random\_5; anchors=BS01,BS06,BS10 & local\_v2g\_only & 136 & 67.921 & 63.365 & 72.524 & 32.639 & 70.430 & 2.566 & 19.608 & 0.000 \\
+placement=random\_5; anchors=BS01,BS06,BS10 & static\_anchor & 136 & 70.952 & 66.540 & 74.721 & 35.841 & 67.222 & 2.665 & 20.667 & 3.112 \\
+placement=random\_5; anchors=BS01,BS06,BS10 & lyapunov\_anchor & 136 & 73.215 & 69.217 & 77.993 & 38.674 & 65.118 & 2.761 & 21.114 & 2.615 \\
+\bottomrule
+\end{tabular}
+\end{table}

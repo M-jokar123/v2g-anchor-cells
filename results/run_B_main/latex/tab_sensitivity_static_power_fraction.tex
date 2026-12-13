@@ -1,0 +1,16 @@
+\begin{table}
+\caption{Sensitivity to the static share of base-station power.}
+\label{tab:sensitivity_static_power_fraction}
+\begin{tabular}{llrrrrrrrrr}
+\toprule
+setting & policy & n\_scenarios & mean\_mtr\_pct & ci95\_lo\_pct & ci95\_hi\_pct & p10\_mtr\_pct & cvar95\_loss\_pct & survival\_h & v2g\_kwh & migration\_pct \\
+\midrule
+P\_static\_frac=0.4 & independent & 136 & 62.559 & 57.105 & 67.986 & 18.367 & 85.125 & 2.527 & 0.000 & 0.000 \\
+P\_static\_frac=0.4 & lyapunov\_anchor & 136 & 75.906 & 72.032 & 80.523 & 41.790 & 62.218 & 2.975 & 20.789 & 2.537 \\
+P\_static\_frac=0.55 & independent & 136 & 59.049 & 53.402 & 64.565 & 15.828 & 87.547 & 2.369 & 0.000 & 0.000 \\
+P\_static\_frac=0.55 & lyapunov\_anchor & 136 & 73.685 & 69.749 & 78.461 & 39.290 & 64.645 & 2.785 & 21.824 & 2.682 \\
+P\_static\_frac=0.7 & independent & 136 & 55.644 & 50.184 & 61.307 & 13.886 & 89.195 & 2.246 & 0.000 & 0.000 \\
+P\_static\_frac=0.7 & lyapunov\_anchor & 136 & 71.526 & 67.613 & 76.291 & 37.122 & 66.546 & 2.639 & 22.792 & 2.848 \\
+\bottomrule
+\end{tabular}
+\end{table}

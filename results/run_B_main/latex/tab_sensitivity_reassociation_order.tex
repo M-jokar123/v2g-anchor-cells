@@ -1,0 +1,36 @@
+\begin{table}
+\caption{Sensitivity to the source processing order of greedy reassociation.}
+\label{tab:sensitivity_reassociation_order}
+\begin{tabular}{llrrrrrrrrr}
+\toprule
+setting & policy & n\_scenarios & mean\_mtr\_pct & ci95\_lo\_pct & ci95\_hi\_pct & p10\_mtr\_pct & cvar95\_loss\_pct & survival\_h & v2g\_kwh & migration\_pct \\
+\midrule
+reassoc\_source\_order=largest\_residual; reassoc\_order\_seed=0 & static\_anchor & 136 & 71.355 & 66.986 & 75.071 & 36.515 & 66.742 & 2.689 & 21.349 & 3.168 \\
+reassoc\_source\_order=smallest\_residual; reassoc\_order\_seed=0 & static\_anchor & 136 & 71.340 & 66.973 & 75.056 & 36.489 & 66.743 & 2.687 & 21.350 & 3.149 \\
+reassoc\_source\_order=index; reassoc\_order\_seed=0 & static\_anchor & 136 & 71.354 & 66.985 & 75.070 & 36.518 & 66.744 & 2.689 & 21.349 & 3.167 \\
+reassoc\_source\_order=random; reassoc\_order\_seed=1 & static\_anchor & 136 & 71.345 & 66.976 & 75.060 & 36.518 & 66.742 & 2.689 & 21.348 & 3.158 \\
+reassoc\_source\_order=random; reassoc\_order\_seed=2 & static\_anchor & 136 & 71.349 & 66.981 & 75.063 & 36.518 & 66.742 & 2.689 & 21.351 & 3.159 \\
+reassoc\_source\_order=random; reassoc\_order\_seed=3 & static\_anchor & 136 & 71.347 & 66.982 & 75.059 & 36.507 & 66.744 & 2.687 & 21.349 & 3.158 \\
+reassoc\_source\_order=random; reassoc\_order\_seed=4 & static\_anchor & 136 & 71.346 & 66.977 & 75.065 & 36.504 & 66.744 & 2.689 & 21.349 & 3.156 \\
+reassoc\_source\_order=random; reassoc\_order\_seed=5 & static\_anchor & 136 & 71.349 & 66.982 & 75.063 & 36.491 & 66.743 & 2.687 & 21.348 & 3.160 \\
+reassoc\_source\_order=random; reassoc\_order\_seed=6 & static\_anchor & 136 & 71.344 & 66.978 & 75.057 & 36.494 & 66.744 & 2.689 & 21.348 & 3.155 \\
+reassoc\_source\_order=random; reassoc\_order\_seed=7 & static\_anchor & 136 & 71.345 & 66.976 & 75.061 & 36.502 & 66.741 & 2.687 & 21.349 & 3.157 \\
+reassoc\_source\_order=random; reassoc\_order\_seed=8 & static\_anchor & 136 & 71.346 & 66.980 & 75.061 & 36.489 & 66.740 & 2.689 & 21.351 & 3.155 \\
+reassoc\_source\_order=random; reassoc\_order\_seed=9 & static\_anchor & 136 & 71.347 & 66.978 & 75.060 & 36.518 & 66.743 & 2.687 & 21.349 & 3.157 \\
+reassoc\_source\_order=random; reassoc\_order\_seed=10 & static\_anchor & 136 & 71.344 & 66.977 & 75.058 & 36.494 & 66.747 & 2.689 & 21.348 & 3.155 \\
+reassoc\_source\_order=largest\_residual; reassoc\_order\_seed=0 & lyapunov\_anchor & 136 & 73.685 & 69.749 & 78.461 & 39.290 & 64.645 & 2.785 & 21.824 & 2.682 \\
+reassoc\_source\_order=smallest\_residual; reassoc\_order\_seed=0 & lyapunov\_anchor & 136 & 73.676 & 69.741 & 78.448 & 39.285 & 64.650 & 2.783 & 21.822 & 2.670 \\
+reassoc\_source\_order=index; reassoc\_order\_seed=0 & lyapunov\_anchor & 136 & 73.684 & 69.749 & 78.461 & 39.285 & 64.645 & 2.785 & 21.824 & 2.682 \\
+reassoc\_source\_order=random; reassoc\_order\_seed=1 & lyapunov\_anchor & 136 & 73.682 & 69.746 & 78.456 & 39.290 & 64.647 & 2.785 & 21.823 & 2.678 \\
+reassoc\_source\_order=random; reassoc\_order\_seed=2 & lyapunov\_anchor & 136 & 73.681 & 69.744 & 78.456 & 39.290 & 64.645 & 2.783 & 21.823 & 2.677 \\
+reassoc\_source\_order=random; reassoc\_order\_seed=3 & lyapunov\_anchor & 136 & 73.682 & 69.747 & 78.456 & 39.285 & 64.649 & 2.785 & 21.823 & 2.678 \\
+reassoc\_source\_order=random; reassoc\_order\_seed=4 & lyapunov\_anchor & 136 & 73.680 & 69.746 & 78.455 & 39.290 & 64.650 & 2.785 & 21.823 & 2.676 \\
+reassoc\_source\_order=random; reassoc\_order\_seed=5 & lyapunov\_anchor & 136 & 73.681 & 69.745 & 78.455 & 39.290 & 64.647 & 2.785 & 21.823 & 2.676 \\
+reassoc\_source\_order=random; reassoc\_order\_seed=6 & lyapunov\_anchor & 136 & 73.681 & 69.747 & 78.456 & 39.290 & 64.650 & 2.783 & 21.823 & 2.676 \\
+reassoc\_source\_order=random; reassoc\_order\_seed=7 & lyapunov\_anchor & 136 & 73.679 & 69.743 & 78.453 & 39.285 & 64.646 & 2.785 & 21.823 & 2.675 \\
+reassoc\_source\_order=random; reassoc\_order\_seed=8 & lyapunov\_anchor & 136 & 73.679 & 69.742 & 78.454 & 39.285 & 64.645 & 2.783 & 21.822 & 2.675 \\
+reassoc\_source\_order=random; reassoc\_order\_seed=9 & lyapunov\_anchor & 136 & 73.680 & 69.745 & 78.454 & 39.290 & 64.645 & 2.783 & 21.823 & 2.677 \\
+reassoc\_source\_order=random; reassoc\_order\_seed=10 & lyapunov\_anchor & 136 & 73.680 & 69.745 & 78.454 & 39.290 & 64.646 & 2.783 & 21.823 & 2.676 \\
+\bottomrule
+\end{tabular}
+\end{table}

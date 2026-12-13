@@ -1,0 +1,20 @@
+\begin{table}
+\caption{Sensitivity to the receiver-score weights.}
+\label{tab:sensitivity_receiver_weights}
+\begin{tabular}{llrrrrrrrrr}
+\toprule
+setting & policy & n\_scenarios & mean\_mtr\_pct & ci95\_lo\_pct & ci95\_hi\_pct & p10\_mtr\_pct & cvar95\_loss\_pct & survival\_h & v2g\_kwh & migration\_pct \\
+\midrule
+weight\_set=baseline & lyapunov\_anchor & 136 & 73.685 & 69.749 & 78.461 & 39.290 & 64.645 & 2.785 & 21.824 & 2.682 \\
+weight\_set=equal & lyapunov\_anchor & 136 & 73.685 & 69.749 & 78.461 & 39.290 & 64.645 & 2.785 & 21.824 & 2.682 \\
+weight\_set=delivery\_only & lyapunov\_anchor & 136 & 73.685 & 69.749 & 78.461 & 39.290 & 64.645 & 2.785 & 21.823 & 2.682 \\
+weight\_set=delivery\_heavy & lyapunov\_anchor & 136 & 73.685 & 69.749 & 78.461 & 39.290 & 64.645 & 2.785 & 21.824 & 2.682 \\
+weight\_set=energy\_heavy & lyapunov\_anchor & 136 & 73.685 & 69.749 & 78.461 & 39.290 & 64.645 & 2.785 & 21.824 & 2.682 \\
+weight\_set=without\_alpha & lyapunov\_anchor & 136 & 73.685 & 69.749 & 78.461 & 39.290 & 64.645 & 2.785 & 21.824 & 2.682 \\
+weight\_set=without\_capacity & lyapunov\_anchor & 136 & 73.685 & 69.749 & 78.461 & 39.290 & 64.645 & 2.785 & 21.824 & 2.682 \\
+weight\_set=without\_ev & lyapunov\_anchor & 136 & 73.685 & 69.749 & 78.461 & 39.290 & 64.645 & 2.785 & 21.824 & 2.682 \\
+weight\_set=without\_battery & lyapunov\_anchor & 136 & 73.685 & 69.749 & 78.461 & 39.290 & 64.645 & 2.785 & 21.824 & 2.682 \\
+weight\_set=without\_queue & lyapunov\_anchor & 136 & 73.685 & 69.749 & 78.461 & 39.290 & 64.645 & 2.785 & 21.824 & 2.682 \\
+\bottomrule
+\end{tabular}
+\end{table}

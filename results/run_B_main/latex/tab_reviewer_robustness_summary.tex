@@ -1,0 +1,20 @@
+\begin{table}
+\caption{Reviewer robustness summary for traffic reconstruction, reassociation feasibility, and V2G availability.}
+\label{tab:reviewer_robustness_summary}
+\begin{tabular}{llrrrrr}
+\toprule
+dimension & variant & proposed\_hilf\_qos\_pct & gain\_vs\_independent\_pp & gain\_vs\_static\_anchor\_pp & proposed\_migration\_pct & proposed\_cvar95\_loss\_pct \\
+\midrule
+traffic\_reconstruction & narrow & 74.10 & 14.09 & 2.53 & 2.55 & 64.42 \\
+traffic\_reconstruction & baseline & 73.68 & 14.64 & 2.33 & 2.68 & 64.65 \\
+traffic\_reconstruction & wide & 73.56 & 14.68 & 2.33 & 2.69 & 64.70 \\
+reassociation\_feasibility & strict & 72.28 & 13.23 & 2.60 & 1.24 & 66.43 \\
+reassociation\_feasibility & baseline & 73.68 & 14.64 & 2.33 & 2.68 & 64.65 \\
+reassociation\_feasibility & lenient & 73.89 & 14.84 & 2.33 & 2.89 & 64.50 \\
+reassociation\_feasibility & pathloss\_proxy & 73.22 & 14.23 & 2.38 & 2.44 & 65.00 \\
+v2g\_model\_uncertainty & low\_flex & 71.53 & NaN & 2.69 & 2.17 & 69.87 \\
+v2g\_model\_uncertainty & baseline & 73.68 & NaN & 2.33 & 2.68 & 64.65 \\
+v2g\_model\_uncertainty & high\_flex & 74.67 & NaN & 2.02 & 2.93 & 60.94 \\
+\bottomrule
+\end{tabular}
+\end{table}

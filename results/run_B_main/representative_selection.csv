@@ -1,0 +1,2 @@
+scenario_id,scenario_index,start_hour,duration_h,is_hilf,is_stress_hilf,scenario_class,scenario_weight,selection_rule,proposed_mtr,stress_stratum_median_proposed_mtr
+OUT_0080,80,11.0,16.76692443809295,True,True,stress_hilf,0.0025,injected-stress Proposed MTR closest to stratum median,0.4103151492419276,0.4103387701029101

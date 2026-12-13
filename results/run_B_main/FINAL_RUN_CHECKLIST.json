@@ -1,0 +1,24 @@
+{
+  "version": "v2gran-4.4.0-revision1",
+  "technical_package_complete": true,
+  "blocking_failures": [],
+  "scientific_sanity_all_passed": true,
+  "required_sensitivities": [
+    "outage_start_window",
+    "outage_duration",
+    "outage_start_duration_grid",
+    "anchor_count",
+    "controller_V",
+    "controller_horizon",
+    "static_power_fraction",
+    "battery_capacity",
+    "traffic_reconstruction",
+    "v2g_participation",
+    "v2g_flexibility",
+    "reassociation_feasibility",
+    "baseline_thresholds",
+    "controller_ablation"
+  ],
+  "n_main_scenarios": 400,
+  "generated_utc": "2026-12-12T13:46:43.455670+00:00"
+}

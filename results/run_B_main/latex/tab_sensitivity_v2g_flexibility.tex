@@ -1,0 +1,19 @@
+\begin{table}
+\caption{Robustness to aggregate EV-flexibility assumptions.}
+\label{tab:sensitivity_v2g_flexibility}
+\begin{tabular}{llrrrrrrrrr}
+\toprule
+setting & policy & n\_scenarios & mean\_mtr\_pct & ci95\_lo\_pct & ci95\_hi\_pct & p10\_mtr\_pct & cvar95\_loss\_pct & survival\_h & v2g\_kwh & migration\_pct \\
+\midrule
+variant=low\_flex; ev\_arrival\_soc\_mean=0.52; ev\_required\_soc=0.45; ev\_demand\_conditioning=-0.65; ev\_overdispersion=0.55 & local\_v2g\_only & 136 & 66.564 & 62.042 & 71.462 & 30.685 & 74.502 & 2.545 & 16.262 & 0.000 \\
+variant=low\_flex; ev\_arrival\_soc\_mean=0.52; ev\_required\_soc=0.45; ev\_demand\_conditioning=-0.65; ev\_overdispersion=0.55 & static\_anchor & 136 & 68.842 & 64.175 & 72.931 & 32.302 & 72.094 & 2.639 & 16.908 & 2.403 \\
+variant=low\_flex; ev\_arrival\_soc\_mean=0.52; ev\_required\_soc=0.45; ev\_demand\_conditioning=-0.65; ev\_overdispersion=0.55 & lyapunov\_anchor & 136 & 71.531 & 67.375 & 76.640 & 34.850 & 69.866 & 2.752 & 17.409 & 2.166 \\
+variant=baseline; ev\_arrival\_soc\_mean=0.6; ev\_required\_soc=0.4; ev\_demand\_conditioning=-0.45; ev\_overdispersion=0.35 & local\_v2g\_only & 136 & 68.281 & 63.750 & 72.848 & 33.204 & 70.013 & 2.579 & 20.259 & 0.000 \\
+variant=baseline; ev\_arrival\_soc\_mean=0.6; ev\_required\_soc=0.4; ev\_demand\_conditioning=-0.45; ev\_overdispersion=0.35 & static\_anchor & 136 & 71.355 & 66.986 & 75.071 & 36.515 & 66.742 & 2.689 & 21.349 & 3.168 \\
+variant=baseline; ev\_arrival\_soc\_mean=0.6; ev\_required\_soc=0.4; ev\_demand\_conditioning=-0.45; ev\_overdispersion=0.35 & lyapunov\_anchor & 136 & 73.685 & 69.749 & 78.461 & 39.290 & 64.645 & 2.785 & 21.824 & 2.682 \\
+variant=high\_flex; ev\_arrival\_soc\_mean=0.68; ev\_required\_soc=0.35; ev\_demand\_conditioning=-0.25; ev\_overdispersion=0.2 & local\_v2g\_only & 136 & 69.136 & 64.845 & 73.549 & 36.190 & 67.560 & 2.593 & 22.062 & 0.000 \\
+variant=high\_flex; ev\_arrival\_soc\_mean=0.68; ev\_required\_soc=0.35; ev\_demand\_conditioning=-0.25; ev\_overdispersion=0.2 & static\_anchor & 136 & 72.650 & 68.592 & 76.412 & 40.453 & 62.924 & 2.728 & 23.381 & 3.597 \\
+variant=high\_flex; ev\_arrival\_soc\_mean=0.68; ev\_required\_soc=0.35; ev\_demand\_conditioning=-0.25; ev\_overdispersion=0.2 & lyapunov\_anchor & 136 & 74.672 & 70.977 & 79.259 & 42.376 & 60.943 & 2.803 & 23.719 & 2.934 \\
+\bottomrule
+\end{tabular}
+\end{table}

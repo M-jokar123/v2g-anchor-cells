@@ -1,0 +1,389 @@
+{
+  "version": "v2gran-4.4.0-revision1",
+  "config": {
+    "n_scenarios": 400,
+    "seed": 42,
+    "dt_h": 0.25,
+    "hilf_threshold_h": 1.5,
+    "hilf_probability": 0.03,
+    "lognormal_mu": -0.29,
+    "lognormal_sigma": 1.1,
+    "gpd_kappa": 0.18,
+    "gpd_sigma": 0.52,
+    "min_duration_h": 0.5,
+    "max_duration_h": 24.0,
+    "stress_fraction": 0.1,
+    "stress_dur_min_h": 8.0,
+    "stress_start_hours": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "initial_soc": 0.95,
+    "soc_min": 0.05,
+    "battery_scale": 1.0,
+    "eta_dis": 0.95,
+    "eta_v2g": 0.92,
+    "v2g_recharge_enabled": true,
+    "v2g_recharge_target_soc": 0.8,
+    "batt_charge_c_rate": 1.0,
+    "batt_discharge_c_rate": 1.0,
+    "theta_N": 0.55,
+    "theta_C1": 0.35,
+    "theta_C2": 0.2,
+    "theta_S": 0.08,
+    "anchor_relax": 1.0,
+    "capacity_margin": 1.25,
+    "interference_alpha": 0.18,
+    "interference_gamma": 1.85,
+    "max_load_ratio": 2.5,
+    "P_static_frac": 0.55,
+    "critical_slice_fraction": 1.0,
+    "traffic_fill_missing_from_reference": true,
+    "traffic_reference_bs": "BS01",
+    "traffic_measured_bs": "BS01",
+    "traffic_site_scale_min": 0.7,
+    "traffic_site_scale_max": 1.35,
+    "traffic_context_variation": 0.12,
+    "traffic_context_shape_strength": 0.55,
+    "ho_base": 0.97,
+    "ho_dist_decay": 0.001,
+    "ho_load_penalty": 0.04,
+    "emergency_reassoc_min_success": 0.25,
+    "emergency_reassoc_max_distance_m": 750.0,
+    "ev_overdispersion": 0.35,
+    "ev_penetration": 1.0,
+    "v2g_participation": 0.3,
+    "ev_battery_capacity_kwh": 40.0,
+    "ev_arrival_soc_mean": 0.6,
+    "ev_arrival_soc_std": 0.1,
+    "ev_required_soc": 0.4,
+    "ev_soc_floor": 0.05,
+    "ev_soc_ceiling": 0.95,
+    "ev_energy_per_vehicle_kwh": 8.0,
+    "ev_power_per_vehicle_kw": 3.3,
+    "ev_demand_conditioning": -0.45,
+    "milp_Cu": 100.0,
+    "milp_Cx": 1.0,
+    "milp_Cd": 2.0,
+    "milp_Cv": 0.5,
+    "milp_time_limit_s": 300.0,
+    "milp_mip_gap": 1e-06,
+    "milp_threads": 3,
+    "milp_output_flag": 0,
+    "milp_numeric_focus": 1,
+    "milp_seed": 42,
+    "milp_lexicographic": true,
+    "milp_horizon_cap_steps": 96,
+    "milp_cert_feas_tol": 1e-05,
+    "milp_cert_int_tol": 1e-05,
+    "strict_energy_feasibility": true,
+    "energy_feasibility_tol_kwh": 1e-08,
+    "gap_numerical_tol": 1e-05,
+    "synthetic_battery_autonomy_h": 1.6,
+    "milp_scale_traffic": true,
+    "lyap_V": 0.5,
+    "lyap_V_sweep": [
+      0.05,
+      0.1,
+      0.3,
+      0.5,
+      1.0,
+      2.0,
+      5.0
+    ],
+    "lyap_lambda_delta": 0.001,
+    "lyap_horizon": 4,
+    "lyap_budget_rule": "fixed_autonomy",
+    "lyap_residual_quantile": 0.8,
+    "lyap_budget_horizon_h": 6.0,
+    "lyap_prior_sample_size": 20000,
+    "lyap_prior_duration_scale": 1.0,
+    "rx_w_aji": 0.35,
+    "rx_w_cap": 0.25,
+    "rx_w_ev": 0.2,
+    "rx_w_soc": 0.1,
+    "rx_w_queue": 0.1,
+    "rx_ev_reference_kwh": 50.0,
+    "static_rx_w_aji": 0.7,
+    "static_rx_w_centrality": 0.3,
+    "reassoc_source_order": "largest_residual",
+    "reassoc_order_seed": 0,
+    "audit_tol": 1e-07,
+    "deg_alpha": 0.000203,
+    "deg_beta": 0.717,
+    "batt_replace_eur_kwh": 180.0,
+    "voll_eur_per_unit": 1.0,
+    "v2g_cost_eur_kwh": 0.3,
+    "mig_cost_eur_unit": 0.02,
+    "target_qos": 0.95,
+    "qos_critical": 0.8,
+    "qos_severe": 0.6,
+    "cvar_alpha": 0.95,
+    "n_bootstrap": 1000,
+    "ci_level": 0.95,
+    "export_pdf": true,
+    "export_png": true,
+    "heatmap_vmin": 0.0,
+    "heatmap_vmax": 100.0,
+    "representative_hilf_quantile": 0.75
+  },
+  "policies": [
+    {
+      "name": "independent",
+      "kind": "independent",
+      "description": "Battery only. No V2G, no migration (paper baseline)."
+    },
+    {
+      "name": "local_v2g_only",
+      "kind": "local_v2g",
+      "description": "Anchors use V2G for own demand only; no migration."
+    },
+    {
+      "name": "static_single_anchor",
+      "kind": "static_single",
+      "description": "Migration to one fixed topologically-central anchor."
+    },
+    {
+      "name": "static_anchor",
+      "kind": "static",
+      "description": "Migration to all anchors, fixed topology ranking."
+    },
+    {
+      "name": "myopic_anchor",
+      "kind": "myopic",
+      "description": "Same V2G and safeguarded reassociation as the proposal, but selects the best immediately feasible mode without inter-temporal energy pacing."
+    },
+    {
+      "name": "lyapunov_anchor",
+      "kind": "lyapunov",
+      "description": "Lyapunov drift-plus-penalty online controller (proposed)."
+    },
+    {
+      "name": "milp_clairvoyant",
+      "kind": "milp",
+      "description": "Per-scenario clairvoyant MILP benchmark; a result is a certified optimum only when status is Optimal and the full outage horizon is solved, otherwise it is a feasible incumbent."
+    }
+  ],
+  "data_dir": "data",
+  "physical_model": {
+    "outage": "WHOLE-CLUSTER: I_out(omega) = I (paper Eq. 25). Every BS loses grid power.",
+    "anchor_survival": "Anchors extend operation through local V2G load support and bounded opportunistic battery recharge.",
+    "primary_metric": "managed_traffic_ratio = served/demand over the whole cluster; qos is retained as a backward-compatible alias.",
+    "milp": "Per-scenario clairvoyant Gurobi MILP with actual load-dependent energy, exact fixed-point interference capacity, separate V2G load/recharge accounting, and a lexicographic service-first objective by default. Only Optimal full-horizon solves satisfying the residual tolerances are certified optima; every other MILP result is exported and plotted only as a feasible incumbent.",
+    "online_controller": "Distribution-free drift-plus-penalty controller with per-BS virtual energy queue. Prior-based residual-duration variants are exported only as sensitivity checks.",
+    "online_uses_realized_duration": false,
+    "online_decision_interval_h": 0.25,
+    "restoration_timing": "Online actions are chosen for a full control interval. Only physical dispatch and KPI integration are truncated when restoration occurs inside the final interval.",
+    "lyapunov_budget_rule": "fixed_autonomy",
+    "lyapunov_residual_quantile": 0.8,
+    "lyapunov_fixed_budget_horizon_h": 6.0,
+    "migration_model": "Residual demand from an offline source cell can be re-associated to active anchor cells only when distance and Aji*handover-success exceed the configured emergency-reassociation thresholds.",
+    "emergency_reassociation_min_success": 0.25,
+    "emergency_reassociation_max_distance_m": 750.0,
+    "receiver_score_weights": {
+      "Aji": 0.35,
+      "capacity": 0.25,
+      "EV": 0.2,
+      "SoC": 0.1,
+      "queue": 0.1
+    },
+    "receiver_score_normalisation": {
+      "battery": "(E_i - E_i_min)/(E_i_max - E_i_min), clipped to [0,1]",
+      "EV_reference_kWh": 50.0
+    },
+    "static_receiver_score_weights": {
+      "Aji": 0.7,
+      "topology_centrality": 0.3
+    },
+    "bs_power_model": "Two-component model: P(mode, rho) = f_s*P_static + f_d*eta*rho*P_max_dyn (Auer et al. EURASIP JWCN 2011 / EARTH project). P_static_frac=0.55 of P_nom is always-on hardware. f_s and f_d are controlled mode-reduction settings informed by the EARTH affine structure. Mode O = full shutdown (P=0). Conservation modes reduce dynamic part aggressively but static part partially remains.",
+    "bs_power_mode_factors": {
+      "N": {
+        "static_factor": 1.0,
+        "dynamic_factor": 1.0,
+        "capacity_factor": 1.0
+      },
+      "C1": {
+        "static_factor": 0.9,
+        "dynamic_factor": 0.6,
+        "capacity_factor": 0.75
+      },
+      "C2": {
+        "static_factor": 0.75,
+        "dynamic_factor": 0.3,
+        "capacity_factor": 0.5
+      },
+      "S": {
+        "static_factor": 0.5,
+        "dynamic_factor": 0.1,
+        "capacity_factor": 0.25
+      },
+      "O": {
+        "static_factor": 0.0,
+        "dynamic_factor": 0.0,
+        "capacity_factor": 0.0
+      }
+    }
+  },
+  "ev_model": {
+    "occupancy": "Hourly Negative-Binomial aggregate snapshots with explicit conditional mean lambda and variance lambda + dispersion*lambda^2.",
+    "demand_conditioning": "Deterministic exponential mean tilt, normalised separately per anchor to preserve the CSV expected 24-hour total; this is not a Gaussian copula. The configured coefficient is -0.45.",
+    "energy_continuity": "Aggregate remaining EV energy is carried between hours; only positive envelope increments are admitted as new-arrival energy.",
+    "penetration": 1.0,
+    "v2g_recharge_enabled": true,
+    "v2g_recharge_target_soc": 0.8
+  },
+  "traffic_model": {
+    "measured_input": "Per-BS traffic is used directly where available.",
+    "missing_profiles": "If only one/few BSs have measured traffic, missing BS profiles are reconstructed from the measured reference profile using deterministic site/context scaling and mean-preserving context-specific diurnal reshaping.",
+    "fill_missing_from_reference": true,
+    "reference_bs": "BS01",
+    "measured_bs_override": "BS01",
+    "site_scale_range": [
+      0.7,
+      1.35
+    ],
+    "context_variation": 0.12,
+    "context_shape_strength": 0.55,
+    "context_intensity_multipliers": {
+      "workplace": 1.12,
+      "mixed": 1.0,
+      "residential": 0.92
+    },
+    "context_template_parameters": {
+      "workplace": {
+        "baseline": 0.65,
+        "peaks": [
+          {
+            "amplitude": 0.75,
+            "centre_h": 13.0,
+            "width_h": 3.5
+          }
+        ]
+      },
+      "residential": {
+        "baseline": 0.65,
+        "peaks": [
+          {
+            "amplitude": 0.45,
+            "centre_h": 7.5,
+            "width_h": 2.4
+          },
+          {
+            "amplitude": 0.65,
+            "centre_h": 20.0,
+            "width_h": 3.0
+          }
+        ]
+      },
+      "mixed": {
+        "baseline": 0.85,
+        "peaks": [
+          {
+            "amplitude": 0.3,
+            "centre_h": 15.5,
+            "width_h": 5.0
+          }
+        ]
+      }
+    }
+  },
+  "outage_model": {
+    "distribution": "Lognormal body + GPD tail",
+    "median_h": 0.748,
+    "tail_mixture_weight_hilf_probability": 0.03,
+    "design_note": "The evaluation deliberately enriches the extended-outage subset and injects a separate long daytime stress stratum. The realised extended-outage fraction is an evaluation-design quantity and is not a field-incidence estimate.",
+    "realised_hilf_fraction_total": 0.34,
+    "realised_hilf_fraction_stress": 0.1,
+    "regular_start_hour_probabilities": [
+      0.015331544653123802,
+      0.013415101571483326,
+      0.01149865848984285,
+      0.01149865848984285,
+      0.013415101571483326,
+      0.017247987734764277,
+      0.0229973169796857,
+      0.03257953238788808,
+      0.0459946339593714,
+      0.05749329244921426,
+      0.06515906477577615,
+      0.07282483710233806,
+      0.07665772326561901,
+      0.08202376389421234,
+      0.07474128018397853,
+      0.0689919509390571,
+      0.06324262169413568,
+      0.05749329244921426,
+      0.04982752012265236,
+      0.04216174779609046,
+      0.03449597546952855,
+      0.02874664622460713,
+      0.0229973169796857,
+      0.019164430816404752
+    ],
+    "stress_start_hours": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ]
+  },
+  "runtime_environment": {
+    "python": "3.12.3 (tags/v3.12.3:f6650f9, Apr  9 2024, 14:05:25) [MSC v.1938 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "numpy": "2.2.6",
+    "pandas": "2.2.2",
+    "scipy": "1.13.1",
+    "matplotlib": "3.10.3",
+    "gurobi": "11.0.2",
+    "gurobi_threads_per_scenario": 3,
+    "nominal_milp_time_limit_s": 300.0,
+    "computational_environment_table": {
+      "Execution timestamp (UTC)": "2026-12-12T13:40:16+00:00",
+      "Operating system": "Windows-11-10.0.26300-SP0",
+      "CPU model": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+      "Physical CPU cores": "12",
+      "Logical CPU cores": "16",
+      "System memory": "31.71 GiB",
+      "Python": "3.12.3",
+      "NumPy": "2.2.6",
+      "pandas": "2.2.2",
+      "SciPy": "1.13.1",
+      "Matplotlib": "3.10.3",
+      "Gurobi": "11.0.2",
+      "Simulation workers": "15",
+      "MILP scenario workers": "4",
+      "Gurobi threads per scenario": "3",
+      "MILP time limit": "300.000 s per scenario",
+      "Control interval": "900.000 s",
+      "Scenario count": "400",
+      "Random seed": "42",
+      "Pipeline version": "v2gran-4.4.0-revision1"
+    }
+  },
+  "scenario_summary": {
+    "n": 400,
+    "n_hilf": 136,
+    "median_dur_h": 0.8838667995768008,
+    "p95_dur_h": 11.91583923195314
+  }
+}

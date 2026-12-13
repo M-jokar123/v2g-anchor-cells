@@ -1,0 +1,8 @@
+reason,n_scenarios,fraction_of_milp_scenarios,median_duration_h,p95_duration_h
+certified,326,0.815,0.6724386993197603,2.243415842817953
+solver_status_not_optimal,74,0.185,10.375978219856822,16.849479156500678
+horizon_not_full,0,0.0,,
+relative_gap_failed,74,0.185,10.375978219856822,16.849479156500678
+constraint_residual_failed,0,0.0,,
+bound_residual_failed,0,0.0,,
+integrality_residual_failed,0,0.0,,
