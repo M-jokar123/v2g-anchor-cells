@@ -1,0 +1,2 @@
+# keep input files byte-identical (checksums in data/SHA256SUMS.txt)
+*.csv -text

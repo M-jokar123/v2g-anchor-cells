@@ -1,0 +1,5 @@
+results_v2gran/
+test_run/
+__pycache__/
+*.pyc
+gurobi.log
