@@ -1,0 +1,6 @@
+mode,description,power_factor,capacity_factor,degradation_score
+N,Nominal: all modeled layers active,1.0,1.0,0.0
+C1,Conservation-1: high/capacity layer off,0.78,0.75,0.25
+C2,Conservation-2: reduced mid-band capacity,0.6,0.5,0.5
+S,Survival: low-band critical service only,0.42,0.25,0.8
+O,Off: no service,0.0,0.0,1.0

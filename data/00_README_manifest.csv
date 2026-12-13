@@ -1,0 +1,13 @@
+file,purpose
+01_bs_sites_1km_cluster.csv,"Main 12-BS site dataset: lat/lon, local x-y, anchor labels, radio layers, battery assumptions."
+02_distance_matrix.csv,Pairwise BS distance matrix in meters.
+03_transfer_feasibility_matrix.csv,Traffic migration feasibility A_ji for each ordered BS pair.
+04_bs_mode_parameters.csv,Radio operating modes: power/capacity/degradation factors.
+05_site9_reference_hourly_profile.csv,Measured Site 9 hourly reference traffic/power profile.
+06_site9_reference_by_band_timeseries.csv,Measured Site 9 band-level time series.
+07_bs_hourly_traffic_profiles.csv,Generated hourly traffic profiles for all 12 BSs.
+08_anchor_ev_availability_stochastic_scenarios.csv,"Monte Carlo stochastic EV availability scenarios for BS04, BS06, BS12."
+08b_anchor_ev_availability_stochastic_summary.csv,Hourly mean/median/percentile summary of stochastic EV availability.
+09_outage_scenario_skeleton.csv,"Initial blackout scenario grid: start hour, duration, affected scope."
+10_bs_inventory_table.csv,Compact BS inventory table for paper/table generation.
+11_anchor_summary_table.csv,Compact anchor summary table.
