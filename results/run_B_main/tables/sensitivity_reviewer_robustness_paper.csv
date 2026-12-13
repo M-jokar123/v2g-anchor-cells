@@ -1,0 +1,11 @@
+analysis,setting,policy,metric_source,n_scenarios,mean_mtr_pct,ci95_lo_pct,ci95_hi_pct,p10_mtr_pct,cvar95_loss_pct,survival_h,v2g_kwh,migration_pct
+reviewer_robustness,dimension=traffic_reconstruction; variant=narrow,all,proposed_hilf_qos_pct,,74.10457487725056,,,,,,,
+reviewer_robustness,dimension=traffic_reconstruction; variant=baseline,all,proposed_hilf_qos_pct,,73.68450262967556,,,,,,,
+reviewer_robustness,dimension=traffic_reconstruction; variant=wide,all,proposed_hilf_qos_pct,,73.5629603986028,,,,,,,
+reviewer_robustness,dimension=reassociation_feasibility; variant=strict,all,proposed_hilf_qos_pct,,72.28065456045515,,,,,,,
+reviewer_robustness,dimension=reassociation_feasibility; variant=baseline,all,proposed_hilf_qos_pct,,73.68450262967556,,,,,,,
+reviewer_robustness,dimension=reassociation_feasibility; variant=lenient,all,proposed_hilf_qos_pct,,73.88598322739124,,,,,,,
+reviewer_robustness,dimension=reassociation_feasibility; variant=pathloss_proxy,all,proposed_hilf_qos_pct,,73.21533629252576,,,,,,,
+reviewer_robustness,dimension=v2g_model_uncertainty; variant=low_flex,all,proposed_hilf_qos_pct,,71.53062944580671,,,,,,,
+reviewer_robustness,dimension=v2g_model_uncertainty; variant=baseline,all,proposed_hilf_qos_pct,,73.68450262967556,,,,,,,
+reviewer_robustness,dimension=v2g_model_uncertainty; variant=high_flex,all,proposed_hilf_qos_pct,,74.6716233418729,,,,,,,

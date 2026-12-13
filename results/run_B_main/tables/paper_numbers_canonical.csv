@@ -1,0 +1,132 @@
+metric,policy,value,unit,source_table,claim_scope
+"mean MTR, all scenarios",independent,85.88185599941912,%,policy_summary.csv,descriptive evaluated scenarios
+"mean MTR, extended outages",independent,59.04913973247511,%,policy_summary.csv,descriptive evaluated scenarios
+"empirical share MTR < 80%, all scenarios",independent,20.5,%,policy_summary.csv,descriptive evaluated scenarios
+"empirical share MTR < 80%, extended outages",independent,60.29411764705882,%,policy_summary.csv,descriptive evaluated scenarios
+"reassociated demand share, all scenarios",independent,0.0,%,policy_summary.csv,descriptive evaluated scenarios
+"reassociated traffic share, extended outages",independent,0.0,%,policy_summary.csv,descriptive evaluated scenarios
+"off-source recovered traffic share, extended outages",independent,0.0,%,policy_summary.csv,descriptive evaluated scenarios
+"V2G energy, extended outages",independent,0.0,kWh,policy_summary.csv,descriptive evaluated scenarios
+"radio-active designated anchors, extended outages",independent,1.996674290294581,count,policy_summary.csv,descriptive evaluated scenarios
+"time above 80% cumulative MTR, extended outages",independent,2.3685968753543247,h,policy_summary.csv,descriptive evaluated scenarios
+"unavailable/off non-anchor BSs, extended outages",independent,2.8669134584625398,count,policy_summary.csv,descriptive evaluated scenarios
+"mean worst-BS MTR, extended outages",independent,52.07408295274676,%,policy_summary.csv,descriptive evaluated scenarios
+"mean Jain fairness of per-BS MTR, extended outages",independent,0.9899853732307866,index,policy_summary.csv,descriptive evaluated scenarios
+"10th-percentile MTR, extended outages",independent,15.827663436758776,%,policy_summary.csv,descriptive evaluated scenarios
+"mean MTR, all scenarios",local_v2g_only,89.0728644323767,%,policy_summary.csv,descriptive evaluated scenarios
+"mean MTR, extended outages",local_v2g_only,68.2808207679624,%,policy_summary.csv,descriptive evaluated scenarios
+"empirical share MTR < 80%, all scenarios",local_v2g_only,17.75,%,policy_summary.csv,descriptive evaluated scenarios
+"empirical share MTR < 80%, extended outages",local_v2g_only,52.20588235294118,%,policy_summary.csv,descriptive evaluated scenarios
+"reassociated demand share, all scenarios",local_v2g_only,0.0,%,policy_summary.csv,descriptive evaluated scenarios
+"reassociated traffic share, extended outages",local_v2g_only,0.0,%,policy_summary.csv,descriptive evaluated scenarios
+"off-source recovered traffic share, extended outages",local_v2g_only,0.0,%,policy_summary.csv,descriptive evaluated scenarios
+"V2G energy, extended outages",local_v2g_only,20.25946387847353,kWh,policy_summary.csv,descriptive evaluated scenarios
+"radio-active designated anchors, extended outages",local_v2g_only,2.8605364137056934,count,policy_summary.csv,descriptive evaluated scenarios
+"time above 80% cumulative MTR, extended outages",local_v2g_only,2.578750171594208,h,policy_summary.csv,descriptive evaluated scenarios
+"unavailable/off non-anchor BSs, extended outages",local_v2g_only,2.8669134584625398,count,policy_summary.csv,descriptive evaluated scenarios
+"mean worst-BS MTR, extended outages",local_v2g_only,52.464652870283565,%,policy_summary.csv,descriptive evaluated scenarios
+"mean Jain fairness of per-BS MTR, extended outages",local_v2g_only,0.8473943330334147,index,policy_summary.csv,descriptive evaluated scenarios
+"10th-percentile MTR, extended outages",local_v2g_only,33.20442944867597,%,policy_summary.csv,descriptive evaluated scenarios
+"mean MTR, all scenarios",static_single_anchor,89.46266799375938,%,policy_summary.csv,descriptive evaluated scenarios
+"mean MTR, extended outages",static_single_anchor,69.32491746538005,%,policy_summary.csv,descriptive evaluated scenarios
+"empirical share MTR < 80%, all scenarios",static_single_anchor,17.5,%,policy_summary.csv,descriptive evaluated scenarios
+"empirical share MTR < 80%, extended outages",static_single_anchor,51.470588235294116,%,policy_summary.csv,descriptive evaluated scenarios
+"reassociated demand share, all scenarios",static_single_anchor,0.4013460699589136,%,policy_summary.csv,descriptive evaluated scenarios
+"reassociated traffic share, extended outages",static_single_anchor,1.0780452520536359,%,policy_summary.csv,descriptive evaluated scenarios
+"off-source recovered traffic share, extended outages",static_single_anchor,0.6862244648298069,%,policy_summary.csv,descriptive evaluated scenarios
+"V2G energy, extended outages",static_single_anchor,20.600850395916165,kWh,policy_summary.csv,descriptive evaluated scenarios
+"radio-active designated anchors, extended outages",static_single_anchor,2.859771869636591,count,policy_summary.csv,descriptive evaluated scenarios
+"time above 80% cumulative MTR, extended outages",static_single_anchor,2.625072919707216,h,policy_summary.csv,descriptive evaluated scenarios
+"unavailable/off non-anchor BSs, extended outages",static_single_anchor,2.8669134584625398,count,policy_summary.csv,descriptive evaluated scenarios
+"mean worst-BS MTR, extended outages",static_single_anchor,55.69881691621056,%,policy_summary.csv,descriptive evaluated scenarios
+"mean Jain fairness of per-BS MTR, extended outages",static_single_anchor,0.8600494604363821,index,policy_summary.csv,descriptive evaluated scenarios
+"10th-percentile MTR, extended outages",static_single_anchor,34.68495190297304,%,policy_summary.csv,descriptive evaluated scenarios
+"mean MTR, all scenarios",static_anchor,90.17918338119733,%,policy_summary.csv,descriptive evaluated scenarios
+"mean MTR, extended outages",static_anchor,71.35492809552746,%,policy_summary.csv,descriptive evaluated scenarios
+"empirical share MTR < 80%, all scenarios",static_anchor,17.0,%,policy_summary.csv,descriptive evaluated scenarios
+"empirical share MTR < 80%, extended outages",static_anchor,50.0,%,policy_summary.csv,descriptive evaluated scenarios
+"reassociated demand share, all scenarios",static_anchor,1.1381503563449908,%,policy_summary.csv,descriptive evaluated scenarios
+"reassociated traffic share, extended outages",static_anchor,3.1677291144013817,%,policy_summary.csv,descriptive evaluated scenarios
+"off-source recovered traffic share, extended outages",static_anchor,2.065966621320894,%,policy_summary.csv,descriptive evaluated scenarios
+"V2G energy, extended outages",static_anchor,21.349023331044524,kWh,policy_summary.csv,descriptive evaluated scenarios
+"radio-active designated anchors, extended outages",static_anchor,2.856787266874377,count,policy_summary.csv,descriptive evaluated scenarios
+"time above 80% cumulative MTR, extended outages",static_anchor,2.6889218714212455,h,policy_summary.csv,descriptive evaluated scenarios
+"unavailable/off non-anchor BSs, extended outages",static_anchor,2.8669134584625398,count,policy_summary.csv,descriptive evaluated scenarios
+"mean worst-BS MTR, extended outages",static_anchor,58.382643818262856,%,policy_summary.csv,descriptive evaluated scenarios
+"mean Jain fairness of per-BS MTR, extended outages",static_anchor,0.8824896527402517,index,policy_summary.csv,descriptive evaluated scenarios
+"10th-percentile MTR, extended outages",static_anchor,36.515296259132555,%,policy_summary.csv,descriptive evaluated scenarios
+"mean MTR, all scenarios",myopic_anchor,90.86710667577341,%,policy_summary.csv,descriptive evaluated scenarios
+"mean MTR, extended outages",myopic_anchor,73.13854904639238,%,policy_summary.csv,descriptive evaluated scenarios
+"empirical share MTR < 80%, all scenarios",myopic_anchor,16.75,%,policy_summary.csv,descriptive evaluated scenarios
+"empirical share MTR < 80%, extended outages",myopic_anchor,49.26470588235294,%,policy_summary.csv,descriptive evaluated scenarios
+"reassociated demand share, all scenarios",myopic_anchor,0.6262365321602905,%,policy_summary.csv,descriptive evaluated scenarios
+"reassociated traffic share, extended outages",myopic_anchor,1.841872153412619,%,policy_summary.csv,descriptive evaluated scenarios
+"off-source recovered traffic share, extended outages",myopic_anchor,1.7736955727210086,%,policy_summary.csv,descriptive evaluated scenarios
+"V2G energy, extended outages",myopic_anchor,19.54376245416319,kWh,policy_summary.csv,descriptive evaluated scenarios
+"radio-active designated anchors, extended outages",myopic_anchor,2.8181104320168857,count,policy_summary.csv,descriptive evaluated scenarios
+"time above 80% cumulative MTR, extended outages",myopic_anchor,2.7798070621089117,h,policy_summary.csv,descriptive evaluated scenarios
+"unavailable/off non-anchor BSs, extended outages",myopic_anchor,3.310574385592419,count,policy_summary.csv,descriptive evaluated scenarios
+"mean worst-BS MTR, extended outages",myopic_anchor,59.07678758500216,%,policy_summary.csv,descriptive evaluated scenarios
+"mean Jain fairness of per-BS MTR, extended outages",myopic_anchor,0.877747947562085,index,policy_summary.csv,descriptive evaluated scenarios
+"10th-percentile MTR, extended outages",myopic_anchor,38.388892282353794,%,policy_summary.csv,descriptive evaluated scenarios
+"mean MTR, all scenarios",lyapunov_anchor,91.052287796788,%,policy_summary.csv,descriptive evaluated scenarios
+"mean MTR, extended outages",lyapunov_anchor,73.68450262967556,%,policy_summary.csv,descriptive evaluated scenarios
+"empirical share MTR < 80%, all scenarios",lyapunov_anchor,16.25,%,policy_summary.csv,descriptive evaluated scenarios
+"empirical share MTR < 80%, extended outages",lyapunov_anchor,47.794117647058826,%,policy_summary.csv,descriptive evaluated scenarios
+"reassociated demand share, all scenarios",lyapunov_anchor,0.9126488181291155,%,policy_summary.csv,descriptive evaluated scenarios
+"reassociated traffic share, extended outages",lyapunov_anchor,2.6820378639544495,%,policy_summary.csv,descriptive evaluated scenarios
+"off-source recovered traffic share, extended outages",lyapunov_anchor,2.575387429843128,%,policy_summary.csv,descriptive evaluated scenarios
+"V2G energy, extended outages",lyapunov_anchor,21.82366282374062,kWh,policy_summary.csv,descriptive evaluated scenarios
+"radio-active designated anchors, extended outages",lyapunov_anchor,2.811008469814786,count,policy_summary.csv,descriptive evaluated scenarios
+"time above 80% cumulative MTR, extended outages",lyapunov_anchor,2.7848324844111763,h,policy_summary.csv,descriptive evaluated scenarios
+"unavailable/off non-anchor BSs, extended outages",lyapunov_anchor,3.3297935395861975,count,policy_summary.csv,descriptive evaluated scenarios
+"mean worst-BS MTR, extended outages",lyapunov_anchor,59.66911722910526,%,policy_summary.csv,descriptive evaluated scenarios
+"mean Jain fairness of per-BS MTR, extended outages",lyapunov_anchor,0.8864755179559064,index,policy_summary.csv,descriptive evaluated scenarios
+"10th-percentile MTR, extended outages",lyapunov_anchor,39.29028156195804,%,policy_summary.csv,descriptive evaluated scenarios
+"mean MTR, all scenarios",milp_clairvoyant,92.61654411817332,%,policy_summary.csv,feasible MILP incumbents across evaluated scenarios; not a certified-optimum claim
+"mean MTR, extended outages",milp_clairvoyant,78.28413442865688,%,policy_summary.csv,feasible MILP incumbents across evaluated scenarios; not a certified-optimum claim
+"empirical share MTR < 80%, all scenarios",milp_clairvoyant,15.0,%,policy_summary.csv,feasible MILP incumbents across evaluated scenarios; not a certified-optimum claim
+"empirical share MTR < 80%, extended outages",milp_clairvoyant,44.11764705882353,%,policy_summary.csv,feasible MILP incumbents across evaluated scenarios; not a certified-optimum claim
+"reassociated demand share, all scenarios",milp_clairvoyant,2.814503901996158,%,policy_summary.csv,feasible MILP incumbents across evaluated scenarios; not a certified-optimum claim
+"reassociated traffic share, extended outages",milp_clairvoyant,8.277952530041572,%,policy_summary.csv,feasible MILP incumbents across evaluated scenarios; not a certified-optimum claim
+"off-source recovered traffic share, extended outages",milp_clairvoyant,,%,policy_summary.csv,feasible MILP incumbents across evaluated scenarios; not a certified-optimum claim
+"V2G energy, extended outages",milp_clairvoyant,17.97747822017966,kWh,policy_summary.csv,feasible MILP incumbents across evaluated scenarios; not a certified-optimum claim
+"radio-active designated anchors, extended outages",milp_clairvoyant,2.8556261659744386,count,policy_summary.csv,feasible MILP incumbents across evaluated scenarios; not a certified-optimum claim
+"time above 80% cumulative MTR, extended outages",milp_clairvoyant,1.3565509687727697,h,policy_summary.csv,feasible MILP incumbents across evaluated scenarios; not a certified-optimum claim
+"unavailable/off non-anchor BSs, extended outages",milp_clairvoyant,,count,policy_summary.csv,feasible MILP incumbents across evaluated scenarios; not a certified-optimum claim
+"mean worst-BS MTR, extended outages",milp_clairvoyant,69.42574241672513,%,policy_summary.csv,feasible MILP incumbents across evaluated scenarios; not a certified-optimum claim
+"mean Jain fairness of per-BS MTR, extended outages",milp_clairvoyant,0.9702545151389657,index,policy_summary.csv,feasible MILP incumbents across evaluated scenarios; not a certified-optimum claim
+"10th-percentile MTR, extended outages",milp_clairvoyant,43.92815098738191,%,policy_summary.csv,feasible MILP incumbents across evaluated scenarios; not a certified-optimum claim
+mean gap to certified MILP optimum,independent,1.922097028907697,pp,optimality_gap.csv,certified Optimal full-horizon scenarios only
+mean relative gap to certified MILP optimum,independent,1.9327082777030344,%,optimality_gap.csv,certified Optimal full-horizon scenarios only
+share within 5 pp of certified MILP optimum,independent,87.11656441717791,%,optimality_gap.csv,certified Optimal full-horizon scenarios only
+share within 1 pp of certified MILP optimum,independent,76.07361963190185,%,optimality_gap.csv,certified Optimal full-horizon scenarios only
+certified MILP coverage,independent,81.5,%,optimality_gap.csv,certified Optimal full-horizon scenarios only
+mean gap to certified MILP optimum,local_v2g_only,1.3950066151297031,pp,optimality_gap.csv,certified Optimal full-horizon scenarios only
+mean relative gap to certified MILP optimum,local_v2g_only,1.4025574393426101,%,optimality_gap.csv,certified Optimal full-horizon scenarios only
+share within 5 pp of certified MILP optimum,local_v2g_only,89.2638036809816,%,optimality_gap.csv,certified Optimal full-horizon scenarios only
+share within 1 pp of certified MILP optimum,local_v2g_only,80.67484662576688,%,optimality_gap.csv,certified Optimal full-horizon scenarios only
+certified MILP coverage,local_v2g_only,81.5,%,optimality_gap.csv,certified Optimal full-horizon scenarios only
+mean gap to certified MILP optimum,static_single_anchor,1.2474753071921156,pp,optimality_gap.csv,certified Optimal full-horizon scenarios only
+mean relative gap to certified MILP optimum,static_single_anchor,1.254416490544495,%,optimality_gap.csv,certified Optimal full-horizon scenarios only
+share within 5 pp of certified MILP optimum,static_single_anchor,90.1840490797546,%,optimality_gap.csv,certified Optimal full-horizon scenarios only
+share within 1 pp of certified MILP optimum,static_single_anchor,81.59509202453987,%,optimality_gap.csv,certified Optimal full-horizon scenarios only
+certified MILP coverage,static_single_anchor,81.5,%,optimality_gap.csv,certified Optimal full-horizon scenarios only
+mean gap to certified MILP optimum,static_anchor,1.0118828528693926,pp,optimality_gap.csv,certified Optimal full-horizon scenarios only
+mean relative gap to certified MILP optimum,static_anchor,1.0178393085155093,%,optimality_gap.csv,certified Optimal full-horizon scenarios only
+share within 5 pp of certified MILP optimum,static_anchor,91.71779141104295,%,optimality_gap.csv,certified Optimal full-horizon scenarios only
+share within 1 pp of certified MILP optimum,static_anchor,83.43558282208589,%,optimality_gap.csv,certified Optimal full-horizon scenarios only
+certified MILP coverage,static_anchor,81.5,%,optimality_gap.csv,certified Optimal full-horizon scenarios only
+mean gap to certified MILP optimum,myopic_anchor,0.43540843935512996,pp,optimality_gap.csv,certified Optimal full-horizon scenarios only
+mean relative gap to certified MILP optimum,myopic_anchor,0.4397273976254555,%,optimality_gap.csv,certified Optimal full-horizon scenarios only
+share within 5 pp of certified MILP optimum,myopic_anchor,96.93251533742331,%,optimality_gap.csv,certified Optimal full-horizon scenarios only
+share within 1 pp of certified MILP optimum,myopic_anchor,91.71779141104295,%,optimality_gap.csv,certified Optimal full-horizon scenarios only
+certified MILP coverage,myopic_anchor,81.5,%,optimality_gap.csv,certified Optimal full-horizon scenarios only
+mean gap to certified MILP optimum,lyapunov_anchor,0.42612967313950334,pp,optimality_gap.csv,certified Optimal full-horizon scenarios only
+mean relative gap to certified MILP optimum,lyapunov_anchor,0.4303286988074669,%,optimality_gap.csv,certified Optimal full-horizon scenarios only
+share within 5 pp of certified MILP optimum,lyapunov_anchor,96.62576687116564,%,optimality_gap.csv,certified Optimal full-horizon scenarios only
+share within 1 pp of certified MILP optimum,lyapunov_anchor,92.02453987730061,%,optimality_gap.csv,certified Optimal full-horizon scenarios only
+certified MILP coverage,lyapunov_anchor,81.5,%,optimality_gap.csv,certified Optimal full-horizon scenarios only
+certified MILP scenario count,milp_clairvoyant,326.0,count,optimality_gap.csv,certified Optimal full-horizon scenarios only
+total MILP scenario count,milp_clairvoyant,400.0,count,optimality_gap.csv,all MILP attempts
+absolute-gap reduction vs battery-only,lyapunov_anchor,77.8299603646093,%,optimality_gap.csv,certified Optimal full-horizon scenarios only

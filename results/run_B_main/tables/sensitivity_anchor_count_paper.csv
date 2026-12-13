@@ -1,0 +1,7 @@
+analysis,setting,policy,metric_source,n_scenarios,mean_mtr_pct,ci95_lo_pct,ci95_hi_pct,p10_mtr_pct,cvar95_loss_pct,survival_h,v2g_kwh,migration_pct
+anchor_count,n_anchors=1; anchors=BS06,static_anchor,mean_mtr,136,64.19701529532287,59.1343621614552,69.8560604792877,24.304719346978608,,,,
+anchor_count,n_anchors=1; anchors=BS06,lyapunov_anchor,mean_mtr,136,66.78705551573681,61.216239693351625,71.58180308677166,25.378922463611687,,,,
+anchor_count,"n_anchors=2; anchors=BS06,BS12",static_anchor,mean_mtr,136,67.49349657192971,62.71141740416003,72.25346315505602,29.1450675840067,,,,
+anchor_count,"n_anchors=2; anchors=BS06,BS12",lyapunov_anchor,mean_mtr,136,69.94941122090569,65.31828591269279,75.24474509043509,30.79722578493749,,,,
+anchor_count,"n_anchors=3; anchors=BS06,BS12,BS04",static_anchor,mean_mtr,136,71.35492809552746,67.40071018942106,75.05634865581577,36.515296259132555,,,,
+anchor_count,"n_anchors=3; anchors=BS06,BS12,BS04",lyapunov_anchor,mean_mtr,136,73.68450262967556,69.40957876206555,77.75783817893462,39.29028156195804,,,,
