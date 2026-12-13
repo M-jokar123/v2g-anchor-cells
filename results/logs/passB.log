@@ -1,0 +1,415 @@
+
+##### PASS B: full revision run | outdir=results_v2gran\run_B_main | 2026-12-12T13:00:51
+Parallel settings: {'logical_cores': 16, 'physical_cores': 12, 'ram_gb': 31.7, 'jobs': 15, 'milp_jobs': 4, 'gurobi_threads': 3}
+========================================================================
+V2G RAN RESILIENCE PIPELINE  v2gran-4.4.0-revision1
+========================================================================
+Output dir : results_v2gran\run_B_main
+Previous generated outputs archived under: results_v2gran\run_B_main\_previous_runs\20261212T120051Z
+Data dir   : data  (REAL INPUT FILES)
+Set parameter Username
+Set parameter LicenseID to value 2846856
+Academic license - for non-commercial use only - expires 2027-07-20
+Policies   : ['independent', 'local_v2g_only', 'static_single_anchor', 'static_anchor', 'myopic_anchor', 'lyapunov_anchor', 'milp_clairvoyant']
+Scenarios  : 400  dt=0.25h  seed=42  jobs=15
+
+  Running unit tests ...
+    PASS T1 no-load capacity == nominal mode N
+    PASS T2 off mode capacity == 0
+    PASS T3 loaded capacity < nominal
+    PASS T3a usable battery fraction is zero at protected reserve
+    PASS T3b usable battery fraction is one at full charge
+    PASS T4 rainflow flat -> no cycles
+    PASS T5 capacity_fade monotone
+    PASS T6 EV sampling reproducible
+    PASS T7 independent -> zero migration
+    PASS T8 independent -> zero V2G
+    PASS T9 proposed MTR in [0,1]
+    PASS T10 MILP returns a certified solution
+    PASS T11 MILP >= lyapunov on identical scenario
+    PASS T12 larger V -> >= early service (Lyapunov tradeoff)
+    PASS T13 fixed-point capacity is feasible
+    PASS T14 offline source cell can migrate residual demand
+    PASS T15 strict pre-dispatch energy feasibility
+    PASS T16 static energy required even at zero traffic
+    PASS T17 slot endpoint follows slot start
+    PASS T18 active-anchor metric means radio-on anchors
+    PASS T19 proposed retains energy-limited partial service
+    PASS T20 SoC baseline retains energy-limited partial service
+    PASS T21 constant EV envelope is not replenished hourly
+    PASS T22 conditioned EV intensity preserves expected daily total
+    PASS T23 EV conditioning has the configured demand direction
+    PASS T24 online action is invariant to an unknown intra-slot endpoint
+    PASS T25 constraint audit: zero violations for every online policy
+    PASS T26 battery charge/discharge C-rate limits respected
+    PASS T27 random reassociation order is reproducible
+    PASS T28 anchor relocation keeps traffic and moves EV profiles
+
+  Tests: 30 passed, 0 failed.
+
+Scenarios  : 400 | extended=136 | injected-stress=40 | median_dur=0.88h
+Cluster    : 12 BSs | anchors=['BS04', 'BS06', 'BS12']
+
+------------------------------------------------------------------------
+CALIBRATION CHECK (foundational assumption on YOUR data):
+  median outage = 0.88h | p95 = 11.92h
+  extended-outage total = 34.0% (organic = 24.0%, stress = 10.0%)
+  median BS autonomy at nominal = 2.37h
+  battery capacity scale = 1.00
+  -> median survivable: True | extended outages overwhelm battery: True | extended subset covered: True
+  ==> CALIBRATION OK
+
+  Power model (Auer et al. 2011): P = P_static + eta*rho*P_dynamic
+  Sample BS 'BS01': P_max=1.43kW | P_static=0.79kW (55%) | P_dynamic_max=0.64kW (45%)
+  Mode N at rho=0: 0.79kW  Mode N at rho=1: 1.43kW  Mode S at rho=0: 0.39kW
+------------------------------------------------------------------------
+
+Simulating online policies: 2400 jobs ...
+    online 120/2400 (5%)
+    online 240/2400 (10%)
+    online 360/2400 (15%)
+    online 480/2400 (20%)
+    online 600/2400 (25%)
+    online 720/2400 (30%)
+    online 840/2400 (35%)
+    online 960/2400 (40%)
+    online 1080/2400 (45%)
+    online 1200/2400 (50%)
+    online 1320/2400 (55%)
+    online 1440/2400 (60%)
+    online 1560/2400 (65%)
+    online 1680/2400 (70%)
+    online 1800/2400 (75%)
+    online 1920/2400 (80%)
+    online 2040/2400 (85%)
+    online 2160/2400 (90%)
+    online 2280/2400 (95%)
+    online 2400/2400 (100%)
+Representative scenario: index=80
+
+Solving offline MILP benchmark: 400 scenarios with Gurobi (time limit 300.0s, MIPGap 1e-06) ...
+    MILP workers=4, Gurobi threads per solve=3
+    milp 20/400 (5%) [29 min]
+    milp 40/400 (10%) [54 min]
+    milp 60/400 (15%) [79 min]
+    milp 80/400 (20%) [96 min]
+    milp 100/400 (25%) [98 min]
+    milp 120/400 (30%) [98 min]
+    milp 140/400 (35%) [99 min]
+    milp 160/400 (40%) [99 min]
+    milp 180/400 (45%) [99 min]
+    milp 200/400 (50%) [99 min]
+    milp 220/400 (55%) [99 min]
+    milp 240/400 (60%) [99 min]
+    milp 260/400 (65%) [99 min]
+    milp 280/400 (70%) [99 min]
+    milp 300/400 (75%) [99 min]
+    milp 320/400 (80%) [99 min]
+    milp 340/400 (85%) [99 min]
+    milp 360/400 (90%) [99 min]
+    milp 380/400 (95%) [99 min]
+    milp 400/400 (100%) [99 min]
+
+Simulation wall-time: 5958.3s
+
+Aggregating ...
+  Results saved to results_v2gran\run_B_main
+
+Anchor-count sensitivity (136 extended-outage scenarios) ...
+    static_anchor      | 1 anchor(s): mean MTR=0.6420
+    lyapunov_anchor    | 1 anchor(s): mean MTR=0.6679
+    static_anchor      | 2 anchor(s): mean MTR=0.6749
+    lyapunov_anchor    | 2 anchor(s): mean MTR=0.6995
+    static_anchor      | 3 anchor(s): mean MTR=0.7135
+    lyapunov_anchor    | 3 anchor(s): mean MTR=0.7368
+
+Generating revised paper figures ...
+  main fig01_performance done
+  main fig02_optimality_gap done
+  main fig03_mechanism done
+  main fig04_severe_outage_gain done
+  supplementary figS01_recovery_fairness done
+  main fig05_temporal_operation done
+  supplementary figS03_extended_outage_mtr_envelope done
+  supplementary figS04_time_of_day done
+  supplementary figS05_sensitivity_heatmap done
+  supplementary figS06_incremental_gain_heatmap done
+  All figures saved to results_v2gran\run_B_main\figures
+
+Lyapunov V-sweep over [0.05, 0.1, 0.3, 0.5, 1.0, 2.0, 5.0] on 136 extended-outage scenarios ...
+    V=  0.05: loss=0.2706 early=0.948 surv=2.85h
+    V=  0.10: loss=0.2578 early=0.989 surv=2.83h
+    V=  0.30: loss=0.2625 early=0.985 surv=2.79h
+    V=  0.50: loss=0.2632 early=0.984 surv=2.78h
+    V=  1.00: loss=0.2634 early=0.984 surv=2.78h
+    V=  2.00: loss=0.2636 early=0.984 surv=2.78h
+    V=  5.00: loss=0.2638 early=0.984 surv=2.78h
+  V-sweep figure saved: figures/fig09_lyapunov_tradeoff
+
+Lyapunov online-horizon sensitivity over (2.0, 4.0, 6.0, 8.0, 12.0) h on 136 scenarios ...
+    horizon= 2.0h: extended-outage MTR=0.7182 | survival=2.61h | V2G=22.16 kWh
+    horizon= 4.0h: extended-outage MTR=0.7369 | survival=2.78h | V2G=21.88 kWh
+    horizon= 6.0h: extended-outage MTR=0.7368 | survival=2.78h | V2G=21.82 kWh
+    horizon= 8.0h: extended-outage MTR=0.7369 | survival=2.78h | V2G=21.80 kWh
+    horizon=12.0h: extended-outage MTR=0.7368 | survival=2.78h | V2G=21.79 kWh
+
+P_static_frac sensitivity over (0.4, 0.55, 0.7) ...
+    P_static=0.40 | independent: extended-outage MTR=0.6256
+    P_static=0.40 | lyapunov_anchor: extended-outage MTR=0.7591
+    P_static=0.55 | independent: extended-outage MTR=0.5905
+    P_static=0.55 | lyapunov_anchor: extended-outage MTR=0.7368
+    P_static=0.70 | independent: extended-outage MTR=0.5564
+    P_static=0.70 | lyapunov_anchor: extended-outage MTR=0.7153
+
+Battery-autonomy sensitivity over battery_scale=(0.5, 0.75, 1.0, 1.25, 1.5) ...
+    scale=0.50 | independent: extended-outage MTR=0.3384 | median autonomy=1.17h
+    scale=0.50 | static_anchor: extended-outage MTR=0.5108 | median autonomy=1.17h
+    scale=0.50 | lyapunov_anchor: extended-outage MTR=0.5525 | median autonomy=1.17h
+    scale=0.75 | independent: extended-outage MTR=0.4962 | median autonomy=1.76h
+    scale=0.75 | static_anchor: extended-outage MTR=0.6382 | median autonomy=1.76h
+    scale=0.75 | lyapunov_anchor: extended-outage MTR=0.6616 | median autonomy=1.76h
+    scale=1.00 | independent: extended-outage MTR=0.5905 | median autonomy=2.35h
+    scale=1.00 | static_anchor: extended-outage MTR=0.7135 | median autonomy=2.35h
+    scale=1.00 | lyapunov_anchor: extended-outage MTR=0.7368 | median autonomy=2.35h
+    scale=1.25 | independent: extended-outage MTR=0.6528 | median autonomy=2.94h
+    scale=1.25 | static_anchor: extended-outage MTR=0.7618 | median autonomy=2.94h
+    scale=1.25 | lyapunov_anchor: extended-outage MTR=0.7828 | median autonomy=2.94h
+    scale=1.50 | independent: extended-outage MTR=0.6991 | median autonomy=3.52h
+    scale=1.50 | static_anchor: extended-outage MTR=0.7969 | median autonomy=3.52h
+    scale=1.50 | lyapunov_anchor: extended-outage MTR=0.8146 | median autonomy=3.52h
+
+Traffic-reconstruction sensitivity over ['narrow', 'baseline', 'wide'] ...
+    narrow   | independent: extended-outage MTR=0.6002 | scale range=0.94-1.15
+    narrow   | static_anchor: extended-outage MTR=0.7157 | scale range=0.94-1.15
+    narrow   | lyapunov_anchor: extended-outage MTR=0.7410 | scale range=0.94-1.15
+    baseline | independent: extended-outage MTR=0.5905 | scale range=0.94-1.30
+    baseline | static_anchor: extended-outage MTR=0.7135 | scale range=0.94-1.30
+    baseline | lyapunov_anchor: extended-outage MTR=0.7368 | scale range=0.94-1.30
+    wide     | independent: extended-outage MTR=0.5888 | scale range=0.95-1.31
+    wide     | static_anchor: extended-outage MTR=0.7124 | scale range=0.95-1.31
+    wide     | lyapunov_anchor: extended-outage MTR=0.7356 | scale range=0.95-1.31
+
+V2G participation sensitivity over (0.1, 0.2, 0.3, 0.5, 0.8, 1.0) ...
+    V2G share=0.10 | local_v2g_only: extended-outage MTR=0.6477 | V2G=12.12 kWh
+    V2G share=0.10 | static_anchor: extended-outage MTR=0.6632 | V2G=12.52 kWh
+    V2G share=0.10 | lyapunov_anchor: extended-outage MTR=0.6931 | V2G=12.92 kWh
+    V2G share=0.20 | local_v2g_only: extended-outage MTR=0.6705 | V2G=17.15 kWh
+    V2G share=0.20 | static_anchor: extended-outage MTR=0.6948 | V2G=17.95 kWh
+    V2G share=0.20 | lyapunov_anchor: extended-outage MTR=0.7221 | V2G=18.47 kWh
+    V2G share=0.30 | local_v2g_only: extended-outage MTR=0.6828 | V2G=20.26 kWh
+    V2G share=0.30 | static_anchor: extended-outage MTR=0.7135 | V2G=21.35 kWh
+    V2G share=0.30 | lyapunov_anchor: extended-outage MTR=0.7368 | V2G=21.82 kWh
+    V2G share=0.50 | local_v2g_only: extended-outage MTR=0.6909 | V2G=22.85 kWh
+    V2G share=0.50 | static_anchor: extended-outage MTR=0.7267 | V2G=24.28 kWh
+    V2G share=0.50 | lyapunov_anchor: extended-outage MTR=0.7471 | V2G=24.71 kWh
+    V2G share=0.80 | local_v2g_only: extended-outage MTR=0.6994 | V2G=25.30 kWh
+    V2G share=0.80 | static_anchor: extended-outage MTR=0.7418 | V2G=27.10 kWh
+    V2G share=0.80 | lyapunov_anchor: extended-outage MTR=0.7573 | V2G=27.15 kWh
+    V2G share=1.00 | local_v2g_only: extended-outage MTR=0.7012 | V2G=26.03 kWh
+    V2G share=1.00 | static_anchor: extended-outage MTR=0.7458 | V2G=27.99 kWh
+    V2G share=1.00 | lyapunov_anchor: extended-outage MTR=0.7604 | V2G=27.95 kWh
+
+V2G model-uncertainty sensitivity over ['low_flex', 'baseline', 'high_flex'] ...
+    low_flex  | local_v2g_only: extended-outage MTR=0.6656 | V2G=16.26 kWh
+    low_flex  | static_anchor: extended-outage MTR=0.6884 | V2G=16.91 kWh
+    low_flex  | lyapunov_anchor: extended-outage MTR=0.7153 | V2G=17.41 kWh
+    baseline  | local_v2g_only: extended-outage MTR=0.6828 | V2G=20.26 kWh
+    baseline  | static_anchor: extended-outage MTR=0.7135 | V2G=21.35 kWh
+    baseline  | lyapunov_anchor: extended-outage MTR=0.7368 | V2G=21.82 kWh
+    high_flex | local_v2g_only: extended-outage MTR=0.6914 | V2G=22.06 kWh
+    high_flex | static_anchor: extended-outage MTR=0.7265 | V2G=23.38 kWh
+    high_flex | lyapunov_anchor: extended-outage MTR=0.7467 | V2G=23.72 kWh
+
+Baseline threshold tuning over ['aggressive', 'default', 'balanced', 'conservative'] ...
+    aggressive   | independent: extended-outage MTR=0.5961
+    aggressive   | static_anchor: extended-outage MTR=0.7204
+    default      | independent: extended-outage MTR=0.5905
+    default      | static_anchor: extended-outage MTR=0.7135
+    balanced     | independent: extended-outage MTR=0.5868
+    balanced     | static_anchor: extended-outage MTR=0.7094
+    conservative | independent: extended-outage MTR=0.5546
+    conservative | static_anchor: extended-outage MTR=0.6786
+
+Ablation study on extended-outage scenarios ...
+    full_lyapunov: extended-outage MTR=0.7368 | migration=2.682%
+    no_v2g: extended-outage MTR=0.6207 | migration=0.166%
+    no_v2g_recharge: extended-outage MTR=0.7243 | migration=2.486%
+    no_migration: extended-outage MTR=0.7110 | migration=0.000%
+    no_dynamic_receiver_score: extended-outage MTR=0.7368 | migration=2.682%
+    no_virtual_queue: extended-outage MTR=0.7135 | migration=3.168%
+
+Reassociation robustness over ['strict', 'baseline', 'lenient', 'pathloss_proxy'] ...
+    strict         | independent       : extended-outage MTR=0.5905 | migration=0.000%
+    strict         | local_v2g_only    : extended-outage MTR=0.6828 | migration=0.000%
+    strict         | static_anchor     : extended-outage MTR=0.6968 | migration=1.448%
+    strict         | lyapunov_anchor   : extended-outage MTR=0.7228 | migration=1.244%
+    baseline       | independent       : extended-outage MTR=0.5905 | migration=0.000%
+    baseline       | local_v2g_only    : extended-outage MTR=0.6828 | migration=0.000%
+    baseline       | static_anchor     : extended-outage MTR=0.7135 | migration=3.168%
+    baseline       | lyapunov_anchor   : extended-outage MTR=0.7368 | migration=2.682%
+    lenient        | independent       : extended-outage MTR=0.5905 | migration=0.000%
+    lenient        | local_v2g_only    : extended-outage MTR=0.6828 | migration=0.000%
+    lenient        | static_anchor     : extended-outage MTR=0.7156 | migration=3.370%
+    lenient        | lyapunov_anchor   : extended-outage MTR=0.7389 | migration=2.886%
+    pathloss_proxy | independent       : extended-outage MTR=0.5898 | migration=0.000%
+    pathloss_proxy | local_v2g_only    : extended-outage MTR=0.6808 | migration=0.000%
+    pathloss_proxy | static_anchor     : extended-outage MTR=0.7084 | migration=2.848%
+    pathloss_proxy | lyapunov_anchor   : extended-outage MTR=0.7322 | migration=2.439%
+
+Receiver-weight sensitivity ...
+    baseline            : extended-outage MTR=0.7368
+    equal               : extended-outage MTR=0.7368
+    delivery_only       : extended-outage MTR=0.7368
+    delivery_heavy      : extended-outage MTR=0.7368
+    energy_heavy        : extended-outage MTR=0.7368
+    without_alpha       : extended-outage MTR=0.7368
+    without_capacity    : extended-outage MTR=0.7368
+    without_ev          : extended-outage MTR=0.7368
+    without_battery     : extended-outage MTR=0.7368
+    without_queue       : extended-outage MTR=0.7368
+
+lambda_delta sensitivity ...
+    lambda_delta=0: extended-outage MTR=0.7368
+    lambda_delta=0.0001: extended-outage MTR=0.7368
+    lambda_delta=0.001: extended-outage MTR=0.7368
+    lambda_delta=0.01: extended-outage MTR=0.7368
+    lambda_delta=0.1: extended-outage MTR=0.7368
+
+Reassociation-order sensitivity ...
+    static_anchor   : default=0.7135 | random min/max=0.7134/0.7135
+    lyapunov_anchor : default=0.7368 | random min/max=0.7368/0.7368
+
+Battery charge C-rate sensitivity ...
+    charge limit unlimited: proposed extended-outage MTR=0.7368
+    charge limit 2C       : proposed extended-outage MTR=0.7368
+    charge limit 1C       : proposed extended-outage MTR=0.7368
+    charge limit 0.5C     : proposed extended-outage MTR=0.7364
+    charge limit 0.25C    : proposed extended-outage MTR=0.7342
+
+Anchor-placement sensitivity (8 placements) ...
+    baseline       BS04,BS06,BS12        : proposed MTR=0.7368 | pairs=15
+    most_central   BS05,BS06,BS07        : proposed MTR=0.7467 | pairs=19
+    least_central  BS01,BS03,BS04        : proposed MTR=0.7124 | pairs=11
+    random_1       BS01,BS04,BS11        : proposed MTR=0.7115 | pairs=13
+    random_2       BS02,BS05,BS10        : proposed MTR=0.7363 | pairs=16
+    random_3       BS02,BS11,BS12        : proposed MTR=0.7188 | pairs=15
+    random_4       BS04,BS05,BS12        : proposed MTR=0.7363 | pairs=15
+    random_5       BS01,BS06,BS10        : proposed MTR=0.7322 | pairs=15
+  Sensitivity tables saved: 20 analyses, 1173 harmonized rows
+
+Final upload package: results_v2gran\run_B_main\FINAL_RESULTS_PACKAGE.zip
+
+========================================================================
+SIMULATION COMPLETE
+========================================================================
+
+Policy summary (primary metric = managed traffic ratio; legacy column = qos):
+              policy  critical_slice_fraction  mean_qos  mean_qos_hilf  mean_full_traffic_equivalent_qos_hilf  cvar95_loss  prob_below_critical  mean_migration_share  mean_migration_from_off_share  mean_v2g_kwh_hilf  mean_unavailable_bs_hilf  mean_unavailable_non_anchor_bs_hilf  mean_worst_bs_mtr_hilf  mean_jain_bs_mtr_hilf  median_runtime_s  wilcoxon_pval  wilcoxon_effective_n  wilcoxon_hilf_pval  wilcoxon_hilf_effective_n
+         independent                      1.0  0.858819       0.590491                               0.590491     0.853896               0.2050              0.000000                       0.000000           0.000000                  3.895214                             2.866913                0.520741               0.989985          0.152297            NaN                   NaN                 NaN                        NaN
+      local_v2g_only                      1.0  0.890729       0.682808                               0.682808     0.679926               0.1775              0.000000                       0.000000          20.259464                  3.010176                             2.866913                0.524647               0.847394          0.209212   5.617383e-30                 172.0        4.330110e-22                      124.0
+static_single_anchor                      1.0  0.894627       0.693249                               0.693249     0.667659               0.1750              0.004013                       0.142822          20.600850                  3.010715                             2.866913                0.556988               0.860049          0.198656   5.617383e-30                 172.0        4.330110e-22                      124.0
+       static_anchor                      1.0  0.901792       0.713549                               0.713549     0.644122               0.1700              0.011382                       0.144840          21.349023                  3.013636                             2.866913                0.583826               0.882490          0.211849   3.849778e-30                 173.0        4.330110e-22                      124.0
+       myopic_anchor                      1.0  0.908671       0.731385                               0.731385     0.630047               0.1675              0.006262                       0.262206          19.543762                  3.505411                             3.310574                0.590768               0.877748          0.211524   3.849778e-30                 173.0        4.330110e-22                      124.0
+     lyapunov_anchor                      1.0  0.910523       0.736845                               0.736845     0.622099               0.1625              0.009126                       0.260287          21.823663                  3.533709                             3.329794                0.596691               0.886476          0.272276   3.132536e-31                 182.0        4.330110e-22                      124.0
+    milp_clairvoyant                      1.0  0.926165       0.782841                               0.782841     0.576866               0.1500              0.028145                            NaN          17.977478                       NaN                                  NaN                0.694257               0.970255          0.065123   2.008793e-11                 384.0        3.358713e-23                      134.0
+
+Gap to certified MILP optimum (Optimal + full-horizon solves only):
+              policy  mean_rel_gap_pct  mean_abs_gap_pp  frac_within_5pct  frac_within_1pct  valid_gap_fraction  n_bound_violations
+         independent          1.932708         1.922097          0.871166          0.760736               0.815                   0
+      local_v2g_only          1.402557         1.395007          0.892638          0.806748               0.815                   0
+static_single_anchor          1.254416         1.247475          0.901840          0.815951               0.815                   0
+       static_anchor          1.017839         1.011883          0.917178          0.834356               0.815                   0
+       myopic_anchor          0.439727         0.435408          0.969325          0.917178               0.815                   0
+     lyapunov_anchor          0.430329         0.426130          0.966258          0.920245               0.815                   0
+
+Sanity checks:
+                               check  passed                          value
+milp_certified_gap_has_no_violations    True violations=0, worst_gap=0.0000
+    milp_gap_valid_fraction_reported    True                          0.815
+               lyapunov_gap_reported    True                          0.43%
+        lyapunov_ge_independent_hilf    True                         0.1464
+          independent_zero_migration    True                            0.0
+       local_v2g_only_zero_migration    True                            0.0
+                independent_zero_v2g    True                            0.0
+                        qos_in_[0,1]    True                  [0.109,1.000]
+    lyapunov_vs_ind_hilf_significant    True    p=4.33e-22, effective_n=124
+
+Scenario composition:
+  scenario_class  n_scenarios  duration_median_h  duration_max_h  n_milp_certified
+   regular_short          264           0.527104        1.478589               264
+regular_extended           96           2.392159       24.000000                62
+ injected_stress           40          11.904685       17.775696                 0
+     regular_all          360           0.757746       24.000000               326
+    extended_all          136           3.240141       24.000000                62
+             all          400           0.883867       24.000000               326
+
+Results by scenario class (MTR %):
+              policy  regular_all_mean_mtr_pct  regular_extended_mean_mtr_pct  regular_extended_p10_mtr_pct  injected_stress_mean_mtr_pct  injected_stress_p10_mtr_pct
+         independent                 93.391258                      76.029101                     37.874707                     18.297234                    13.253813
+      local_v2g_only                 95.028371                      81.950619                     52.059748                     35.473306                    30.588317
+static_single_anchor                 95.289961                      82.786539                     53.404088                     37.017027                    32.318361
+       static_anchor                 95.725599                      84.310549                     55.314232                     40.261439                    35.136549
+       myopic_anchor                 96.431626                      86.618597                     57.984528                     40.786434                    35.965023
+     lyapunov_anchor                 96.478254                      86.795298                     58.204846                     42.218595                    36.766362
+    milp_clairvoyant                 97.664799                      91.243253                     67.521854                     47.182251                    40.795841
+
+Constraint audit (tolerance 1e-07); violations per policy:
+                      n_checks  n_violations
+policy                                      
+independent             928350             0
+local_v2g_only          928350             0
+lyapunov_anchor         966574             0
+myopic_anchor           957150             0
+static_anchor           967914             0
+static_single_anchor    940594             0
+
+Stationary-battery C-rates (limits: charge 1C, discharge 1C; 0 = unlimited):
+              policy  charge_c_rate_limit  discharge_c_rate_limit  max_charge_c_rate  p95_scenario_max_charge_c_rate  max_discharge_c_rate  p95_scenario_max_discharge_c_rate  bs_intervals_charge_limit_binding  bs_intervals_discharge_limit_binding
+         independent                  1.0                     1.0                0.0                             0.0              0.604225                           0.604225                                  0                                     0
+      local_v2g_only                  1.0                     1.0                1.0                             1.0              0.604225                           0.602391                                289                                     0
+static_single_anchor                  1.0                     1.0                1.0                             1.0              0.623036                           0.623036                                289                                     0
+       static_anchor                  1.0                     1.0                1.0                             1.0              0.623036                           0.623036                                294                                     0
+       myopic_anchor                  1.0                     1.0                1.0                             1.0              0.623036                           0.623036                                281                                     0
+     lyapunov_anchor                  1.0                     1.0                1.0                             1.0              0.623036                           0.623036                                286                                     0
+
+Proposed controller vs full-information benchmark by subset:
+            subset  n_scenarios  n_certified  exact_gap_mean_pp  gap_to_incumbent_mean_pp  gap_upper_bound_mean_pp
+               all          400          326           0.426130                  1.564256                 1.602786
+      non_extended          264          264           0.000668                  0.000578                 0.000668
+      extended_all          136           62           2.237773                  4.599632                 4.712780
+  extended_regular           96           62           2.237773                  4.447955                 4.494546
+   injected_stress           40            0                NaN                  4.963656                 5.236543
+       regular_all          360          326           0.426130                  1.186545                 1.199035
+    milp_certified          326          326           0.426130                  0.426052                 0.426130
+milp_not_certified           74            0                NaN                  6.578507                 6.786435
+
+Key output files:
+  results_v2gran\run_B_main\constraint_audit_summary.csv
+  results_v2gran\run_B_main\battery_rate_summary.csv
+  results_v2gran\run_B_main\milp_uncertified_details.csv
+  results_v2gran\run_B_main\gap_by_certification_subset.csv
+  results_v2gran\run_B_main\wilcoxon_details.csv
+  results_v2gran\run_B_main\tables\ev_state_transition_example.csv
+  results_v2gran\run_B_main\policy_summary.csv
+  results_v2gran\run_B_main\optimality_gap.csv
+  results_v2gran\run_B_main\milp_status_summary.csv
+  results_v2gran\run_B_main\milp_certification_summary.csv
+  results_v2gran\run_B_main\milp_certification_by_subset.csv
+  results_v2gran\run_B_main\milp_certification_audit.csv
+  results_v2gran\run_B_main\milp_certification_reason_summary.csv
+  results_v2gran\run_B_main\computational_performance.csv
+  results_v2gran\run_B_main\runtime_audit.csv
+  results_v2gran\run_B_main\reviewer_robustness_summary.csv
+  results_v2gran\run_B_main\scenario_results.csv
+  results_v2gran\run_B_main\policy_subset_summary.csv
+  results_v2gran\run_B_main\paired_policy_comparisons.csv
+  results_v2gran\run_B_main\anchor_count_sweep.csv
+  results_v2gran\run_B_main\outage_subset_gains.csv
+  results_v2gran\run_B_main\proposed_vs_myopic_paired.csv
+  results_v2gran\run_B_main\FINAL_RUN_CHECKLIST.csv
+  results_v2gran\run_B_main\FINAL_RESULTS_PACKAGE.zip
+  results_v2gran\run_B_main\summary_report.md
+  results_v2gran\run_B_main\reviewer_robustness_report.md
+  results_v2gran\run_B_main\run_metadata.json
+  Figures: results_v2gran\run_B_main\figures
+

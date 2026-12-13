@@ -1,0 +1,133 @@
+
+##### PASS A: no battery power limits (v4.3 setting), online only | outdir=results_v2gran\run_A_no_power_limits | 2026-12-12T12:57:52
+Parallel settings: {'logical_cores': 16, 'physical_cores': 12, 'ram_gb': 31.7, 'jobs': 15, 'milp_jobs': 4, 'gurobi_threads': 3}
+========================================================================
+V2G RAN RESILIENCE PIPELINE  v2gran-4.4.0-revision1
+========================================================================
+Output dir : results_v2gran\run_A_no_power_limits
+Previous generated outputs archived under: results_v2gran\run_A_no_power_limits\_previous_runs\20261212T115752Z
+Data dir   : data  (REAL INPUT FILES)
+Policies   : ['independent', 'local_v2g_only', 'static_single_anchor', 'static_anchor', 'myopic_anchor', 'lyapunov_anchor']
+Scenarios  : 400  dt=0.25h  seed=42  jobs=15
+
+Scenarios  : 400 | extended=136 | injected-stress=40 | median_dur=0.88h
+Cluster    : 12 BSs | anchors=['BS04', 'BS06', 'BS12']
+
+------------------------------------------------------------------------
+CALIBRATION CHECK (foundational assumption on YOUR data):
+  median outage = 0.88h | p95 = 11.92h
+  extended-outage total = 34.0% (organic = 24.0%, stress = 10.0%)
+  median BS autonomy at nominal = 2.37h
+  battery capacity scale = 1.00
+  -> median survivable: True | extended outages overwhelm battery: True | extended subset covered: True
+  ==> CALIBRATION OK
+
+  Power model (Auer et al. 2011): P = P_static + eta*rho*P_dynamic
+  Sample BS 'BS01': P_max=1.43kW | P_static=0.79kW (55%) | P_dynamic_max=0.64kW (45%)
+  Mode N at rho=0: 0.79kW  Mode N at rho=1: 1.43kW  Mode S at rho=0: 0.39kW
+------------------------------------------------------------------------
+
+Simulating online policies: 2400 jobs ...
+    online 120/2400 (5%)
+    online 240/2400 (10%)
+    online 360/2400 (15%)
+    online 480/2400 (20%)
+    online 600/2400 (25%)
+    online 720/2400 (30%)
+    online 840/2400 (35%)
+    online 960/2400 (40%)
+    online 1080/2400 (45%)
+    online 1200/2400 (50%)
+    online 1320/2400 (55%)
+    online 1440/2400 (60%)
+    online 1560/2400 (65%)
+    online 1680/2400 (70%)
+    online 1800/2400 (75%)
+    online 1920/2400 (80%)
+    online 2040/2400 (85%)
+    online 2160/2400 (90%)
+    online 2280/2400 (95%)
+    online 2400/2400 (100%)
+Representative scenario: index=80
+
+Simulation wall-time: 154.8s
+
+Aggregating ...
+  Results saved to results_v2gran\run_A_no_power_limits
+  Sensitivity tables saved: 3 analyses, 822 harmonized rows
+
+========================================================================
+SIMULATION COMPLETE
+========================================================================
+
+Policy summary (primary metric = managed traffic ratio; legacy column = qos):
+              policy  critical_slice_fraction  mean_qos  mean_qos_hilf  mean_full_traffic_equivalent_qos_hilf  cvar95_loss  prob_below_critical  mean_migration_share  mean_migration_from_off_share  mean_v2g_kwh_hilf  mean_unavailable_bs_hilf  mean_unavailable_non_anchor_bs_hilf  mean_worst_bs_mtr_hilf  mean_jain_bs_mtr_hilf  median_runtime_s  wilcoxon_pval  wilcoxon_effective_n  wilcoxon_hilf_pval  wilcoxon_hilf_effective_n
+         independent                      1.0  0.858819       0.590491                               0.590491     0.853896               0.2050              0.000000                       0.000000           0.000000                  3.895214                             2.866913                0.520741               0.989985          0.252983            NaN                   NaN                 NaN                        NaN
+      local_v2g_only                      1.0  0.890805       0.683031                               0.683031     0.679314               0.1775              0.000000                       0.000000          20.373656                  3.010176                             2.866913                0.524647               0.847174          0.283258   5.617383e-30                 172.0        4.330110e-22                      124.0
+static_single_anchor                      1.0  0.894730       0.693553                               0.693553     0.666746               0.1750              0.004041                       0.143189          20.723192                  3.010715                             2.866913                0.557027               0.859959          0.227176   5.617383e-30                 172.0        4.330110e-22                      124.0
+       static_anchor                      1.0  0.901946       0.714002                               0.714002     0.642977               0.1700              0.011457                       0.145275          21.483997                  3.013636                             2.866913                0.584138               0.882506          0.022803   3.849778e-30                 173.0        4.330110e-22                      124.0
+       myopic_anchor                      1.0  0.908671       0.731385                               0.731385     0.630047               0.1675              0.006262                       0.262206          19.588620                  3.505411                             3.310574                0.590768               0.877748          0.023988   3.849778e-30                 173.0        4.330110e-22                      124.0
+     lyapunov_anchor                      1.0  0.910523       0.736845                               0.736845     0.622099               0.1625              0.009126                       0.260287          21.866634                  3.533709                             3.329794                0.596691               0.886476          0.024086   3.132536e-31                 182.0        4.330110e-22                      124.0
+
+Sanity checks:
+                           check  passed                       value
+    lyapunov_ge_independent_hilf    True                      0.1464
+      independent_zero_migration    True                         0.0
+   local_v2g_only_zero_migration    True                         0.0
+            independent_zero_v2g    True                         0.0
+                    qos_in_[0,1]    True               [0.109,1.000]
+lyapunov_vs_ind_hilf_significant    True p=4.33e-22, effective_n=124
+
+Scenario composition:
+  scenario_class  n_scenarios  duration_median_h  duration_max_h  n_milp_certified
+   regular_short          264           0.527104        1.478589               NaN
+regular_extended           96           2.392159       24.000000               NaN
+ injected_stress           40          11.904685       17.775696               NaN
+     regular_all          360           0.757746       24.000000               NaN
+    extended_all          136           3.240141       24.000000               NaN
+             all          400           0.883867       24.000000               NaN
+
+Results by scenario class (MTR %):
+              policy  regular_all_mean_mtr_pct  regular_extended_mean_mtr_pct  regular_extended_p10_mtr_pct  injected_stress_mean_mtr_pct  injected_stress_p10_mtr_pct
+         independent                 93.391258                      76.029101                     37.874707                     18.297234                    13.253813
+      local_v2g_only                 95.031676                      81.963014                     52.159682                     35.519469                    30.588317
+static_single_anchor                 95.293891                      82.801273                     53.525811                     37.084830                    32.497452
+       static_anchor                 95.731550                      84.332861                     55.361172                     40.361920                    35.348812
+       myopic_anchor                 96.431626                      86.618597                     57.984528                     40.786434                    35.965023
+     lyapunov_anchor                 96.478254                      86.795298                     58.204846                     42.218595                    36.766362
+
+Constraint audit (tolerance 1e-07); violations per policy:
+                      n_checks  n_violations
+policy                                      
+independent             928350             0
+local_v2g_only          928350             0
+lyapunov_anchor         966574             0
+myopic_anchor           957150             0
+static_anchor           968186             0
+static_single_anchor    940714             0
+
+Stationary-battery C-rates (limits: charge 0C, discharge 0C; 0 = unlimited):
+              policy  charge_c_rate_limit  discharge_c_rate_limit  max_charge_c_rate  p95_scenario_max_charge_c_rate  max_discharge_c_rate  p95_scenario_max_discharge_c_rate  bs_intervals_charge_limit_binding  bs_intervals_discharge_limit_binding
+         independent                  0.0                     0.0           0.000000                        0.000000              0.604225                           0.604225                                  0                                     0
+      local_v2g_only                  0.0                     0.0           2.971599                        2.344777              0.604225                           0.602391                                  0                                     0
+static_single_anchor                  0.0                     0.0           2.961257                        2.349381              0.623036                           0.623036                                  0                                     0
+       static_anchor                  0.0                     0.0           3.468204                        2.349381              0.623036                           0.623036                                  0                                     0
+       myopic_anchor                  0.0                     0.0           3.169926                        2.089436              0.623036                           0.623036                                  0                                     0
+     lyapunov_anchor                  0.0                     0.0           3.169926                        2.089436              0.623036                           0.623036                                  0                                     0
+
+Key output files:
+  results_v2gran\run_A_no_power_limits\constraint_audit_summary.csv
+  results_v2gran\run_A_no_power_limits\battery_rate_summary.csv
+  results_v2gran\run_A_no_power_limits\wilcoxon_details.csv
+  results_v2gran\run_A_no_power_limits\tables\ev_state_transition_example.csv
+  results_v2gran\run_A_no_power_limits\policy_summary.csv
+  results_v2gran\run_A_no_power_limits\optimality_gap.csv
+  results_v2gran\run_A_no_power_limits\computational_performance.csv
+  results_v2gran\run_A_no_power_limits\scenario_results.csv
+  results_v2gran\run_A_no_power_limits\policy_subset_summary.csv
+  results_v2gran\run_A_no_power_limits\paired_policy_comparisons.csv
+  results_v2gran\run_A_no_power_limits\outage_subset_gains.csv
+  results_v2gran\run_A_no_power_limits\proposed_vs_myopic_paired.csv
+  results_v2gran\run_A_no_power_limits\summary_report.md
+  results_v2gran\run_A_no_power_limits\run_metadata.json
+
