@@ -1,5 +1,5 @@
 {
-  "version": "v2gran-4.4.0-revision1",
+  "version": "v2gran-4.6.0-full-from-scratch",
   "config": {
     "n_scenarios": 400,
     "seed": 42,
@@ -174,7 +174,6 @@
       "description": "Per-scenario clairvoyant MILP benchmark; a result is a certified optimum only when status is Optimal and the full outage horizon is solved, otherwise it is a feasible incumbent."
     }
   ],
-  "data_dir": "data",
   "physical_model": {
     "outage": "WHOLE-CLUSTER: I_out(omega) = I (paper Eq. 25). Every BS loses grid power.",
     "anchor_survival": "Anchors extend operation through local V2G load support and bounded opportunistic battery recharge.",
@@ -358,7 +357,7 @@
     "gurobi_threads_per_scenario": 3,
     "nominal_milp_time_limit_s": 300.0,
     "computational_environment_table": {
-      "Execution timestamp (UTC)": "2026-12-12T13:40:16+00:00",
+      "Execution timestamp (UTC)": "2026-12-15T16:55:15+00:00",
       "Operating system": "Windows-11-10.0.26300-SP0",
       "CPU model": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
       "Physical CPU cores": "12",
@@ -377,7 +376,7 @@
       "Control interval": "900.000 s",
       "Scenario count": "400",
       "Random seed": "42",
-      "Pipeline version": "v2gran-4.4.0-revision1"
+      "Pipeline version": "v2gran-4.6.0-full-from-scratch"
     }
   },
   "scenario_summary": {

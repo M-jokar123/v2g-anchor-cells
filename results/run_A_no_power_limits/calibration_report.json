@@ -1,0 +1,16 @@
+{
+  "median_outage_h": 0.884,
+  "p95_outage_h": 11.916,
+  "hilf_fraction_total": 0.34,
+  "hilf_fraction_organic": 0.24,
+  "hilf_fraction_stress_stratum": 0.1,
+  "median_BS_autonomy_h_at_nominal": 2.367,
+  "min_BS_autonomy_h": 1.889,
+  "max_BS_autonomy_h": 2.948,
+  "battery_capacity_scale": 1.0,
+  "check_median_outage_survivable_on_battery": true,
+  "check_extended_outages_overwhelm_battery": true,
+  "minimum_extended_scenarios_required": 20,
+  "check_extended_subset_covered": true,
+  "CALIBRATION_OK": true
+}

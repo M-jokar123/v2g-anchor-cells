@@ -1,2 +1,2 @@
 scenarios,certified_full_horizon_optima,certified_coverage_fraction,optimal_solver_status,time_limited_or_nonoptimal,horizon_capped_scenarios,time_limited_incumbents_used_as_bounds,median_solve_time_s,p95_solve_time_s,max_solve_time_s,median_milp_steps,median_realized_steps,max_reported_mip_gap,max_constraint_violation,certification_feasibility_tolerance,certification_integrality_tolerance,all_load_dependent_energy,all_exact_interference_envelope,all_lexicographic
-400,326,0.815,326,74,0,0,0.031000137329101562,300.41214994192126,300.74399995803833,4.0,4.0,0.0,9.91822673310728e-07,1e-05,1e-05,True,True,True
+400,326,0.815,326,74,0,0,0.0544999837875366,300.35099984407424,300.6929998397827,4.0,4.0,0.0,9.848445159110764e-07,1e-05,1e-05,True,True,True

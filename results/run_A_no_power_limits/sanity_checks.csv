@@ -1,0 +1,7 @@
+check,passed,value,expected
+lyapunov_ge_independent_hilf,True,0.1464,>= 0
+independent_zero_migration,True,0.0,0
+local_v2g_only_zero_migration,True,0.0,0
+independent_zero_v2g,True,0.0,0
+"qos_in_[0,1]",True,"[0.109,1.000]","[0,1]"
+lyapunov_vs_ind_hilf_significant,True,"p=4.33e-22, effective_n=124",< 0.05

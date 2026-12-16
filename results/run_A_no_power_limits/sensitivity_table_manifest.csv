@@ -1,0 +1,4 @@
+analysis,rows_detailed,columns_detailed,rows_paper,detailed_csv,paper_csv,latex_table,version,n_main_scenarios,seed
+outage_start_window,72,15,72,tables\sensitivity_outage_start_window.csv,tables\sensitivity_outage_start_window_paper.csv,latex\tab_sensitivity_outage_start_window.tex,v2gran-4.6.0-full-from-scratch,400,42
+outage_duration,30,14,30,tables\sensitivity_outage_duration.csv,tables\sensitivity_outage_duration_paper.csv,latex\tab_sensitivity_outage_duration.tex,v2gran-4.6.0-full-from-scratch,400,42
+outage_start_duration_grid,720,6,720,tables\sensitivity_outage_start_duration_grid.csv,tables\sensitivity_outage_start_duration_grid_paper.csv,,v2gran-4.6.0-full-from-scratch,400,42

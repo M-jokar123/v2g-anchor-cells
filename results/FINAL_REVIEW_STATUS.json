@@ -1,0 +1,70 @@
+{
+  "version": "v2gran-4.6.0-full-from-scratch",
+  "status": "completed_no_detected_violations",
+  "synthetic": false,
+  "full_milp_requested": true,
+  "prior_results_required": false,
+  "parallel": {
+    "logical_cores": 16,
+    "physical_cores": 12,
+    "ram_gb": 31.7,
+    "jobs": 15,
+    "milp_jobs": 4,
+    "gurobi_threads": 3
+  },
+  "required_inputs_match_previous_paper": true,
+  "stage_reports": [
+    {
+      "pass": "PASS A \u2014 no battery power limits",
+      "status": "ok",
+      "wall_time_min": 1.844521741072337,
+      "error": ""
+    },
+    {
+      "pass": "PASS B \u2014 main paper, full MILP, sensitivities and figures",
+      "status": "ok",
+      "wall_time_min": 122.591867740949,
+      "error": ""
+    }
+  ],
+  "fresh_main_rows": 2800,
+  "stages_A_B_complete": true,
+  "sensitivity_analyses": [
+    "outage_start_window",
+    "outage_duration",
+    "outage_start_duration_grid",
+    "anchor_count",
+    "controller_V",
+    "controller_horizon",
+    "static_power_fraction",
+    "battery_capacity",
+    "traffic_reconstruction",
+    "v2g_participation",
+    "v2g_flexibility",
+    "baseline_thresholds",
+    "controller_ablation",
+    "reassociation_feasibility",
+    "receiver_weights",
+    "controller_lambda_delta",
+    "reassociation_order",
+    "battery_charge_rate",
+    "anchor_placement",
+    "reviewer_robustness"
+  ],
+  "pass_A_violations": 0,
+  "pass_B_violations": 0,
+  "new_primary_solves_requested": 0,
+  "completed_online_runs": 12400,
+  "expected_online_runs": 12400,
+  "aggregate_constraint_checks": 51561894,
+  "aggregate_violations": 0,
+  "vehicle_checks": 1490040,
+  "vehicle_violations": 0,
+  "baseline_reproduced": true,
+  "new_primary_solves": 0,
+  "bound_conflicts": 0,
+  "n_milp_invalid_new_solver_bounds": 0,
+  "n_reference_scenarios": 400,
+  "issues": [],
+  "wall_time_this_invocation_s": 8101.654460200021
+}

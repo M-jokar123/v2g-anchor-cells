@@ -1,0 +1,5 @@
+{
+  "two_vehicle_counterexample": "passed",
+  "fleet_counts_and_envelope": "passed",
+  "existing_tests": "passed"
+}

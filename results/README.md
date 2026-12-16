@@ -1,26 +1,13 @@
-# Results
+# Reproducibility evidence (V4.6)
 
-`run_B_main/` is the run reported in the paper. `run_A_no_power_limits/` is the same run without battery power limits (online policies only), used for the battery-rate comparison. `logs/` contains the console output of both runs.
+The original, successful run was performed on the authors' machine using the original input data (seed 42, 400 scenarios). This archive is a shareable subset of that run, not a new simulation. The run directories are experimental stages of the same V4.6 execution. It includes the executed Python source, configuration, input hashes, scenario-level normalized metrics, solver certification/bounds, sensitivity analyses, vehicle-resolved traces, and original figures. Absolute traffic volumes and local filesystem paths have been omitted; the restricted input profiles and solver logs with potentially sensitive raw data are not redistributed. The supplied normalized metrics permit verification of the reported means and paired comparisons. Exact end-to-end reproduction of the Turin case requires access to the authorized inputs and a Gurobi license. Synthetic mode is available in the included Python source (`python v2g_ran_resilience.py --help`); it is for method demonstration, not replication of the reported Turin results. Time-limited MILP incumbents and timing may vary with environment.
 
-| Paper | File in `run_B_main/` |
-|---|---|
-| Table 4 | `policy_summary.csv`, `latex/tab_policy_summary.tex` |
-| Table 5 | `results_by_scenario_class.csv` |
-| Table 6 | `gap_by_certification_subset.csv` |
-| Table 7 | `ablation_study.csv` |
-| Fig. 3 | `figures/fig01_performance.pdf` |
-| Fig. 4 | `figures/fig03_mechanism.pdf` |
-| Fig. 5 | `figures/fig04_severe_outage_gain.pdf` |
-| Fig. 6 | `figures/fig02_optimality_gap.pdf` |
-| Fig. 7 | `figures/fig05_temporal_operation.pdf` |
-| Statistical tests | `wilcoxon_details.csv`, `proposed_vs_myopic_paired.csv` |
-| Sensitivity analyses (Sec. 7.4) | `*_sensitivity.csv`, `lyapunov_v_sweep.csv`, `anchor_count_sweep.csv` |
-| Runtime | `computational_performance.csv`, `computational_environment.csv` |
-| Supplementary S1 | `constraint_audit_summary.csv` |
-| Supplementary S2 | `battery_rate_summary.csv` (also in `run_A_no_power_limits/`) |
-| Supplementary S3 | `tables/ev_state_transition_example.csv` |
-| Supplementary S4 | `milp_uncertified_details.csv` |
+## Which outputs to use
+- `run_B_main`: canonical main evaluation and original sensitivity experiments. Use `policy_summary.csv`, `results_by_scenario_class.csv` and `optimality_gap.csv` for headline results and certified-incumbent comparisons.
+- `run_C_final_validation/milp_bounds_verified.csv` and `milp_gap_summary_verified.csv`: authoritative final upper-bound comparison; these supersede any legacy upper-bound outputs from Pass B. Legacy names `exact_gap` or `certified optimum` refer to solver-certified comparisons subject to tolerances.
+- `run_C_final_validation/paired_statistics.csv`, `paired_scenario_results.csv`, `policy_experiment_summary.csv`: matched pacing and paired synthetic fleet-model results; the `original_aggregate` pacing comparison is the matched ablation in the paper. Do not mix across experiment labels. The Pass B `no_virtual_queue` diagnostic is threshold-based control, NOT a matched no-pacing ablation. Its original diagnostic plot is included as run provenance; use the new matched-pacing figure for the isolated queue effect.
+- `constraint_audit_all.csv`, `vehicle_constraint_audit.csv` in Pass C: class-level and individual EV checks. See `METHOD_AND_INTERPRETATION.md` for limits of inference.
+- `run_A_no_power_limits` and `comparison_passA_vs_passB.csv`: power-limit comparison.
+- `CSV_MANIFEST.csv`: included tables and intentionally omitted columns.
 
-Scenario-level results: `scenario_results.csv` (all policies, 400 scenarios), `milp_certification_audit.csv` (solver status, incumbent, bound and gap per scenario), `outage_scenarios.csv` (scenario definitions), `scenario_timeseries.csv` (interval-level traces).
-
-Absolute traffic volumes and costs derived from them were removed from these files because the traffic data cannot be redistributed. All metrics reported in the paper are ratios and are included.
+All original published claims should be checked against the revised manuscript and supplementary document. The archive is not a claim of field validation. Confirm permitted redistribution with the data owner before posting the archive publicly.

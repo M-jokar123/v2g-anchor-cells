@@ -1,3 +1,0 @@
-milp_status,n,fraction,n_gap_valid,gap_valid_fraction_of_all_milp,full_horizon_fraction,mean_qos,mean_runtime_s,median_runtime_s,mean_gurobi_runtime_s,max_relative_gap,max_constraint_violation
-Optimal,326,0.815,326,0.815,1.0,0.9994349972417681,1.8955299325155304,0.054214100004173815,1.8581288365498643,0.0,9.695999976244707e-07
-TimeLimit,74,0.185,0,0.0,1.0,0.6033833428632008,302.17577424729757,302.39983075000055,300.328135123124,,9.91822673310728e-07

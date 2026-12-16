@@ -1,0 +1,13 @@
+experiment,policy,vehicle_checks,vehicle_violations,vehicle_max_residual
+vehicle_level_turnover_0,local_v2g_only,124170.0,0.0,1.4210854715202004e-14
+vehicle_level_turnover_0,lyapunov_anchor,124170.0,0.0,1.4210854715202004e-14
+vehicle_level_turnover_0,matched_no_pacing,124170.0,0.0,1.4210854715202004e-14
+vehicle_level_turnover_0,myopic_anchor,124170.0,0.0,1.4210854715202004e-14
+vehicle_level_turnover_0,static_anchor,124170.0,0.0,1.4210854715202004e-14
+vehicle_level_turnover_0,static_single_anchor,124170.0,0.0,1.4210854715202004e-14
+vehicle_level_turnover_0.5,local_v2g_only,124170.0,0.0,1.4210854715202004e-14
+vehicle_level_turnover_0.5,lyapunov_anchor,124170.0,0.0,1.4210854715202004e-14
+vehicle_level_turnover_0.5,matched_no_pacing,124170.0,0.0,1.4210854715202004e-14
+vehicle_level_turnover_0.5,myopic_anchor,124170.0,0.0,2.8421709430404014e-14
+vehicle_level_turnover_0.5,static_anchor,124170.0,0.0,1.4210854715202004e-14
+vehicle_level_turnover_0.5,static_single_anchor,124170.0,0.0,1.4210854715202004e-14

@@ -1,0 +1,2 @@
+method,role,n_scenarios,runtime_basis,median_end_to_end_s,p95_end_to_end_s,median_solver_s,p95_solver_s,median_decision_ms_per_interval,p95_decision_ms_per_interval,control_interval_s,p95_decision_fraction_of_interval,certified_fraction,time_limit_fraction,nonoptimal_fraction
+Proposed,Causal online controller,400,End-to-end policy execution,0.0276723999995738,0.2403367250037262,,,7.058000002871268,11.045812510565156,900.0,1.2273125011739065e-05,,,

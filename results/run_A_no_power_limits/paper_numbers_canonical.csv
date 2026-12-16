@@ -1,0 +1,85 @@
+metric,policy,value,unit,source_table,claim_scope
+"mean MTR, all scenarios",independent,85.88185599941912,%,policy_summary.csv,descriptive evaluated scenarios
+"mean MTR, extended outages",independent,59.04913973247511,%,policy_summary.csv,descriptive evaluated scenarios
+"empirical share MTR < 80%, all scenarios",independent,20.5,%,policy_summary.csv,descriptive evaluated scenarios
+"empirical share MTR < 80%, extended outages",independent,60.29411764705882,%,policy_summary.csv,descriptive evaluated scenarios
+"reassociated demand share, all scenarios",independent,0.0,%,policy_summary.csv,descriptive evaluated scenarios
+"reassociated traffic share, extended outages",independent,0.0,%,policy_summary.csv,descriptive evaluated scenarios
+"off-source recovered traffic share, extended outages",independent,0.0,%,policy_summary.csv,descriptive evaluated scenarios
+"V2G energy, extended outages",independent,0.0,kWh,policy_summary.csv,descriptive evaluated scenarios
+"radio-active designated anchors, extended outages",independent,1.996674290294581,count,policy_summary.csv,descriptive evaluated scenarios
+"time above 80% cumulative MTR, extended outages",independent,2.3685968753543247,h,policy_summary.csv,descriptive evaluated scenarios
+"unavailable/off non-anchor BSs, extended outages",independent,2.86691345846254,count,policy_summary.csv,descriptive evaluated scenarios
+"mean worst-BS MTR, extended outages",independent,52.07408295274676,%,policy_summary.csv,descriptive evaluated scenarios
+"mean Jain fairness of per-BS MTR, extended outages",independent,0.9899853732307866,index,policy_summary.csv,descriptive evaluated scenarios
+"10th-percentile MTR, extended outages",independent,15.827663436758776,%,policy_summary.csv,descriptive evaluated scenarios
+"mean MTR, all scenarios",local_v2g_only,89.0804556726799,%,policy_summary.csv,descriptive evaluated scenarios
+"mean MTR, extended outages",local_v2g_only,68.30314794532477,%,policy_summary.csv,descriptive evaluated scenarios
+"empirical share MTR < 80%, all scenarios",local_v2g_only,17.75,%,policy_summary.csv,descriptive evaluated scenarios
+"empirical share MTR < 80%, extended outages",local_v2g_only,52.20588235294118,%,policy_summary.csv,descriptive evaluated scenarios
+"reassociated demand share, all scenarios",local_v2g_only,0.0,%,policy_summary.csv,descriptive evaluated scenarios
+"reassociated traffic share, extended outages",local_v2g_only,0.0,%,policy_summary.csv,descriptive evaluated scenarios
+"off-source recovered traffic share, extended outages",local_v2g_only,0.0,%,policy_summary.csv,descriptive evaluated scenarios
+"V2G energy, extended outages",local_v2g_only,20.37365559946405,kWh,policy_summary.csv,descriptive evaluated scenarios
+"radio-active designated anchors, extended outages",local_v2g_only,2.860536413705693,count,policy_summary.csv,descriptive evaluated scenarios
+"time above 80% cumulative MTR, extended outages",local_v2g_only,2.578750171594208,h,policy_summary.csv,descriptive evaluated scenarios
+"unavailable/off non-anchor BSs, extended outages",local_v2g_only,2.86691345846254,count,policy_summary.csv,descriptive evaluated scenarios
+"mean worst-BS MTR, extended outages",local_v2g_only,52.464652870283565,%,policy_summary.csv,descriptive evaluated scenarios
+"mean Jain fairness of per-BS MTR, extended outages",local_v2g_only,0.8471735513206875,index,policy_summary.csv,descriptive evaluated scenarios
+"10th-percentile MTR, extended outages",local_v2g_only,33.343546951231964,%,policy_summary.csv,descriptive evaluated scenarios
+"mean MTR, all scenarios",static_single_anchor,89.4729845659589,%,policy_summary.csv,descriptive evaluated scenarios
+"mean MTR, extended outages",static_single_anchor,69.35526032479038,%,policy_summary.csv,descriptive evaluated scenarios
+"empirical share MTR < 80%, all scenarios",static_single_anchor,17.5,%,policy_summary.csv,descriptive evaluated scenarios
+"empirical share MTR < 80%, extended outages",static_single_anchor,51.47058823529412,%,policy_summary.csv,descriptive evaluated scenarios
+"reassociated demand share, all scenarios",static_single_anchor,0.4040714018552177,%,policy_summary.csv,descriptive evaluated scenarios
+"reassociated traffic share, extended outages",static_single_anchor,1.0860609341015892,%,policy_summary.csv,descriptive evaluated scenarios
+"off-source recovered traffic share, extended outages",static_single_anchor,0.6942401468777604,%,policy_summary.csv,descriptive evaluated scenarios
+"V2G energy, extended outages",static_single_anchor,20.723191680394105,kWh,policy_summary.csv,descriptive evaluated scenarios
+"radio-active designated anchors, extended outages",static_single_anchor,2.859771869636591,count,policy_summary.csv,descriptive evaluated scenarios
+"time above 80% cumulative MTR, extended outages",static_single_anchor,2.625072919707216,h,policy_summary.csv,descriptive evaluated scenarios
+"unavailable/off non-anchor BSs, extended outages",static_single_anchor,2.86691345846254,count,policy_summary.csv,descriptive evaluated scenarios
+"mean worst-BS MTR, extended outages",static_single_anchor,55.70273484304246,%,policy_summary.csv,descriptive evaluated scenarios
+"mean Jain fairness of per-BS MTR, extended outages",static_single_anchor,0.8599592709551914,index,policy_summary.csv,descriptive evaluated scenarios
+"10th-percentile MTR, extended outages",static_single_anchor,34.78844242744721,%,policy_summary.csv,descriptive evaluated scenarios
+"mean MTR, all scenarios",static_anchor,90.19458656264956,%,policy_summary.csv,descriptive evaluated scenarios
+"mean MTR, extended outages",static_anchor,71.40023157038686,%,policy_summary.csv,descriptive evaluated scenarios
+"empirical share MTR < 80%, all scenarios",static_anchor,17.0,%,policy_summary.csv,descriptive evaluated scenarios
+"empirical share MTR < 80%, extended outages",static_anchor,50.0,%,policy_summary.csv,descriptive evaluated scenarios
+"reassociated demand share, all scenarios",static_anchor,1.1456613174796606,%,policy_summary.csv,descriptive evaluated scenarios
+"reassociated traffic share, extended outages",static_anchor,3.189820176562176,%,policy_summary.csv,descriptive evaluated scenarios
+"off-source recovered traffic share, extended outages",static_anchor,2.086338577447489,%,policy_summary.csv,descriptive evaluated scenarios
+"V2G energy, extended outages",static_anchor,21.483996659697947,kWh,policy_summary.csv,descriptive evaluated scenarios
+"radio-active designated anchors, extended outages",static_anchor,2.856787266874377,count,policy_summary.csv,descriptive evaluated scenarios
+"time above 80% cumulative MTR, extended outages",static_anchor,2.688921871421245,h,policy_summary.csv,descriptive evaluated scenarios
+"unavailable/off non-anchor BSs, extended outages",static_anchor,2.86691345846254,count,policy_summary.csv,descriptive evaluated scenarios
+"mean worst-BS MTR, extended outages",static_anchor,58.41384673572409,%,policy_summary.csv,descriptive evaluated scenarios
+"mean Jain fairness of per-BS MTR, extended outages",static_anchor,0.8825059202820749,index,policy_summary.csv,descriptive evaluated scenarios
+"10th-percentile MTR, extended outages",static_anchor,36.5997982788892,%,policy_summary.csv,descriptive evaluated scenarios
+"mean MTR, all scenarios",myopic_anchor,90.8671066757734,%,policy_summary.csv,descriptive evaluated scenarios
+"mean MTR, extended outages",myopic_anchor,73.13854904639238,%,policy_summary.csv,descriptive evaluated scenarios
+"empirical share MTR < 80%, all scenarios",myopic_anchor,16.75,%,policy_summary.csv,descriptive evaluated scenarios
+"empirical share MTR < 80%, extended outages",myopic_anchor,49.26470588235294,%,policy_summary.csv,descriptive evaluated scenarios
+"reassociated demand share, all scenarios",myopic_anchor,0.6262365321602905,%,policy_summary.csv,descriptive evaluated scenarios
+"reassociated traffic share, extended outages",myopic_anchor,1.841872153412619,%,policy_summary.csv,descriptive evaluated scenarios
+"off-source recovered traffic share, extended outages",myopic_anchor,1.7736955727210086,%,policy_summary.csv,descriptive evaluated scenarios
+"V2G energy, extended outages",myopic_anchor,19.58862035174659,kWh,policy_summary.csv,descriptive evaluated scenarios
+"radio-active designated anchors, extended outages",myopic_anchor,2.8181104320168857,count,policy_summary.csv,descriptive evaluated scenarios
+"time above 80% cumulative MTR, extended outages",myopic_anchor,2.779807062108912,h,policy_summary.csv,descriptive evaluated scenarios
+"unavailable/off non-anchor BSs, extended outages",myopic_anchor,3.310574385592419,count,policy_summary.csv,descriptive evaluated scenarios
+"mean worst-BS MTR, extended outages",myopic_anchor,59.07678758500216,%,policy_summary.csv,descriptive evaluated scenarios
+"mean Jain fairness of per-BS MTR, extended outages",myopic_anchor,0.877747947562085,index,policy_summary.csv,descriptive evaluated scenarios
+"10th-percentile MTR, extended outages",myopic_anchor,38.388892282353794,%,policy_summary.csv,descriptive evaluated scenarios
+"mean MTR, all scenarios",lyapunov_anchor,91.052287796788,%,policy_summary.csv,descriptive evaluated scenarios
+"mean MTR, extended outages",lyapunov_anchor,73.68450262967556,%,policy_summary.csv,descriptive evaluated scenarios
+"empirical share MTR < 80%, all scenarios",lyapunov_anchor,16.25,%,policy_summary.csv,descriptive evaluated scenarios
+"empirical share MTR < 80%, extended outages",lyapunov_anchor,47.794117647058826,%,policy_summary.csv,descriptive evaluated scenarios
+"reassociated demand share, all scenarios",lyapunov_anchor,0.9126488181291156,%,policy_summary.csv,descriptive evaluated scenarios
+"reassociated traffic share, extended outages",lyapunov_anchor,2.682037863954449,%,policy_summary.csv,descriptive evaluated scenarios
+"off-source recovered traffic share, extended outages",lyapunov_anchor,2.575387429843128,%,policy_summary.csv,descriptive evaluated scenarios
+"V2G energy, extended outages",lyapunov_anchor,21.8666336087942,kWh,policy_summary.csv,descriptive evaluated scenarios
+"radio-active designated anchors, extended outages",lyapunov_anchor,2.811008469814786,count,policy_summary.csv,descriptive evaluated scenarios
+"time above 80% cumulative MTR, extended outages",lyapunov_anchor,2.7848324844111763,h,policy_summary.csv,descriptive evaluated scenarios
+"unavailable/off non-anchor BSs, extended outages",lyapunov_anchor,3.329793539586197,count,policy_summary.csv,descriptive evaluated scenarios
+"mean worst-BS MTR, extended outages",lyapunov_anchor,59.66911722910526,%,policy_summary.csv,descriptive evaluated scenarios
+"mean Jain fairness of per-BS MTR, extended outages",lyapunov_anchor,0.8864755179559064,index,policy_summary.csv,descriptive evaluated scenarios
+"10th-percentile MTR, extended outages",lyapunov_anchor,39.29028156195804,%,policy_summary.csv,descriptive evaluated scenarios

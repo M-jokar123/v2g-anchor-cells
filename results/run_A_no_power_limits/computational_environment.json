@@ -1,0 +1,22 @@
+{
+  "Execution timestamp (UTC)": "2026-12-15T15:14:43+00:00",
+  "Operating system": "Windows-11-10.0.26300-SP0",
+  "CPU model": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "Physical CPU cores": "12",
+  "Logical CPU cores": "16",
+  "System memory": "31.71 GiB",
+  "Python": "3.12.3",
+  "NumPy": "2.2.6",
+  "pandas": "2.2.2",
+  "SciPy": "1.13.1",
+  "Matplotlib": "3.10.3",
+  "Gurobi": "11.0.2",
+  "Simulation workers": "15",
+  "MILP scenario workers": "4",
+  "Gurobi threads per scenario": "3",
+  "MILP time limit": "300.000 s per scenario",
+  "Control interval": "900.000 s",
+  "Scenario count": "400",
+  "Random seed": "42",
+  "Pipeline version": "v2gran-4.6.0-full-from-scratch"
+}

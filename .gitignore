@@ -1,5 +1,23 @@
+# Existing legacy outputs
 results_v2gran/
 test_run/
 __pycache__/
 *.pyc
 gurobi.log
+# Local environments and newly generated output
+.venv/
+venv/
+my_venv/
+results_FINAL_REVIEW_v46/
+reproduced_v46/
+smoke_v46/
+_synthetic_input/
+_input_extracted/
+_online_checkpoint/
+*.lic
+.env
+.env.*
+# Restricted original traffic input (must not be staged)
+07_bs_hourly_traffic_profiles.csv
+# Full private run archive
+FOR_REVIEWER_FINAL_AUDIT.zip

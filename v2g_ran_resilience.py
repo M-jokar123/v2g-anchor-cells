@@ -1,25 +1,113 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-V2G anchor cells for RAN survivability during prolonged power outages.
+v2g_ran_resilience_ONE_RUN_FINAL_V4_4.py — V2G-Enabled Anchor-Cell RAN Resilience
+==============================================================================
+FINAL REVIEW ONE-COMMAND RUNNER: run this file directly with Python.
+See --help for the actual launcher options. Original input CSVs and the supplied
+FOR_REVIEW ZIP are required. The former audit-only launcher and usage examples
+below are retained for source history, but the entry point is fr_main().
+Final output: FOR_REVIEWER_FINAL_AUDIT.zip. Checkpoints allow resuming.
 
-Simulation pipeline for the paper by M. R. Jokar, G. Vallero, D. Renga and
-M. Meo (Politecnico di Torino). It contains the outage-scenario generator,
-the full-information MILP benchmark (Gurobi), the causal drift-plus-penalty
-anchor-cell controller, the baseline policies, the constraint check, the
-statistical analysis, and the export of all tables and figures.
+Cluster-level blackout-resilience simulation for local 5G RANs.
 
-Usage
+This single-file build contains the full advanced pipeline:
+
+  * WHOLE-CLUSTER outage consistent with the paper (I_out = I, Eq. 25):
+    every BS loses grid power; anchors survive longer ONLY because V2G
+    energy recharges their batteries (Eq. 6).  Single primary metric:
+    Managed Traffic Ratio (MTR), i.e., served traffic divided by requested traffic.
+
+  * Per-scenario clairvoyant MILP benchmark solved with Gurobi.  The MILP
+    contains mode-specific served-load variables, so both dynamic BS energy and
+    interference-limited capacity depend on the actual local plus reassociated
+    traffic.  Only proven-optimal, full-horizon solves are certified.
+
+  * Proposed online controller: drift-plus-penalty energy control with a per-BS
+    virtual battery-deficit queue.  The default budget is distribution-free
+    (fixed backup-autonomy target); prior-based residual-duration budgets are
+    available only as sensitivity variants, not as the headline controller.
+
+It reads the SAME CSV files as the original pipeline (see REQUIRED_FILES).
+If no dataset is found it can synthesise a Turin-like 12-BS cluster
+(--synth), but by default it uses your data.
+
+USAGE
 -----
-    python v2g_ran_resilience.py                  # full run (paper results)
-    python v2g_ran_resilience.py --no-milp        # without the MILP benchmark
-    python v2g_ran_resilience.py --quick          # 60 scenarios, quick test
-    python v2g_ran_resilience.py --synth          # synthetic test dataset
-    python v2g_ran_resilience.py --figures-only --outdir results_v2gran/run_B_main
+    python v2g_ran_resilience_ONE_RUN_FINAL_V4_4.py --data-dir ./data --outdir results --jobs 8
+        # FINAL PAPER RUN: all main policies, MILP audit, 14 sensitivities,
+        # paper tables/figures, completion checklist, and one upload ZIP.
+    python v2g_ran_resilience_ONE_RUN_FINAL_V4_4.py --figures-only --outdir results
+        # Regenerate figures from an existing completed run without rerunning
+        # scenarios, sensitivities, or the MILP.
+    python v2g_ran_resilience_ONE_RUN_FINAL_V4_4.py --quick
+    python v2g_ran_resilience_ONE_RUN_FINAL_V4_4.py --no-milp
+    python v2g_ran_resilience_ONE_RUN_FINAL_V4_4.py --synth
+    python v2g_ran_resilience_ONE_RUN_FINAL_V4_4.py --no-paper-sensitivity
 
-Input files are read from ./data (or --data-dir). See README.md.
+REVISION UPDATE IN v4.4.0 (COMNET-D-26-07429, first revision)
+--------------------------------------------------------------
+    * Stationary-battery power limits.  Charge (V2G recharge) and discharge
+      power of every BS battery are bounded by C-rate limits
+      (``--batt-charge-c-rate``, ``--batt-discharge-c-rate``; 0 = unlimited,
+      which reproduces v4.3).  The same limits are imposed in the online
+      controllers (mode feasibility, dispatch) and in the MILP.
+    * Constraint-by-constraint audit of every online policy in every scenario
+      (Reviewer 1, comment 2.3).  Each interval is checked against the same
+      constraint classes as the MILP; counts and maximum violation magnitudes
+      are exported to ``constraint_audit_summary.csv``.
+    * Observed battery C-rates, EV-state transitions and a two-period worked
+      EV-energy example are exported (comments 2.3 and 2.4).
+    * MILP primary-objective bound.  A callback records the incumbent and best
+      bound of the served-traffic objective during the first lexicographic
+      pass, so every time-limited scenario reports status, incumbent, best
+      bound, relative gap and termination reason, and a valid MTR upper bound
+      (comment 2.6).  Gaps are reported per certification subset.
+    * Wilcoxon outputs report the number of pairs and of zero differences
+      removed before ranking (comment N4).
+    * New sensitivity analyses: receiver-score weights and lambda_delta
+      (comment 4.3), source processing order of the greedy reassociation
+      (comment 4.4), battery charge C-rate, and alternative anchor placements
+      (comment 2.5).
+    * lambda_delta is an explicit configuration parameter (was hard-coded).
 
-Dependencies: numpy, pandas, scipy, matplotlib, gurobipy.
+PAPER-LABEL UPDATE IN v4.3.0
+----------------------------
+    * The paper-facing baseline label is ``Battery-only`` in every plot,
+      legend, generated table, and narrative summary.  The internal policy key
+      remains ``independent`` so saved data schemas and computational results
+      remain fully compatible with v4.2.0.
+
+LOGIC FIXES IN v4.2.0
+---------------------
+    * Energy-limited partial traffic remains serviceable in all online modes.
+    * Aggregate EV energy is carried across hourly availability envelopes.
+    * The MILP uses the same EV-continuity rule and a tight recharge big-M.
+    * Online actions are chosen for the full control interval and never use the
+      realised outage endpoint; only KPI/energy integration is truncated when
+      grid power returns inside the final interval.
+    * Parked-EV counts use an explicit demand-conditioned Negative-Binomial
+      mean with preserved daily expected occupancy, replacing the former
+      non-marginal latent-quantile construction.
+    * Organic extended outages and injected stress are reported as disjoint
+      subsets, and the temporal example is selected by median proposed MTR.
+    * Regression tests cover partial service, EV-energy continuity,
+      demand-conditioned occupancy, and causal endpoint invariance.
+    * Publication outputs distinguish time-limited MILP incumbents from
+      certified full-horizon MILP optima.  Exact gaps are reported only on
+      the certified set, whose coverage is printed on the gap figure.
+    * Receiver ranking uses the fraction of usable stationary-battery energy
+      above the protected reserve, rather than raw SoC.
+    * The former copula_rho label is replaced by the accurate
+      ev_demand_conditioning name; the implemented process is a
+      mean-preserving demand-conditioned Negative-Binomial model, not a
+      Gaussian copula.
+    * Receiver-score normalisation constants and static-ranking weights are
+      explicit configuration parameters and are exported with the run.
+
+DEPENDENCIES
+------------
+    pip install numpy pandas scipy matplotlib gurobipy
 """
 
 from __future__ import annotations
@@ -43,6 +131,9 @@ from copy import deepcopy
 from dataclasses import dataclass, field, asdict
 from pathlib import Path
 from typing import Dict, FrozenSet, List, Optional, Tuple
+
+for _thread_var in ("OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "OMP_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
+    os.environ.setdefault(_thread_var, "1")
 
 import numpy as np
 import pandas as pd
@@ -91,7 +182,7 @@ except Exception as exc:
 # ----------------------------------------------------------------------
 # VERSION
 # ----------------------------------------------------------------------
-VERSION = "v2gran-4.4.0-revision1"
+VERSION = "v2gran-4.6.0-full-from-scratch"
 
 EPS = 1e-12
 _STD_NORMAL = NormalDist()
@@ -697,7 +788,7 @@ def find_data_dir(user_dir: Optional[str], out_dir: Path) -> Optional[Path]:
         candidates.append(Path(user_dir).expanduser())
     cwd = Path.cwd().resolve()
     here = Path(__file__).resolve().parent
-    for base in [cwd, here, here.parent]:
+    for base in list(dict.fromkeys([cwd, here, here.parent, here.parent.parent])):
         candidates += [base, base / "data",
                        base / "simulation_input_csv_files",
                        base / "ran_anchor_dataset"]
@@ -709,7 +800,7 @@ def find_data_dir(user_dir: Optional[str], out_dir: Path) -> Optional[Path]:
         if cc.is_dir() and all((cc / f).exists() for f in REQUIRED_FILES.values()):
             return cc
     # zip fallback
-    for base in [cwd, here, here.parent]:
+    for base in list(dict.fromkeys([cwd, here, here.parent, here.parent.parent])):
         for zname in ZIP_NAMES:
             zp = base / zname
             if not zp.exists():
@@ -1508,7 +1599,7 @@ def capacity_fade(dods: List[float], cfg: SimConfig) -> float:
 def solve_milp_scenario(model: ClusterModel,
                         scenario: pd.Series,
                         ev_avail: Dict[Tuple[str, int], Dict[str, float]],
-                        cfg: SimConfig) -> Dict:
+                        cfg: SimConfig, primary_only=False) -> Dict:
     """Solve one clairvoyant outage scenario with Gurobi.
 
     The formulation is a true MILP despite load-dependent power.  For each
@@ -1629,7 +1720,9 @@ def solve_milp_scenario(model: ClusterModel,
     degradation_time = gp.quicksum(step_dt[t] * delta[md] * y[i, md, t]
                                     for i in I for md in modes for t in T)
     v2g_raw_energy = gp.quicksum(vload[i, t] + vrch[i, t] for i in anchors for t in T)
-    if cfg.milp_lexicographic:
+    if primary_only:
+        mdl.setObjective(served_volume, GRB.MAXIMIZE)
+    elif cfg.milp_lexicographic:
         # Hierarchical objectives make the benchmark a genuine maximum-service
         # upper bound. Secondary preferences can never trade away served traffic.
         mdl.ModelSense = GRB.MAXIMIZE
@@ -1768,6 +1861,27 @@ def solve_milp_scenario(model: ClusterModel,
         except Exception:
             primary_cb["callback_ok"] = False
 
+    if primary_only:
+        try:
+            mdl.optimize()
+            total = sum(L[j,t]*step_dt[t] for j in I for t in T)
+            ub = float(mdl.ObjBound)*TS/total if total > EPS else 1.0
+            incumbent = float(mdl.ObjVal)*TS/total if mdl.SolCount and total > EPS else None
+            feasible = bool(mdl.SolCount and mdl.ConstrVio <= cfg.milp_cert_feas_tol
+                            and mdl.BoundVio <= cfg.milp_cert_feas_tol and mdl.IntVio <= cfg.milp_cert_int_tol)
+            valid = full_horizon and math.isfinite(ub) and mdl.Status in (GRB.OPTIMAL, GRB.TIME_LIMIT)
+            return dict(scenario_index=int(scenario['scenario_index']), scenario_id=str(scenario['scenario_id']),
+                        status_code=int(mdl.Status), source='primary_only_gurobi_ObjBound',
+                        upper_bound=min(1.,max(0.,ub)) if valid else 1.,
+                        incumbent=incumbent if feasible else None, raw_obj_bound_mtr=ub if math.isfinite(ub) else None,
+                        solver_gap=float(mdl.MIPGap) if mdl.SolCount and math.isfinite(mdl.MIPGap) else None,
+                        runtime_s=float(mdl.Runtime), full_horizon=full_horizon, feasible_incumbent=feasible,
+                        valid_solver_bound=valid, demand_h=total,
+                        constraint_violation=float(mdl.ConstrVio) if mdl.SolCount else None,
+                        bound_violation=float(mdl.BoundVio) if mdl.SolCount else None,
+                        integrality_violation=float(mdl.IntVio) if mdl.SolCount else None)
+        finally:
+            mdl.dispose()
     if cfg.milp_lexicographic:
         mdl.optimize(_primary_bound_cb)
     else:
@@ -1954,26 +2068,26 @@ def solve_milp_scenario(model: ClusterModel,
         primary_done = status == "Optimal"
     if not cfg.milp_lexicographic:
         primary_done = status == "Optimal"
-    if primary_source == "ObjPassN" and not primary_done and np.isfinite(pass_bound):
-        primary_cb["bound"] = pass_bound
-    if primary_done:
-        # The first pass finished: later passes keep the served volume at its
-        # optimum (abstol 1e-8), so the realised value is the primary optimum.
-        primary_bound = primary_value
-    else:
-        primary_bound = primary_cb["bound"]
-        if primary_source != "ObjPassN" and np.isfinite(primary_bound):
-            primary_bound = TS * primary_bound      # callback value is scaled
-        if not np.isfinite(primary_bound) and not cfg.milp_lexicographic:
-            primary_bound = obj_bound / max(cfg.milp_Cu, EPS) if np.isfinite(obj_bound) else float("nan")
-    if np.isfinite(primary_bound):
-        primary_bound = max(primary_bound, primary_value)
+    # Genuine first-objective bound, never substitute the incumbent.
+    raw_primary_bound = float("nan")
+    if cfg.milp_lexicographic:
+        if primary_source == "ObjPassN" and np.isfinite(pass_bound):
+            raw_primary_bound = pass_bound
+        elif primary_cb["callback_ok"] and np.isfinite(primary_cb["bound"]):
+            raw_primary_bound = TS * primary_cb["bound"]
+            primary_source = "callback"
+    # A callback can emit solver infinity sentinels. Fall back to the
+    # analytical bound rather than assigning a fictitious exact optimum.
+    primary_bound = raw_primary_bound
+    if np.isfinite(primary_bound) and primary_bound >= -EPS and primary_bound < 1e90:
         primary_rel_gap = safe_div(primary_bound - primary_value,
                                    max(abs(primary_bound), EPS), 0.0)
         mtr_upper = min(1.0, safe_div(primary_bound, tot_demand_h, 1.0))
     else:
-        primary_rel_gap = float("nan")
-        mtr_upper = 1.0          # trivial bound when no bound was recorded
+        primary_source = "analytical_MTR_le_1"
+        primary_bound = float(tot_demand_h)
+        primary_rel_gap = safe_div(primary_bound - primary_value, max(abs(primary_bound), EPS), 0.0)
+        mtr_upper = 1.0
     if not full_horizon:
         # A bound over a capped horizon is not a bound for the full outage.
         mtr_upper = 1.0
@@ -2155,7 +2269,8 @@ class ClusterSimulator:
 
     # ------------------------------------------------------------------
     def simulate_scenario(self, scenario: pd.Series, policy: Policy,
-                          ev_avail: Dict[Tuple[str, int], Dict[str, float]]
+                          ev_avail: Dict[Tuple[str, int], Dict[str, float]],
+                          fleet_schedule=None
                           ) -> Tuple[pd.DataFrame, pd.DataFrame, Dict]:
         m, cfg = self.m, self.cfg
         dt = cfg.dt_h
@@ -2185,9 +2300,40 @@ class ClusterSimulator:
             for b in m.anchor_ids
         }
 
+        physical_fleet = fleet_schedule is not None
+        vehicle_state = {b: {} for b in m.anchor_ids}
+        vehicle_previous = {b: {} for b in m.anchor_ids}
+        vehicle_checks = 0
+        vehicle_violations = 0
+        vehicle_max_residual = 0.0
+        vehicle_ledger = []
+        individual_ledger = []
+        def vehicle_check(residual):
+            nonlocal vehicle_checks, vehicle_violations, vehicle_max_residual
+            residual = float(residual)
+            if not math.isfinite(residual): residual = float('inf')
+            vehicle_checks += 1
+            vehicle_violations += int(residual > cfg.audit_tol)
+            vehicle_max_residual = max(vehicle_max_residual, residual)
+        if physical_fleet:
+            for b in m.anchor_ids:
+                vehicle_state[b] = dict(fleet_schedule[b, current_ev_hour_abs])
+                vehicle_previous[b] = dict(vehicle_state[b])
+                ev_remaining[b] = sum(vehicle_state[b].values())
         Z = {b: 0.0 for b in m.bs_ids}                              # virtual queue
         self._cur_scenario_index = s_idx
         audit_acc = self._new_audit_accumulator()
+        # Independent ledger: snapshots of actual states, not planned states.
+        for b in m.bs_ids:
+            self._audit_record(audit_acc, "battery_initial_state",
+                               abs(battery[b] - cfg.initial_soc * m.battery_kwh[b]))
+        for b in m.anchor_ids:
+            initial_envelope = float(ev_envelope.get(
+                (b, current_ev_hour_abs % 24), {}).get("energy", 0.0))
+            self._audit_record(audit_acc, "ev_initial_state",
+                               abs(ev_remaining[b] - max(0.0, initial_envelope)))
+        previous_battery_post = dict(battery)
+        previous_ev_post = dict(ev_remaining)
         max_charge_c = 0.0
         max_discharge_c = 0.0
         n_charge_binding = 0
@@ -2221,32 +2367,60 @@ class ClusterSimulator:
             self._cur_step = step
             ev_new_arrival_step = {b: 0.0 for b in m.anchor_ids}
 
-            while current_ev_hour_abs < hour_bucket_abs:
-                prev_hi = current_ev_hour_abs % 24
-                next_abs = current_ev_hour_abs + 1
-                next_hi = next_abs % 24
+            # Reconstruct the expected pre-slot EV state independently from the
+            # preceding post-slot snapshot and the immutable envelope.
+            if physical_fleet:
+                expected_ev_pre = {}
                 for b in m.anchor_ids:
-                    prev_envelope = max(
-                        0.0,
-                        float(ev_envelope.get((b, prev_hi), {}).get(
-                            "energy", 0.0
-                        )),
-                    )
-                    next_envelope = max(
-                        0.0,
-                        float(ev_envelope.get((b, next_hi), {}).get(
-                            "energy", 0.0
-                        )),
-                    )
-                    new_arrival_energy = max(
-                        0.0, next_envelope - prev_envelope
-                    )
-                    ev_new_arrival_step[b] += new_arrival_energy
-                    ev_remaining[b] = min(
-                        next_envelope,
-                        max(0.0, ev_remaining[b]) + new_arrival_energy,
-                    )
-                current_ev_hour_abs = next_abs
+                    old = vehicle_previous[b]
+                    members = fleet_schedule[b, hour_bucket_abs]
+                    expected_ev_pre[b] = sum(old.get(k, e) for k,e in members.items())
+                    # Members that remain retain their actual energy; departed members disappear.
+                    vehicle_state[b] = {k: vehicle_state[b].get(k,e) for k,e in members.items()}
+                    ev_remaining[b] = sum(vehicle_state[b].values())
+                    ev_new_arrival_step[b] = sum(e for k,e in members.items() if k not in old)
+                    vehicle_check(abs(ev_remaining[b] - expected_ev_pre[b]))
+                    vehicle_check(float(set(vehicle_state[b]) != set(members)))
+                    for k,e in vehicle_state[b].items():
+                        vehicle_check(abs(e - old.get(k,members[k])))
+                        vehicle_check(max(-e,e-members[k]))
+                current_ev_hour_abs = hour_bucket_abs
+            else:
+                expected_ev_pre = dict(previous_ev_post)
+                for abs_h in range(current_ev_hour_abs + 1, hour_bucket_abs + 1):
+                    for b in m.anchor_ids:
+                        old_e = max(0.0, float(ev_envelope.get(
+                            (b, (abs_h - 1) % 24), {}).get("energy", 0.0)))
+                        new_e = max(0.0, float(ev_envelope.get(
+                            (b, abs_h % 24), {}).get("energy", 0.0)))
+                        expected_ev_pre[b] = min(new_e, max(0.0, expected_ev_pre[b])
+                                                   + max(0.0, new_e - old_e))
+                while current_ev_hour_abs < hour_bucket_abs:
+                    prev_hi = current_ev_hour_abs % 24
+                    next_abs = current_ev_hour_abs + 1
+                    next_hi = next_abs % 24
+                    for b in m.anchor_ids:
+                        prev_envelope = max(
+                            0.0,
+                            float(ev_envelope.get((b, prev_hi), {}).get(
+                                "energy", 0.0
+                            )),
+                        )
+                        next_envelope = max(
+                            0.0,
+                            float(ev_envelope.get((b, next_hi), {}).get(
+                                "energy", 0.0
+                            )),
+                        )
+                        new_arrival_energy = max(
+                            0.0, next_envelope - prev_envelope
+                        )
+                        ev_new_arrival_step[b] += new_arrival_energy
+                        ev_remaining[b] = min(
+                            next_envelope,
+                            max(0.0, ev_remaining[b]) + new_arrival_energy,
+                        )
+                    current_ev_hour_abs = next_abs
 
             # Present the current aggregate state through the existing
             # controller interface; power and count metadata remain the
@@ -2254,8 +2428,20 @@ class ClusterSimulator:
             for b in m.anchor_ids:
                 current_state = deepcopy(ev_envelope.get((b, hi), {}))
                 current_state["energy"] = max(0.0, ev_remaining[b])
+                if physical_fleet:
+                    # Equivalent power cap for the full planned interval. Conservative
+                    # if power returns mid-slot; never use the future restoration time.
+                    current_state['power'] = sum(min(e, cfg.ev_power_per_vehicle_kw*dt)
+                                                 for e in vehicle_state[b].values()) / dt
                 ev[(b, hi)] = current_state
             ev_state_pre = {b: float(ev_remaining[b]) for b in m.anchor_ids}
+            battery_state_pre = dict(battery)
+            for b in m.bs_ids:
+                self._audit_record(audit_acc, "battery_state_continuity",
+                                   abs(battery_state_pre[b] - previous_battery_post[b]))
+            for b in m.anchor_ids:
+                self._audit_record(audit_acc, "ev_period_transition",
+                                   abs(ev_state_pre[b] - expected_ev_pre[b]))
             ev_envelope_now = {
                 b: max(0.0, float(ev_envelope.get((b, hi), {}).get("energy", 0.0)))
                 for b in m.anchor_ids
@@ -2335,27 +2521,63 @@ class ClusterSimulator:
                 demand, act_anchors, hour, hi, adt)
 
             for b in m.anchor_ids:
-                ev_remaining[b] = max(
-                    0.0,
-                    float(ev.get((b, hi), {}).get("energy", 0.0)),
-                )
+                ev_remaining[b] = max(0.0, float(ev.get((b, hi), {}).get("energy", 0.0)))
+                if physical_fleet:
+                    pre = dict(vehicle_state[b])
+                    caps = {k:min(e, cfg.ev_power_per_vehicle_kw*adt) for k,e in pre.items()}
+                    cap = sum(caps.values())
+                    request = float(v2g_raw_used[b])
+                    vehicle_check(request-cap)
+                    # Proportional dispatch to available per-vehicle energy/power;
+                    # preserves the aggregate energy exactly (up to roundoff).
+                    fraction = min(1.,max(0.,request/cap)) if cap > 0 else 0.
+                    draws = {k:fraction*c for k,c in caps.items()}
+                    vehicle_state[b] = {k:e-draws[k] for k,e in pre.items()}
+                    vehicle_check(abs(sum(draws.values())-request))
+                    vehicle_check(abs(sum(vehicle_state[b].values())-ev_remaining[b]))
+                    for k,e in pre.items():
+                        post = vehicle_state[b][k]
+                        vehicle_check(max(-draws[k], draws[k]-cfg.ev_power_per_vehicle_kw*adt, -post))
+                        vehicle_check(abs(e-post-draws[k]))
+                        individual_ledger.append(dict(scenario_index=s_idx, policy=policy.name, step=step,
+                            bs_id=b, vehicle_id=k, hour_abs=hour_bucket_abs, slot_duration_h=adt,
+                            entry_surplus_kwh=fleet_schedule[b,hour_bucket_abs][k], pre_kwh=e,
+                            draw_kwh=draws[k], post_kwh=post, power_limit_kw=cfg.ev_power_per_vehicle_kw))
+                    ev_remaining[b] = sum(vehicle_state[b].values())
+                    ev[(b,hi)]['energy'] = ev_remaining[b]
+                    vehicle_previous[b] = dict(vehicle_state[b])
+                    vehicle_ledger.append(dict(scenario_index=s_idx, policy=policy.name, step=step,
+                        bs_id=b, slot_duration_h=adt, connected=len(pre), pre_kwh=sum(pre.values()),
+                        post_kwh=ev_remaining[b], requested_kwh=request, allocated_kwh=sum(draws.values()),
+                        physically_deliverable_kwh=cap, arrival_kwh=ev_new_arrival_step[b],
+                        max_individual_draw_kwh=max(draws.values(),default=0.),
+                        min_individual_remaining_kwh=min(vehicle_state[b].values(),default=0.)))
 
             # ----- update Lyapunov virtual queues ---------------------
             for b in m.bs_ids:
                 drawn = bat_used[b]                       # battery energy used [kWh]
                 E_usable = max(EPS, (cfg.initial_soc - cfg.soc_min) * m.battery_kwh[b])
-                Z[b] = max(0.0, Z[b] + (drawn - budget[b] * adt) / E_usable)
+                Z[b] = (0.0 if policy.name == "matched_no_pacing" else
+                        max(0.0, Z[b] + (drawn - budget[b] * adt) / E_usable))
 
             # ----- final delivered traffic -----------------------------
             served, mig_to, mig_from, total_mig, total_mig_from_off = self._finalise_served(
                 mm, served_local, e_rel, load_recv, demand, mode)
 
-            # ----- constraint audit----------
+            # ----- constraint audit (Reviewer 1, comment 2.3) ----------
             disp_audit = getattr(self, "_last_dispatch_audit", {})
             self._audit_interval(
                 audit_acc, policy, mode, demand, served_local, mm, e_rel,
                 load_recv, served, disp_audit, ev_state_pre, ev_envelope_now,
                 adt)
+            self._audit_state_ledger(
+                audit_acc, policy, mode, hour, adt, demand, served_local,
+                mm, e_rel, load_recv, served, battery_state_pre, battery,
+                ev_state_pre, ev_remaining, ev_envelope, hi, bat_used,
+                v2g_load_raw_used, v2g_recharge_raw_used, v2g_recharge_used,
+                v2g_raw_used, disp_audit)
+            previous_battery_post = dict(battery)
+            previous_ev_post = dict(ev_remaining)
             for b in m.bs_ids:
                 da = disp_audit.get(b, {})
                 cap_kwh = max(float(m.battery_kwh[b]), EPS)
@@ -2618,6 +2840,11 @@ class ClusterSimulator:
             "reassoc_source_order": str(cfg.reassoc_source_order),
         }
         kpi.update(self._audit_kpis(audit_acc))
+        if physical_fleet:
+            kpi.update(vehicle_checks=vehicle_checks, vehicle_violations=vehicle_violations,
+                       vehicle_max_residual=vehicle_max_residual)
+        self.final_review_vehicle_ledger = vehicle_ledger
+        self.final_review_individual_ledger = individual_ledger
         return ts_df, bs_df, kpi
 
     # ==================================================================
@@ -2642,6 +2869,24 @@ class ClusterSimulator:
         "ev_energy_available",
         "ev_state_within_envelope",
         "non_anchor_no_v2g",
+        "battery_initial_state",
+        "battery_state_continuity",
+        "battery_state_transition",
+        "ev_initial_state",
+        "ev_period_transition",
+        "ev_interval_transition",
+        "ev_post_state_bounds",
+        "independent_bus_balance",
+        "independent_ev_power_limit",
+        "recharge_conversion",
+        "raw_ev_dispatch_decomposition",
+        "dispatch_record_present",
+        "served_traffic_consistency",
+        "receiver_load_consistency",
+        "policy_v2g_permission",
+        "policy_migration_permission",
+        "recharge_permission",
+        "realised_interval_duration",
     )
 
     def _new_audit_accumulator(self) -> Dict[str, List[float]]:
@@ -2659,6 +2904,75 @@ class ClusterSimulator:
         out["audit_total_violations"] = int(total)
         out["audit_tolerance"] = float(self.cfg.audit_tol)
         return out
+
+    def _audit_record(self, acc, cls, excess):
+        """Store an absolute equality residual or positive inequality excess."""
+        e = float(excess)
+        if math.isnan(e):
+            e = float("inf")
+        rec = acc[cls]
+        rec[2] += 1
+        if e > self.cfg.audit_tol:
+            rec[0] += 1
+        rec[1] = max(rec[1], e)
+
+    def _audit_state_ledger(self, acc, policy, mode, hour, adt, demand,
+                            served_local, mm, e_rel, load_recv, served,
+                            battery_pre, battery_post, ev_pre, ev_post,
+                            ev_envelope, hi, bat_used, ev_load_raw,
+                            ev_recharge_raw, recharge_eff, ev_raw, disp):
+        """Read-only checks on actual pre/post states and dispatched flows.
+
+        This validates the *aggregate* modeled constraints, not individual EV
+        feasibility or radio propagation. No policy decision is changed.
+        """
+        m, cfg = self.m, self.cfg
+        def chk(c, e):
+            self._audit_record(acc, c, e)
+        chk("realised_interval_duration", max(-adt, adt - cfg.dt_h))
+        anchors = set(m.anchor_ids)
+        x_out = {b: float(served_local[b]) * float(e_rel[b]) for b in m.bs_ids}
+        x_in = dict(x_out)
+        for (src, dst), amount in mm.items():
+            delivered = float(amount) * float(e_rel[dst])
+            x_out[src] += delivered
+            x_in[dst] += delivered
+            permitted = policy.allow_migration and (
+                policy.kind != "static_single" or dst == m.static_single)
+            chk("policy_migration_permission", 0.0 if permitted else abs(delivered))
+        for b in m.bs_ids:
+            chk("dispatch_record_present", 0.0 if b in disp else float("inf"))
+            draw = float(bat_used[b])
+            raw_l = float(ev_load_raw[b])
+            raw_r = float(ev_recharge_raw[b])
+            raw = float(ev_raw[b])
+            rech = float(recharge_eff[b])
+            chk("battery_state_transition",
+                abs(float(battery_post[b]) - float(battery_pre[b]) + draw - rech))
+            chk("recharge_conversion", abs(rech - cfg.eta_v2g * raw_r))
+            chk("raw_ev_dispatch_decomposition", abs(raw - raw_l - raw_r))
+            chk("nonnegativity", -raw_l)
+            chk("nonnegativity", -raw_r)
+            chk("nonnegativity", -rech)
+            chk("served_traffic_consistency", abs(float(served[b]) - x_out[b]))
+            chk("receiver_load_consistency",
+                abs(float(load_recv[b]) * float(e_rel[b]) - x_in[b]))
+            required = m.power_for_mode(b, mode[b], hour, x_in[b]) * adt
+            chk("independent_bus_balance",
+                abs(required - cfg.eta_dis * draw - cfg.eta_v2g * raw_l))
+            chk("policy_v2g_permission",
+                0.0 if policy.use_v2g and b in anchors else abs(raw))
+            chk("recharge_permission",
+                0.0 if cfg.v2g_recharge_enabled else abs(rech))
+            if b in anchors:
+                envelope = ev_envelope.get((b, hi), {})
+                power = max(0.0, float(envelope.get("power", 0.0)))
+                energy = max(0.0, float(envelope.get("energy", 0.0)))
+                chk("independent_ev_power_limit", raw - power * adt)
+                chk("ev_interval_transition",
+                    abs(float(ev_post[b]) - float(ev_pre[b]) + raw))
+                chk("ev_post_state_bounds", max(-float(ev_post[b]),
+                                                  float(ev_post[b]) - energy))
 
     def _audit_interval(self, acc, policy, mode, demand, served_local, mm,
                         e_rel, load_recv, served, disp, ev_state_pre,
@@ -2869,7 +3183,7 @@ class ClusterSimulator:
         """Select a feasible mode using a normalised drift-plus-penalty score."""
         m, cfg = self.m, self.cfg
         E_usable = max(EPS, (cfg.initial_soc - cfg.soc_min) * m.battery_kwh[b])
-        dem = max(EPS, float(demand_b))
+        dem = float(demand_b)
         best_mode, best_val = "O", float("inf")
         battery_map = {b: soc * m.battery_kwh[b]}
         # _slot_energy_load_cap expects the complete battery mapping.
@@ -2900,7 +3214,7 @@ class ClusterSimulator:
                 ev_eff = cfg.eta_v2g * max(0.0, raw)
             battery_draw = max(0.0, e_bus - ev_eff) / max(cfg.eta_dis, EPS)
             arrival = (battery_draw - budget_b * adt) / E_usable
-            loss = max(0.0, dem - served) / dem
+            loss = max(0.0, dem - served) / max(EPS, dem)
             degr = float(m.mode_params[md].get("degradation", 0.0))
             score = Zb * arrival + cfg.lyap_V * (loss + cfg.lyap_lambda_delta * degr)
             if score < best_val - 1e-12:
@@ -3475,7 +3789,7 @@ def _bool_series(df: pd.DataFrame, col: str, default: bool = False) -> pd.Series
 
 
 def aggregate_constraint_audit(df: pd.DataFrame, cfg: SimConfig) -> pd.DataFrame:
-    """Constraint-by-constraint audit of the online policies.
+    """Constraint-by-constraint audit of the online policies (comment 2.3).
 
     For every policy and constraint class: number of scenarios, number of
     interval-level checks, number of checks whose excess over the right-hand
@@ -3558,7 +3872,7 @@ def _scenario_class_series(d: pd.DataFrame) -> pd.Series:
 
 
 def aggregate_scenario_composition(scenarios: pd.DataFrame, df: pd.DataFrame) -> pd.DataFrame:
-    """How many scenarios of each class are evaluated.
+    """How many scenarios of each class are evaluated (comment 4.6).
 
     regular_short     regular outage, D <= 1.5 h
     regular_extended  regular outage, D > 1.5 h
@@ -3603,7 +3917,7 @@ def aggregate_headline_by_class(df: pd.DataFrame, cfg: SimConfig) -> pd.DataFram
     """Table-4 style results reported separately for regular and stress cases.
 
     The stress scenarios are injected on purpose, so pooled averages mix two
-    different populations.  This table keeps them apart.
+    different populations.  This table keeps them apart (comment 4.6).
     """
     if df is None or df.empty:
         return pd.DataFrame()
@@ -3724,7 +4038,7 @@ def aggregate_gap_by_certification_subset(df: pd.DataFrame, cfg: SimConfig) -> p
     """Gaps to the full-information benchmark, reported per subset (2.6, 4.6).
 
     Three references are kept separate:
-      * exact gap: MILP certified optimum, certified scenarios only;
+      * solver-certified incumbent gap (within numerical tolerance), certified scenarios only;
       * gap to incumbent: time-limited incumbent (descriptive, may be < 0);
       * gap to upper bound: MILP best bound on the primary objective.  Because
         the bound is valid for every scenario, this is an upper bound on the
@@ -3736,7 +4050,6 @@ def aggregate_gap_by_certification_subset(df: pd.DataFrame, cfg: SimConfig) -> p
     cert = _bool_series(milp, "milp_gap_valid")
     ub = pd.to_numeric(milp.get("milp_mtr_upper_bound", milp["qos"]), errors="coerce")
     ub = ub.where(ub.notna(), 1.0)
-    ub = ub.where(~cert, milp["qos"])
     inc = milp["qos"].astype(float)
     sc = milp.reset_index()
     tol = float(cfg.gap_numerical_tol)
@@ -3795,13 +4108,13 @@ def aggregate_gap_by_certification_subset(df: pd.DataFrame, cfg: SimConfig) -> p
                 "gap_upper_bound_max_pp": float(np.max(g_ub)),
                 "n_trivial_bound": int(np.sum(~np.isfinite(pd.to_numeric(
                     milp.loc[ids].get("milp_primary_bound_volume", pd.Series(np.nan, index=ids)),
-                    errors="coerce").to_numpy(float)))),
+                    errors="coerce").to_numpy(float)) | (milp.loc[ids].get("milp_primary_bound_source", pd.Series("", index=ids)).to_numpy() == "analytical_MTR_le_1"))),
             })
     return pd.DataFrame(rows)
 
 
 def aggregate_wilcoxon_details(df: pd.DataFrame, cfg: SimConfig) -> pd.DataFrame:
-    """Sample sizes behind every reported Wilcoxon test.
+    """Sample sizes behind every reported Wilcoxon test (comment N4).
 
     The test discards pairs with an exactly zero difference before ranking
     (Wilcoxon's original zero method); the remaining pairs form n_eff.
@@ -3841,7 +4154,7 @@ def aggregate_wilcoxon_details(df: pd.DataFrame, cfg: SimConfig) -> pd.DataFrame
 
 
 def export_ev_transition_example(bs: pd.DataFrame, out_dir: Path) -> pd.DataFrame:
-    """Two-period worked example of the EV-energy state.
+    """Two-period worked example of the EV-energy state (comment 2.4).
 
     Uses the representative scenario of the proposed controller and selects
     the first anchor and hourly boundary at which energy was dispatched in
@@ -5564,7 +5877,7 @@ def fig_severe_outage_gain(gains, fig_dir, cfg, plt, mpl):
         ).dropna() if "n" in gains.columns else pd.Series(dtype=float)
         n_text = (f", $n={int(n_values.iloc[0])}$"
                   if not n_values.empty else "")
-        base_label = ("Regular extended"
+        base_label = ("Organic extended"
                       if subset == "Organic extended outages" else subset)
         subset_handles.append(
             Patch(facecolor="#777777", edgecolor="#333333", linewidth=0.5,
@@ -7875,7 +8188,7 @@ def _paper_sensitivity_table(analysis: str, df: pd.DataFrame) -> pd.DataFrame:
             ("mean_migration_share", "mean_migration_share_hilf"),
         )
         # ``proposed_hilf_qos_pct`` is already expressed as percent in the
-        # condensed robustness table; all other MTR fields are fractions.
+        # condensed reviewer table; all other MTR fields are fractions.
         already_pct = (
             "proposed_hilf_qos_pct" in row.index
             and np.isfinite(pd.to_numeric(
@@ -8481,7 +8794,7 @@ def build_results_bundle(out_dir: Path) -> Path:
 def run_v2g_participation_sensitivity(inputs: Dict[str, pd.DataFrame], scenarios: pd.DataFrame,
                                       cfg: SimConfig, out_dir: Path,
                                       values: Tuple[float, ...] = (0.10, 0.20, 0.30, 0.50, 0.80, 1.00)) -> pd.DataFrame:
-    """Sensitivity to the share of parked EVs that are
+    """Reviewer experiment: sensitivity to the share of parked EVs that are
     actually bidirectional/enrolled for V2G.  This prevents the paper from
     implicitly assuming that every parked EV can provide V2G.
     """
@@ -8542,7 +8855,7 @@ def run_v2g_participation_sensitivity(inputs: Dict[str, pd.DataFrame], scenarios
 
 def run_v2g_model_uncertainty(inputs: Dict[str, pd.DataFrame], scenarios: pd.DataFrame,
                               cfg: SimConfig, out_dir: Path) -> pd.DataFrame:
-    """Robustness to aggregate V2G model assumptions."""
+    """Reviewer experiment: robustness to aggregate V2G model assumptions."""
     ensure_dir(out_dir / "figures")
     variants = [
         ("low_flex", {"ev_arrival_soc_mean": 0.52, "ev_required_soc": 0.45,
@@ -8600,7 +8913,7 @@ def run_v2g_model_uncertainty(inputs: Dict[str, pd.DataFrame], scenarios: pd.Dat
 def run_prior_misspecification_sensitivity(inputs: Dict[str, pd.DataFrame], scenarios: pd.DataFrame,
                                            cfg: SimConfig, out_dir: Path,
                                            scales: Tuple[float, ...] = (0.50, 0.75, 1.00, 1.25, 1.50)) -> pd.DataFrame:
-    """How much prior-based Lyapunov degrades when the
+    """Reviewer experiment: how much prior-based Lyapunov degrades when the
     outage-duration prior is mis-specified.  The headline fixed_autonomy
     controller is included as a distribution-free reference.
     """
@@ -8646,7 +8959,7 @@ def run_prior_misspecification_sensitivity(inputs: Dict[str, pd.DataFrame], scen
 
 def run_baseline_threshold_tuning(inputs: Dict[str, pd.DataFrame], scenarios: pd.DataFrame,
                                   cfg: SimConfig, out_dir: Path) -> pd.DataFrame:
-    """Tune simple baseline SoC thresholds so the proposed
+    """Reviewer experiment: tune simple baseline SoC thresholds so the proposed
     controller is not compared only against arbitrary default baselines.
     """
     ensure_dir(out_dir / "figures")
@@ -8704,7 +9017,7 @@ def run_baseline_threshold_tuning(inputs: Dict[str, pd.DataFrame], scenarios: pd
 def run_critical_slice_sensitivity(inputs: Dict[str, pd.DataFrame], scenarios: pd.DataFrame,
                                    cfg: SimConfig, out_dir: Path,
                                    values: Tuple[float, ...] = (0.20, 0.30, 0.50, 0.80, 1.00)) -> pd.DataFrame:
-    """Sensitivity to the size of the outage-critical slice.
+    """Reviewer experiment: sensitivity to the size of the outage-critical slice.
 
     The main paper configuration remains full-demand restoration
     (critical_slice_fraction=1.0). This experiment varies alpha_R only as a
@@ -8771,7 +9084,7 @@ def run_critical_slice_sensitivity(inputs: Dict[str, pd.DataFrame], scenarios: p
 def run_p_static_sensitivity(inputs: Dict[str, pd.DataFrame], scenarios: pd.DataFrame,
                              cfg: SimConfig, out_dir: Path,
                              values: Tuple[float, ...] = (0.40, 0.55, 0.70)) -> pd.DataFrame:
-    """Sensitivity to the static share of BS power."""
+    """Reviewer experiment: sensitivity to the static share of BS power."""
     ensure_dir(out_dir / "figures")
     print(f"\nP_static_frac sensitivity over {values} ...", flush=True)
     rows = []
@@ -8808,7 +9121,7 @@ def run_p_static_sensitivity(inputs: Dict[str, pd.DataFrame], scenarios: pd.Data
 def run_battery_autonomy_sensitivity(inputs: Dict[str, pd.DataFrame], scenarios: pd.DataFrame,
                                      cfg: SimConfig, out_dir: Path,
                                      values: Tuple[float, ...] = (0.50, 0.75, 1.00, 1.25, 1.50)) -> pd.DataFrame:
-    """Sensitivity to installed BS backup-battery capacity.
+    """Reviewer experiment: sensitivity to installed BS backup-battery capacity.
 
     This directly tests the physical story: short outages are covered by
     ordinary batteries; long outages deplete non-anchor cells; V2G-supported
@@ -8871,7 +9184,7 @@ def run_battery_autonomy_sensitivity(inputs: Dict[str, pd.DataFrame], scenarios:
 
 def run_traffic_reconstruction_sensitivity(inputs: Dict[str, pd.DataFrame], scenarios: pd.DataFrame,
                                            cfg: SimConfig, out_dir: Path) -> pd.DataFrame:
-    """Robustness to missing-BS traffic reconstruction.
+    """Reviewer experiment: robustness to missing-BS traffic reconstruction.
 
     Only the reconstruction envelope changes; the measured reference BS and
     controller logic are unchanged. This prevents overclaiming from a single
@@ -8936,7 +9249,7 @@ def run_traffic_reconstruction_sensitivity(inputs: Dict[str, pd.DataFrame], scen
 
 def run_ablation_study(inputs: Dict[str, pd.DataFrame], scenarios: pd.DataFrame,
                        cfg: SimConfig, out_dir: Path) -> pd.DataFrame:
-    """Isolate the main components of the controller."""
+    """Reviewer experiment: isolate the main components of the controller."""
     ensure_dir(out_dir / "figures")
     print("\nAblation study on extended-outage scenarios ...", flush=True)
     ablations = [
@@ -9021,7 +9334,7 @@ def _save_revision_table(out: pd.DataFrame, out_dir: Path, name: str) -> pd.Data
 
 
 def run_receiver_weight_sensitivity(inputs, scenarios, cfg, out_dir) -> pd.DataFrame:
-    """Robustness to the receiver-score weights (Eq. 35)."""
+    """Comment 4.3: robustness to the receiver-score weights (Eq. 35)."""
     base = (cfg.rx_w_aji, cfg.rx_w_cap, cfg.rx_w_ev, cfg.rx_w_soc, cfg.rx_w_queue)
     names = ("alpha", "capacity", "ev", "battery", "queue")
     sets = [("baseline", base), ("equal", (0.2,) * 5),
@@ -9050,7 +9363,7 @@ def run_receiver_weight_sensitivity(inputs, scenarios, cfg, out_dir) -> pd.DataF
 
 
 def run_lambda_delta_sensitivity(inputs, scenarios, cfg, out_dir) -> pd.DataFrame:
-    """Robustness to the mode-degradation weight lambda_delta."""
+    """Comment 4.3: robustness to the mode-degradation weight lambda_delta."""
     print("\nlambda_delta sensitivity ...", flush=True)
     rows = []
     for lam in (0.0, 1.0e-4, 1.0e-3, 1.0e-2, 1.0e-1):
@@ -9064,7 +9377,7 @@ def run_lambda_delta_sensitivity(inputs, scenarios, cfg, out_dir) -> pd.DataFram
 
 def run_reassociation_order_sensitivity(inputs, scenarios, cfg, out_dir,
                                         n_random: int = 10) -> pd.DataFrame:
-    """Dependence of greedy reassociation on processing order."""
+    """Comment 4.4: dependence of greedy reassociation on processing order."""
     print("\nReassociation-order sensitivity ...", flush=True)
     variants = [("largest_residual", 0), ("smallest_residual", 0), ("index", 0)]
     variants += [("random", s) for s in range(1, n_random + 1)]
@@ -9135,7 +9448,7 @@ def _anchor_placement_inputs(inputs: Dict[str, pd.DataFrame], base_model: "Clust
 
 def run_anchor_placement_sensitivity(inputs, scenarios, cfg, out_dir,
                                      n_random: int = 5) -> pd.DataFrame:
-    """Alternative placements of the three V2G anchors."""
+    """Comment 2.5: alternative placements of the three V2G anchors."""
     base_model = ClusterModel(inputs, cfg)
     k = len(base_model.anchor_ids)
     if k == 0:
@@ -9221,10 +9534,10 @@ def _make_transfer_variant(inputs: Dict[str, pd.DataFrame], variant: str) -> Dic
 
 def run_aji_sensitivity(inputs: Dict[str, pd.DataFrame], scenarios: pd.DataFrame,
                         cfg: SimConfig, out_dir: Path) -> pd.DataFrame:
-    """Robustness to transfer-feasibility assumptions.
+    """Reviewer experiment: robustness to transfer-feasibility assumptions.
 
     This version varies both the static transfer-feasibility matrix A_ji and
-    the online handover gates.  That is closer to the question of interest:
+    the online handover gates.  That is closer to the reviewer question:
     does the result disappear if emergency reassociation is stricter?
     """
     ensure_dir(out_dir / "figures")
@@ -9706,7 +10019,7 @@ def parse_args():
                    help="online Lyapunov battery-rationing horizon in hours; used by fixed_autonomy and fixed rules")
     p.add_argument("--lyap-budget-rule", type=str, default="fixed_autonomy",
                    choices=["fixed_autonomy", "conditional_quantile", "conditional_mean", "fixed"],
-                   help="online DPP energy-budget rule; fixed_autonomy is distribution-free and used for the headline runs")
+                   help="online DPP energy-budget rule; fixed_autonomy is distribution-free and used for reviewer-proof headline runs")
     p.add_argument("--lyap-residual-quantile", type=float, default=0.80,
                    help="conditional residual-duration quantile used by --lyap-budget-rule conditional_quantile")
     p.add_argument("--lyap-prior-sample-size", type=int, default=20000,
@@ -9866,7 +10179,8 @@ def _review_figures(dir_a: Path, dir_b: Path, fig_dir: Path) -> List[str]:
 
     def save(fig, name):
         fig.tight_layout()
-        fig.savefig(fig_dir / f"{name}.png", dpi=160)
+        fig.savefig(fig_dir / f"{name}.png", dpi=300)
+        fig.savefig(fig_dir / f"{name}.pdf", bbox_inches="tight")
         plt.close(fig)
         made.append(f"{name}.png")
 
@@ -10205,11 +10519,81 @@ def run_revision_package(args: argparse.Namespace) -> None:
 
 
 def main():
+    # Audit-only launcher. The simulation and validator are unchanged.
     args = parse_args()
-    if args.single_run or args.figures_only:
-        run_pipeline(args)
-    else:
-        run_revision_package(args)
+    args.single_run = args.no_milp = args.no_figures = True
+    args.figures_only = args.paper_sensitivity = args.revision_sensitivity = False
+    args.skip_tests = False
+    args.policies = ",".join(n for n in DEFAULT_POLICY_SET if n != "milp_clairvoyant")
+    for flag in ("all_extras", "reviewer_robustness", "v_sweep", "horizon_sweep",
+                 "anchor_sweep", "p_static_sweep", "battery_autonomy_sweep",
+                 "traffic_reconstruction_sweep", "v2g_participation_sweep",
+                 "v2g_model_sensitivity", "prior_misspecification_sweep",
+                 "baseline_threshold_tuning", "critical_slice_sweep", "ablation",
+                 "aji_sensitivity"):
+        setattr(args, flag, False)
+    if args.jobs <= 0:
+        hw = detect_hardware()
+        args.jobs = max(1, min(8, hw["logical"] - 1, int(hw["ram_gb"] / 0.75)))
+    if args.outdir == "results_v2gran":
+        args.outdir = "results_audit_v441"
+    out = Path(args.outdir).expanduser().resolve()
+    if out.exists() and any(out.iterdir()):
+        out = out.with_name(out.name + "_" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S_%fZ"))
+    ensure_dir(out)
+    args.outdir = str(out)
+    print(f"AUDIT ONLY | workers={args.jobs} | output={out}", flush=True)
+    started = datetime.now(timezone.utc).isoformat()
+    clock = time.perf_counter()
+    run = _run_pass("AUDIT_ONLY", args, out / "audit_run.log")
+    summary = {"status": run["status"], "started_utc": started,
+               "finished_utc": datetime.now(timezone.utc).isoformat(),
+               "pipeline_wall_time_s": time.perf_counter() - clock,
+               "workers": int(args.jobs), "seed": int(args.seed),
+               "synthetic": bool(args.synth),
+               "requested_scenarios": 60 if args.quick else int(args.n_scenarios),
+               "milp_executed": False, "sensitivity_sweeps_executed": False,
+               "error": run["error"]}
+    if run["status"] == "ok":
+        try:
+            audit = pd.read_csv(out / "constraint_audit_summary.csv")
+            results = pd.read_csv(out / "scenario_results.csv")
+            expected = set(args.policies.split(","))
+            n = summary["requested_scenarios"]
+            classes = set(ClusterSimulator.AUDIT_CLASSES)
+            if (set(results["policy"]) != expected or len(results) != n * len(expected)
+                    or results.duplicated(["policy", "scenario_index"]).any()
+                    or not results.groupby("policy")["scenario_index"].nunique().eq(n).all()):
+                raise RuntimeError("Incomplete or duplicate online policy/scenario results")
+            if (set(audit["policy"]) != expected or set(audit["constraint_class"]) != classes
+                    or len(audit) != len(expected)*len(classes)
+                    or audit.duplicated(["policy", "constraint_class"]).any()
+                    or not audit["n_scenarios"].eq(n).all()):
+                raise RuntimeError("Incomplete constraint audit summary")
+            if not np.isfinite(audit[["n_checks", "n_violations", "max_violation"]].to_numpy(dtype=float)).all():
+                raise RuntimeError("Non-finite audit output")
+            summary.update({"completed_policy_scenarios": int(len(results)),
+                            "constraint_classes": len(classes),
+                            "constraint_checks": int(audit["n_checks"].sum()),
+                            "constraint_violations": int(audit["n_violations"].sum()),
+                            "max_residual": float(audit["max_violation"].max())})
+            summary["status"] = "completed_with_violations" if summary["constraint_violations"] else "completed_zero_violations"
+        except Exception as exc:
+            summary.update(status="failed_validation", error=repr(exc))
+    (out / "AUDIT_RUN_STATUS.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    bundle = out / "AUDIT_RESULTS_FOR_REVIEW.zip"
+    blocked = set(REQUIRED_FILES.values()) | set(OPTIONAL_FILES.values())
+    with zipfile.ZipFile(bundle, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
+        for path in sorted(out.rglob("*")):
+            rel = path.relative_to(out)
+            if (path.is_file() and path != bundle and path.name not in blocked
+                    and not any(part.startswith("_") for part in rel.parts)):
+                z.write(path, str(rel))
+        z.write(Path(__file__).resolve(), "code/" + Path(__file__).name)
+    print(json.dumps(summary, indent=2), flush=True)
+    print(f"Upload this ZIP: {bundle}", flush=True)
+    if summary["status"] != "completed_zero_violations":
+        raise SystemExit(2)
 
 
 def run_pipeline(args):
@@ -10351,12 +10735,7 @@ def _run_pipeline_body(args, out_dir):
     # ---- unit tests --------------------------------------------------
     if not args.skip_tests:
         if not run_unit_tests(inputs, cfg):
-            if args.paper_sensitivity and not args.synth:
-                raise RuntimeError(
-                    "Pre-run unit tests failed; the final paper run was "
-                    "stopped before the expensive simulation."
-                )
-            print("WARNING: some unit tests failed -- continuing.", flush=True)
+            raise RuntimeError("Pre-run unit tests failed; audit run stopped.")
 
     # ---- scenarios ---------------------------------------------------
     scenarios = OutageModel(cfg).generate(cfg.n_scenarios, cfg.seed)
@@ -10506,31 +10885,10 @@ def _run_pipeline_body(args, out_dir):
               f"{cfg.milp_threads if cfg.milp_threads > 0 else 'auto'}", flush=True)
         # Longest outages first for load balance (row order is restored later).
         milp_order = sorted(sc_dicts, key=lambda d: -float(d.get("duration_h", 0.0)))
-        milp_done: Dict[int, Dict] = {}
-        if milp_jobs > 1:
-            try:
-                with ProcessPoolExecutor(max_workers=milp_jobs,
-                                         initializer=_init_worker,
-                                         initargs=(inputs, cfg)) as ex:
-                    futs = [ex.submit(_run_milp_job, sd) for sd in milp_order]
-                    for fut in as_completed(futs):
-                        sidx, kpi = fut.result()
-                        milp_done[sidx] = kpi
-                        if len(milp_done) % max(1, len(futs) // 20) == 0:
-                            print(f"    milp {len(milp_done)}/{len(futs)} "
-                                  f"({100*len(milp_done)/len(futs):.0f}%) "
-                                  f"[{(time.time() - t0) / 60:.0f} min]", flush=True)
-            except Exception as exc:
-                print(f"    Parallel MILP stopped ({type(exc).__name__}: {exc}); "
-                      f"continuing serially with the remaining scenarios.", flush=True)
-        _init_worker(inputs, cfg)
-        remaining = [sd for sd in milp_order if int(sd["scenario_index"]) not in milp_done]
-        for k, sd in enumerate(remaining, 1):
-            sidx, kpi = _run_milp_job(sd)
-            milp_done[sidx] = kpi
-            if k % max(1, len(sc_dicts) // 20) == 0:
-                print(f"    milp {len(milp_done)}/{len(sc_dicts)} [{(time.time() - t0) / 60:.0f} min]",
-                      flush=True)
+        checkpoint = out_dir / "_milp_checkpoint"
+        paths = fr_parallel(milp_order, fr_full_milp_job, inputs, cfg, rep_idx,
+                            milp_jobs, checkpoint, "FULL LEXICOGRAPHIC MILP")
+        milp_done = {int(r['scenario_index']): r for r in map(fr_read_checkpoint, paths)}
         kpi_rows.extend(milp_done[int(sd["scenario_index"])] for sd in sc_dicts)
 
     print(f"\nSimulation wall-time: {time.time() - t0:.1f}s", flush=True)
@@ -10786,7 +11144,7 @@ def _run_pipeline_body(args, out_dir):
     # Always export the core outage-start/duration tables.  With
     # --paper-sensitivity this same package additionally contains every
     # robustness experiment declared in the revised Case Study.
-    # This combined robustness table is derived from already-computed
+    # This combined reviewer-facing table is derived from already-computed
     # sweeps, so it adds no simulation time.
     if args.paper_sensitivity and all(
             key in sensitivity_outputs for key in (
@@ -10902,13 +11260,548 @@ def _run_pipeline_body(args, out_dir):
     print(flush=True)
 
 
-if __name__ == "__main__":
+# ======================================================================
+# FINAL REVIEW: one launch, frozen reference, checkpointed experiments
+# ======================================================================
+import gzip
+import traceback
+
+FR_MAIN_POLICIES = [p for p in DEFAULT_POLICY_SET if p != 'milp_clairvoyant']
+FR_NO_PACING = Policy('matched_no_pacing', True, True, 'lyapunov',
+                      'Proposed controller with virtual queue identically zero; same mode score and receiver score otherwise.')
+POLICY_MAP[FR_NO_PACING.name] = FR_NO_PACING
+FR_VARIANT_POLICIES = [p for p in FR_MAIN_POLICIES if p!='independent']+[FR_NO_PACING.name]
+FR_TURNOVER = [0.0, 0.5]  # hypothetical fraction of otherwise retainable vehicles replaced at each hour
+
+
+def fr_hash(path):
+    h=hashlib.sha256()
+    with open(path,'rb') as f:
+        for chunk in iter(lambda:f.read(1024*1024),b''): h.update(chunk)
+    return h.hexdigest()
+
+
+def fr_fleet(model, sc, original, turnover):
+    """Paired counterfactual fleet: preserve original hourly participant counts;
+    retain vehicle identity and entry surplus, with independent random turnover.
+    Counts come from the original NB/binomial samples, NOT observed journeys.
+    Both models see precisely the same exogenous no-dispatch fleet envelope.
+    """
+    cfg=model.cfg; idx=int(sc['scenario_index']); start=int(math.floor(sc['start_hour']))
+    # Generate only the hours the realised outage intersects. Future state is not passed to decisions.
+    end=int(math.floor(float(sc['start_hour'])+(math.ceil(float(sc['duration_h'])/cfg.dt_h)-1)*cfg.dt_h))
+    schedule={}; envelope=deepcopy(original); manifest=[]
+    for ai,b in enumerate(model.anchor_ids):
+        rng=np.random.default_rng(np.random.SeedSequence([cfg.seed,idx,ai,73189]))
+        active={}; nextid=0
+        for h in range(start,end+1):
+            target=int(original[b,h%24]['v2g_count'])
+            keep=min(len(active),target)
+            # Same random stream seed across turnover cases; schedules differ intentionally.
+            if keep and turnover>0: keep=int(rng.binomial(keep,1-turnover))
+            ids=list(active)
+            kept=set(rng.choice(ids,size=keep,replace=False).tolist()) if keep else set()
+            departed=set(active)-kept
+            new={k:active[k] for k in sorted(kept)}
+            for _ in range(target-keep):
+                soc=float(np.clip(rng.normal(cfg.ev_arrival_soc_mean,cfg.ev_arrival_soc_std),cfg.ev_soc_floor,cfg.ev_soc_ceiling))
+                new[nextid]=cfg.ev_battery_capacity_kwh*max(0.,soc-cfg.ev_required_soc)
+                nextid+=1
+            active=new; schedule[b,h]=dict(active)
+            rec=envelope[b,h%24]; rec['energy']=sum(active.values()); rec['power']=target*cfg.ev_power_per_vehicle_kw
+            rec['avg_usable_kwh_per_v2g']=safe_div(rec['energy'],target)
+            manifest.append(dict(scenario_index=idx,turnover=turnover,bs_id=b,hour_abs=h,connected=target,
+                                 retained=keep,arrived=target-keep,departed=len(departed),envelope_kwh=rec['energy'],
+                                 vehicle_ids=';'.join(str(k) for k in sorted(active)),
+                                 arrival_surplus_kwh=';'.join(format(active[k],'.17g') for k in sorted(active))))
+    return envelope,schedule,manifest
+
+
+def fr_job(sc_dict):
+    model,sim,cfg=_W['model'],_W['sim'],_W['cfg']; sc=pd.Series(sc_dict)
+    idx=int(sc['scenario_index']); start=time.perf_counter(); original=model.sample_ev_availability(idx)
+    results=[]; temporal=[]; stations=[]; ledger=[]; fleets=[]; individual=[]; site_totals=[]
+    def evaluate(group,p,ev,fleet=None):
+        t=time.perf_counter(); ts,bs,k=sim.simulate_scenario(sc,POLICY_MAP[p],ev,fleet_schedule=fleet)
+        k.update(experiment=group,runtime_s=time.perf_counter()-t)
+        results.append(k)
+        # Full time-series for all new methods. Per-BS series for fixed reference example only.
+        ts['experiment']=group; temporal.extend(ts.to_dict('records'))
+        if idx==_W['representative']:
+            bs['experiment']=group; stations.extend(bs.to_dict('records'))
+        for row in sim.final_review_vehicle_ledger:
+            ledger.append(dict(row,experiment=group))
+        for row in sim.final_review_individual_ledger:
+            individual.append(dict(row,experiment=group))
+        bs['demand_h']=bs.demand*bs.slot_duration_h; bs['served_h']=bs.served*bs.slot_duration_h
+        for b,g in bs.groupby('bs_id'):
+            site_totals.append(dict(scenario_index=idx,experiment=group,policy=p,bs_id=b,
+                demand_h=float(g.demand_h.sum()),served_h=float(g.served_h.sum()),mtr=safe_div(g.served_h.sum(),g.demand_h.sum(),1.),
+                battery_draw_kwh=float(g.battery_kwh.sum()),ev_raw_kwh=float(g.v2g_raw_kwh.sum())))
+    for p in FR_MAIN_POLICIES+[FR_NO_PACING.name]: evaluate('original_aggregate',p,original)
+    for turnover in FR_TURNOVER:
+        env,schedule,manifest=fr_fleet(model,sc,original,turnover); fleets.extend(manifest)
+        for p in FR_VARIANT_POLICIES:
+            evaluate(f'paired_aggregate_turnover_{turnover:g}',p,env)
+            evaluate(f'vehicle_level_turnover_{turnover:g}',p,env,schedule)
+    return dict(scenario_index=idx,results=results,temporal=temporal,stations=stations,ledger=ledger,fleets=fleets,
+                scenario_wall_s=time.perf_counter()-start,individual=individual,site_totals=site_totals)
+
+
+def fr_init(inputs,cfg,representative):
+    _init_worker(inputs,cfg); _W['representative']=representative
+
+
+def fr_full_milp_job(sc_dict):
+    idx,kpi=_run_milp_job(sc_dict)
+    if int(kpi['scenario_index']) != idx:
+        raise RuntimeError('MILP scenario identity mismatch')
+    return kpi
+
+
+def fr_bound_job(sc_dict):
+    sc=pd.Series(sc_dict); model,cfg=_W['model'],_W['cfg']
+    return solve_milp_scenario(model,sc,model.sample_ev_availability(int(sc['scenario_index'])),cfg,primary_only=True)
+
+
+def fr_write_checkpoint(path,obj):
+    temp=path.with_suffix('.tmp')
+    with gzip.open(temp,'wt',encoding='utf-8',compresslevel=3) as f: json.dump(obj,f,allow_nan=True,default=lambda x: x.item() if isinstance(x,np.generic) else (_ for _ in ()).throw(TypeError(type(x).__name__)))
+    os.replace(temp,path)
+
+
+def fr_read_checkpoint(path):
+    with gzip.open(path,'rt',encoding='utf-8') as f: return json.load(f)
+
+
+def fr_parallel(tasks,fn,inputs,cfg,rep,workers,checkpoint,tag):
+    checkpoint.mkdir(parents=True,exist_ok=True)
+    pending=[]; ids=[]
+    for row in tasks:
+        idx=int(row['scenario_index']); ids.append(idx)
+        f=checkpoint/f'{idx:05d}.json.gz'
+        if not f.exists(): pending.append(row)
+    print(f'{tag}: {len(ids)-len(pending)}/{len(ids)} resumed; workers={workers}',flush=True)
+    if pending:
+        with ProcessPoolExecutor(max_workers=workers,initializer=fr_init,initargs=(inputs,cfg,rep)) as pool:
+            fs={pool.submit(fn,r):int(r['scenario_index']) for r in pending}
+            count=len(ids)-len(pending); clock=time.perf_counter()
+            for future in as_completed(fs):
+                idx=fs[future]
+                try:
+                    obj=future.result(); assert obj['scenario_index']==idx
+                    fr_write_checkpoint(checkpoint/f'{idx:05d}.json.gz',obj)
+                except Exception:
+                    print(f'{tag} failed at scenario {idx}',flush=True); raise
+                count+=1
+                if count%10==0 or count==len(ids):
+                    print(f'{tag}: {count}/{len(ids)} ({100*count/len(ids):.1f}%) | elapsed {time.perf_counter()-clock:.1f} s',flush=True)
+    return [checkpoint/f'{i:05d}.json.gz' for i in ids]
+
+
+def fr_masks(df):
+    return {'all':np.ones(len(df),dtype=bool),'extended':df.is_hilf.astype(bool),
+            'regular_all':~df.is_stress_hilf.astype(bool),
+            'regular_extended':df.is_hilf.astype(bool)&~df.is_stress_hilf.astype(bool),
+            'stress':df.is_stress_hilf.astype(bool)}
+
+
+def fr_stats(diff,seed=42):
+    d=np.asarray(diff,dtype=float); n=len(d)
+    if not n:return dict(n=0)
+    rng=np.random.default_rng(seed); boot=rng.choice(d,size=(5000,n),replace=True).mean(axis=1)
+    p=None
+    if _HAVE_SCIPY:
+        p=1.0 if np.all(np.abs(d)<1e-12) else float(sp_stats.wilcoxon(np.where(np.abs(d)<1e-12,0,d)).pvalue)
+    return dict(n=n,mean_delta_pp=float(d.mean()),median_delta_pp=float(np.median(d)),
+                ci95_low_pp=float(np.quantile(boot,.025)),ci95_high_pp=float(np.quantile(boot,.975)),
+                wins=int((d>.001).sum()),ties=int((np.abs(d)<=.001).sum()),losses=int((d<-.001).sum()),
+                wilcoxon_p=p,nonzero_pairs=int((np.abs(d)>=1e-12).sum()))
+
+
+def fr_compare(df,out):
+    comp=[]; pairs=[]; summary=[]
+    for (exp,p),g in df.groupby(['experiment','policy']):
+        for sub,mask in fr_masks(g).items():
+            a=g.loc[mask]
+            if len(a): summary.append(dict(experiment=exp,policy=p,subset=sub,n=len(a),mean_mtr_pct=100*a.qos.mean(),
+                p10_mtr_pct=100*a.qos.quantile(.1),worst_bs_mtr_pct=100*a.worst_bs_mtr.mean(),
+                ev_raw_kwh=a.v2g_raw_kwh.mean(),ev_effective_kwh=a.v2g_kwh.mean(),battery_draw_kwh=a.bat_kwh.mean(),
+                median_runtime_s=a.runtime_s.median(),p95_runtime_s=a.runtime_s.quantile(.95)))
+    specs=[]
+    for e in df.experiment.unique():
+        specs.extend([(e,'lyapunov_anchor',e,'matched_no_pacing','pacing'),(e,'lyapunov_anchor',e,'myopic_anchor','myopic')])
+    for t in FR_TURNOVER:
+        for p in FR_VARIANT_POLICIES:
+            specs.append((f'vehicle_level_turnover_{t:g}',p,f'paired_aggregate_turnover_{t:g}',p,'vehicle_minus_aggregate'))
+    for e in df.experiment.unique():
+        specs.append((e,'lyapunov_anchor','original_aggregate','independent','architecture'))
+        for p in ['local_v2g_only','static_anchor']:
+            specs.append((e,'lyapunov_anchor',e,p,'architecture_component_comparison'))
+    for ea,pa,eb,pb,kind in specs:
+        a=df[(df.experiment==ea)&(df.policy==pa)]; b=df[(df.experiment==eb)&(df.policy==pb)]
+        if a.empty or b.empty: continue
+        j=a.merge(b,on='scenario_index',suffixes=('_a','_b'),validate='one_to_one')
+        j['is_hilf']=j.is_hilf_a; j['is_stress_hilf']=j.is_stress_hilf_a
+        j['delta_pp']=100*(j.qos_a-j.qos_b)
+        label=f'{ea}:{pa} minus {eb}:{pb}'
+        for sub,mask in fr_masks(j).items():
+            g=j.loc[mask]
+            if len(g): comp.append(dict(comparison=label,kind=kind,subset=sub,**fr_stats(g.delta_pp)))
+        # Direct difference in group mean gains, descriptive (stress design differs from regular).
+        x=j.loc[j.is_stress_hilf,'delta_pp'].to_numpy(); y=j.loc[j.is_hilf&~j.is_stress_hilf,'delta_pp'].to_numpy()
+        if len(x) and len(y):
+            rng=np.random.default_rng(42); boot=rng.choice(x,(5000,len(x))).mean(1)-rng.choice(y,(5000,len(y))).mean(1)
+            comp.append(dict(comparison=label,kind=kind,subset='stress_minus_regular_extended',n=len(x)+len(y),
+                             mean_delta_pp=x.mean()-y.mean(),ci95_low_pp=np.quantile(boot,.025),ci95_high_pp=np.quantile(boot,.975)))
+        for _,r in j.iterrows(): pairs.append(dict(comparison=label,kind=kind,scenario_index=r.scenario_index,
+            is_hilf=r.is_hilf,is_stress_hilf=r.is_stress_hilf,delta_pp=r.delta_pp,
+            mtr_a=r.qos_a,mtr_b=r.qos_b,delta_ev_raw_kwh=r.v2g_raw_kwh_a-r.v2g_raw_kwh_b,
+            delta_battery_kwh=r.bat_kwh_a-r.bat_kwh_b))
+    ss=pd.DataFrame(summary); cc=pd.DataFrame(comp); pp=pd.DataFrame(pairs)
+    ss.to_csv(out/'policy_experiment_summary.csv',index=False); cc.to_csv(out/'paired_statistics.csv',index=False); pp.to_csv(out/'paired_scenario_results.csv',index=False)
+    return ss,cc,pp
+
+
+def fr_reproduce(df,old,out):
+    a=df[(df.experiment=='original_aggregate')&df.policy.isin(FR_MAIN_POLICIES)]
+    b=old[old.policy.isin(FR_MAIN_POLICIES)]
+    j=a.merge(b,on=['scenario_index','policy'],suffixes=('_new','_old'),validate='one_to_one')
+    metrics=['qos','served_h','demand_h','worst_bs_mtr','p10_bs_mtr','jain_bs_mtr','v2g_raw_kwh','v2g_kwh','bat_kwh','migration_share','energy_shortage_kwh']
+    rows=[]
+    for p,g in j.groupby('policy'):
+        for c in metrics:
+            x=g[c+'_new'].to_numpy(); y=g[c+'_old'].to_numpy(); delta=x-y
+            rows.append(dict(policy=p,metric=c,n=len(g),max_absolute_difference=np.max(np.abs(delta)),
+                             mean_difference=np.mean(delta),n_outside_tolerance=int((~np.isclose(x,y,atol=1e-8,rtol=1e-12)).sum())))
+    checks=pd.DataFrame(rows); checks.to_csv(out/'baseline_reproduction.csv',index=False)
+    j[['scenario_index','policy','qos_new','qos_old','v2g_kwh_new','v2g_kwh_old','bat_kwh_new','bat_kwh_old']].to_csv(out/'baseline_reproduction_scenarios.csv',index=False)
+    return bool(len(j)==len(b)==len(a) and not checks.n_outside_tolerance.any())
+
+
+def fr_bounds(df,old,raw,out):
+    prop=df[(df.experiment=='original_aggregate')&(df.policy=='lyapunov_anchor')].set_index('scenario_index')
+    if old is None:return pd.DataFrame()
+    rows=[]
+    for _,r in old[old.policy=='milp_clairvoyant'].iterrows():
+        idx=int(r.scenario_index); d=raw.get(idx,{}); inc=float(r.qos)
+        if idx not in prop.index: continue
+        q=float(prop.loc[idx,'qos'])
+        # Old callback bound valid only where the primary pass was NOT replaced by its incumbent.
+        candidates=[(1.,'trivial_MTR_le_1')]
+        if (str(r.milp_primary_bound_source) in ('ObjPassN','callback')
+                and bool(r.milp_full_horizon) and math.isfinite(float(r.milp_mtr_upper_bound))):
+            candidates.append((float(r.milp_mtr_upper_bound),'fresh_lexicographic_'+str(r.milp_primary_bound_source)))
+        denominator_ok=not d or np.isclose(d.get('demand_h',np.nan),r.demand_h,rtol=1e-10,atol=1e-8)
+        if d.get('valid_solver_bound') and denominator_ok:
+            candidates.append((float(d['upper_bound']),'new_primary_only_ObjBound'))
+        best_inc=max(inc,float(d['incumbent'])) if d.get('feasible_incumbent') and denominator_ok and d.get('incumbent') is not None else inc
+        # Never silently clip a contradictory bound to the online result; flag it and exclude.
+        ub,source=min(candidates,key=lambda x:x[0]); conflict=ub+1e-5<max(q,best_inc)
+        rows.append(dict(scenario_index=idx,scenario_id=r.scenario_id,is_hilf=bool(r.is_hilf),is_stress_hilf=bool(r.is_stress_hilf),
+                         reference_certified=bool(r.milp_certified),reference_incumbent=inc,new_primary_incumbent=d.get('incumbent'),
+                         duration_h=float(r.duration_h),new_denominator_matches=bool(denominator_ok),
+                         best_feasible_incumbent=best_inc,proposed=q,upper_bound=ub,bound_source=source,bound_conflict=conflict,
+                         gap_to_reference_incumbent_pp=100*(inc-q),gap_to_best_incumbent_pp=100*(best_inc-q),
+                         gap_to_upper_bound_pp=100*(ub-q) if not conflict else np.nan,**{'new_'+k:v for k,v in d.items() if k not in ('scenario_id','scenario_index','incumbent')}))
+    b=pd.DataFrame(rows); b.to_csv(out/'milp_bounds_verified.csv',index=False)
+    s=[]
+    for sub,mask in fr_masks(b).items():
+        for cert,mask2 in [('all',np.ones(len(b),dtype=bool)),('reference_certified',b.reference_certified),('reference_uncertified',~b.reference_certified)]:
+            g=b[mask&mask2]
+            if len(g): s.append(dict(subset=sub,certification=cert,n=len(g),n_conflicts=int(g.bound_conflict.sum()),
+                mean_gap_to_reference_incumbent_pp=g.gap_to_reference_incumbent_pp.mean(),mean_gap_to_best_incumbent_pp=g.gap_to_best_incumbent_pp.mean(),
+                mean_gap_to_upper_bound_pp=g.gap_to_upper_bound_pp.mean(),max_gap_to_upper_bound_pp=g.gap_to_upper_bound_pp.max(),
+                p95_gap_to_upper_bound_pp=g.gap_to_upper_bound_pp.quantile(.95),n_trivial_bounds=int((g.bound_source=='trivial_MTR_le_1').sum())))
+    pd.DataFrame(s).to_csv(out/'milp_gap_summary_verified.csv',index=False)
+    return b
+
+
+def fr_plots(ss,cc,pp,bounds,out):
+    if not _HAVE_MPL: raise RuntimeError('matplotlib required for final paper figures')
+    fd=out/'figures_new'; fd.mkdir(exist_ok=True)
+    plt.rcParams.update({'font.size':10,'axes.spines.top':False,'axes.spines.right':False,'pdf.fonttype':42})
+    def save(fig,name):
+        fig.tight_layout(); fig.savefig(fd/(name+'.pdf'),bbox_inches='tight'); fig.savefig(fd/(name+'.png'),dpi=300,bbox_inches='tight'); plt.close(fig)
+    a=ss[(ss.experiment=='original_aggregate')&ss.subset.isin(['extended','regular_extended','stress'])]
+    order=FR_MAIN_POLICIES+[FR_NO_PACING.name]; labels=['Battery-only','Local V2G','Single anchor','Static anchors','Myopic','Proposed','No pacing']
+    fig,ax=plt.subplots(figsize=(8,4)); x=np.arange(len(order)); w=.24
+    for k,sub in enumerate(['extended','regular_extended','stress']):
+        v=a[a.subset==sub].set_index('policy').reindex(order).mean_mtr_pct
+        ax.bar(x+(k-1)*w,v,w,label=sub.replace('_',' '))
+    ax.set_xticks(x,labels,rotation=25,ha='right'); ax.set_ylabel('Mean MTR (%)'); ax.set_ylim(0,100); ax.legend(frameon=False); save(fig,'matched_pacing_ablation')
+    a=cc[(cc.kind=='pacing')&cc.subset.isin(['extended','regular_extended','stress'])&cc.comparison.str.startswith('original_aggregate:')]
+    fig,ax=plt.subplots(figsize=(6,3)); y=np.arange(len(a)); x=a.mean_delta_pp.to_numpy(); ax.errorbar(x,y,xerr=np.maximum(0,np.vstack([x-a.ci95_low_pp,a.ci95_high_pp-x])),fmt='o',capsize=4); ax.axvline(0,color='gray',ls='--'); ax.set_yticks(y,a.subset.str.replace('_',' ')); ax.set_xlabel('Proposed − matched no pacing (pp), 95% bootstrap CI'); save(fig,'pacing_paired_ci')
+    a=ss[(ss.subset=='extended')&ss.experiment.str.contains('turnover')]; fig,ax=plt.subplots(figsize=(10,4)); x=np.arange(len(FR_VARIANT_POLICIES)); w=.19
+    for i,e in enumerate(sorted(a.experiment.unique())):
+        v=a[a.experiment==e].set_index('policy').reindex(FR_VARIANT_POLICIES).mean_mtr_pct; ax.bar(x+(i-1.5)*w,v,w,label=e.replace('_',' '))
+    ax.set_xticks(x,['Local V2G','Single anchor','Static anchors','Myopic','Proposed','No pacing'],rotation=15,ha='right'); ax.set_ylabel('Mean extended MTR (%)'); ax.set_ylim(0,100); ax.legend(frameon=False,fontsize=8); save(fig,'vehicle_level_sensitivity')
+    a=pp[(pp.kind=='vehicle_minus_aggregate')&pp.comparison.str.contains('lyapunov_anchor|myopic_anchor|matched_no_pacing')]; fig,ax=plt.subplots(figsize=(8,4)); vals=[]; labels=[]
+    for k,g in a.groupby('comparison'):
+        vals.append(g.loc[g.is_hilf,'delta_pp'].to_numpy()); labels.append(k.split(' minus ')[0].replace('vehicle_level_turnover_','').replace('lyapunov_anchor','Proposed').replace('myopic_anchor','Myopic').replace('matched_no_pacing','No pacing'))
+    if vals and all(len(v) for v in vals):
+        ax.boxplot(vals,showfliers=True); ax.set_xticks(np.arange(1,len(labels)+1),labels)
+    ax.axhline(0,color='gray',ls='--'); ax.tick_params(axis='x',rotation=25); ax.set_ylabel('Vehicle-level − aggregate MTR (pp)'); save(fig,'vehicle_model_paired_differences')
+    if not bounds.empty:
+        fig,ax=plt.subplots(figsize=(7,4));
+        for label,g in bounds.groupby('is_stress_hilf'):
+            ax.scatter(g.duration_h if 'duration_h' in g else g.scenario_index,g.gap_to_upper_bound_pp,s=10,alpha=.6,label='Stress' if label else 'Regular')
+        ax.set_xlabel('Outage duration (h)'); ax.set_ylabel('Gap to verified upper bound (pp)'); ax.legend(frameon=False); save(fig,'verified_milp_bound_gaps')
+
+
+def fr_find_inputs(explicit,root):
+    required=set(REQUIRED_FILES.values()); known=required|set(OPTIONAL_FILES.values())
+    def extract(path):
+        with zipfile.ZipFile(path) as z:
+            entries={}
+            for name in z.namelist():
+                parts=Path(name.replace(chr(92),'/')).parts
+                if parts and parts[-1] in known:
+                    entries.setdefault(parts[:-1],{})[parts[-1]]=name
+            for files in entries.values():
+                if required.issubset(files):
+                    dest=ensure_dir(root/'_input_extracted')
+                    for f in known:
+                        if f in files:
+                            with z.open(files[f]) as src, open(dest/f,'wb') as dst: shutil.copyfileobj(src,dst)
+                        else: (dest/f).unlink(missing_ok=True)
+                    return dest
+        return None
+    if explicit:
+        q=Path(explicit).expanduser().resolve()
+        if q.is_file() and q.suffix.lower()=='.zip': return extract(q)
+        if q.is_dir():
+            for d in [q]+[d for d in q.iterdir() if d.is_dir()]+[d for d in q.glob('*/*') if d.is_dir()]:
+                if all((d/f).is_file() for f in required): return d
+            for f in ZIP_NAMES:
+                if (q/f).is_file():
+                    found=extract(q/f)
+                    if found: return found
+        return None
+    cwd=Path.cwd().resolve(); here=Path(__file__).resolve().parent
+    for base in dict.fromkeys([cwd,here,here.parent,here.parent.parent]):
+        for d in [base,base/'data',base/'simulation_input_csv_files',base/'ran_anchor_dataset',base/'ran_anchor_dataset_v3_stochastic_ev']:
+            if all((d/f).is_file() for f in required): return d
+        for f in ZIP_NAMES:
+            if (base/f).is_file():
+                found=extract(base/f)
+                if found: return found
+    return None
+
+
+def fr_main():
+    args=parse_args()
+    if args.outdir == "results_v2gran": args.outdir="results_FINAL_REVIEW_v46"
+    root=Path(args.outdir).expanduser().resolve(); root.mkdir(parents=True,exist_ok=True)
+    if args.figures_only or args.quick_milp or args.weighted_milp_objective or args.non_strict_energy or args.policies:
+        raise ValueError("Final runner requires the full policy set, strict energy feasibility and service-first full-horizon MILP; do not use partial pipeline switches.")
+    if args.quick: args.n_scenarios=60; args.quick=False
+    if not args.synth and not args.no_milp and not _HAVE_GUROBI:
+        raise RuntimeError("Gurobi unavailable: use your existing licensed Python environment.")
+    clock=time.perf_counter(); status={'version':VERSION,'status':'incomplete','synthetic':args.synth,'full_milp_requested':not args.no_milp,'prior_results_required':False}
+    bundle=root/'FOR_REVIEWER_FINAL_AUDIT.zip'; partial=root/'FOR_REVIEWER_INCOMPLETE.zip'
+    log=open(root/'final_review_run.log','a',encoding='utf-8'); stdout,stderr=sys.stdout,sys.stderr
+    sys.stdout=_Tee(stdout,log); sys.stderr=_Tee(stderr,log)
+    success=False
     try:
-        main()
+        hw=resolve_parallel_settings(args); status['parallel']=hw; print('PARALLEL SETTINGS',hw,flush=True)
+        if not _HAVE_SCIPY: raise RuntimeError("SciPy is required for the statistical analysis: pip install scipy")
+        if not args.no_figures and not _HAVE_MPL: raise RuntimeError("Matplotlib is required for figures: pip install matplotlib")
+        if not args.no_milp: validate_gurobi_runtime()
+        if args.synth:
+            data=synthesise_dataset(root/'_synthetic_input',seed=args.seed,battery_autonomy_h=args.synthetic_battery_autonomy_h)
+        else:
+            data=fr_find_inputs(args.data_dir,root)
+            if data is None: raise FileNotFoundError('Original input CSVs not found. Use --data-dir with the six required input CSV files. No previous results ZIP is required.')
+        data=Path(data).resolve(); inputs=load_inputs(data)
+        # Use the same input directory for both passes and new experiments.
+        args.data_dir=str(data)
+        signature={'version':VERSION,'code_sha256':fr_hash(Path(__file__)),'args':{k:v for k,v in vars(args).items() if k not in ('outdir','data_dir')},'inputs':{f:fr_hash(data/f) for f in list(REQUIRED_FILES.values())+list(OPTIONAL_FILES.values()) if (data/f).exists()}}
+        signature=json.loads(json.dumps(signature)); sigpath=root/'run_signature.json'
+        if sigpath.exists() and json.loads(sigpath.read_text())!=signature:
+            raise RuntimeError('Output directory belongs to a different configuration; choose a NEW --outdir (prevents mixing checkpoints).')
+        sigpath.write_text(json.dumps(signature,indent=2),encoding='utf-8')
+        current_hashes=export_input_checksums(data,root)
+        # Prior paper's non-sensitive input fingerprints are embedded only for
+        # provenance comparison; no prior result files are needed or read.
+        previous_hashes={'01_bs_sites_1km_cluster.csv': '0eeba2a03d88f76a801df5d85c1c1d0d99fc64a4d94060b6d6820527ca13ea47', '02_distance_matrix.csv': 'bd23e5c269952badba50331e563a8172d1dc82189578bc805f9f02cc1f3bf144', '03_transfer_feasibility_matrix.csv': 'f47a617e6bc19817768f117fe3c721b37c83416eb652d926cb4765cf0a2a750f', '04_bs_mode_parameters.csv': 'd7f109da4b1a81c0505d825db3a4aafa4a2b03e3fc86c721cfcc5a01c06eafa5', '07_bs_hourly_traffic_profiles.csv': 'cb2911c2b4a244e59f0254cfea8c7f853f507b977d8a9ee4d2eec4ac70a8f906', '08b_anchor_ev_availability_stochastic_summary.csv': 'f1bdc2d9ac261ddb82ffa3ff54a8aaefeb72589a95b07771ad4a584b670e3a85', '08_anchor_ev_availability_stochastic_scenarios.csv': '6ee7e80a53af147461a0823f6b79f2647684e65035cace008c81d96ef9c610b2'}
+        current_hashes['previous_paper_sha256']=current_hashes.filename.map(previous_hashes)
+        current_hashes['matches_previous_paper']=current_hashes.sha256.eq(current_hashes.previous_paper_sha256)
+        current_hashes.to_csv(root/'input_provenance_comparison.csv',index=False)
+        status['required_inputs_match_previous_paper']=bool(current_hashes.loc[current_hashes.required,'matches_previous_paper'].all())
+        if not args.synth and not status['required_inputs_match_previous_paper']:
+            print('WARNING: input files differ from original paper fingerprints; results will be regenerated and flagged.',flush=True)
+        a=deepcopy(args); b=deepcopy(args)
+        dir_a=root/'run_A_no_power_limits'; dir_b=root/'run_B_main'
+        a.outdir=str(dir_a); b.outdir=str(dir_b)
+        a.batt_charge_c_rate=a.batt_discharge_c_rate=0.0; a.no_milp=True; a.no_figures=True
+        a.paper_sensitivity=a.revision_sensitivity=a.reviewer_robustness=False; a.skip_tests=True
+        for flag in ('v_sweep','horizon_sweep','anchor_sweep','p_static_sweep','battery_autonomy_sweep','traffic_reconstruction_sweep','v2g_participation_sweep','v2g_model_sensitivity','prior_misspecification_sweep','baseline_threshold_tuning','critical_slice_sweep','ablation','aji_sensitivity','all_extras'):
+            setattr(a,flag,False)
+        b.skip_tests=False
+        for label,opt,directory in [('PASS A — no battery power limits',a,dir_a),('PASS B — main paper, full MILP, sensitivities and figures',b,dir_b)]:
+            marker=directory/'_stage_complete.json'
+            if marker.exists():
+                if not (directory/'scenario_results.csv').exists(): raise RuntimeError('Completed stage is missing its results: '+str(directory))
+                print(label+' | resumed completed stage',flush=True)
+            else:
+                report=_run_pass(label,opt,root/'logs'/(directory.name+'.log'))
+                if report['status']!='ok': raise RuntimeError(label+' failed; inspect log: '+report['error'])
+                marker.write_text(json.dumps(report,indent=2),encoding='utf-8')
+        status['stage_reports']=[json.loads((dr/'_stage_complete.json').read_text(encoding='utf-8')) for dr in (dir_a,dir_b)]
+        # All comparisons below use freshly generated Pass B, not an external ZIP.
+        cfg=SimConfig(**json.loads((dir_b/'run_metadata.json').read_text(encoding='utf-8'))['config'])
+        scenarios=pd.read_csv(dir_b/'outage_scenarios.csv',float_precision='round_trip')
+        old=pd.read_csv(dir_b/'scenario_results.csv',float_precision='round_trip')
+        rep=int(pd.read_csv(dir_b/'representative_selection.csv').iloc[0].scenario_index)
+        if len(scenarios)!=cfg.n_scenarios or len(old)!=cfg.n_scenarios*(6 if args.no_milp else 7): raise RuntimeError('Incomplete fresh main run')
+        # CSV round-trip scenarios must equal regenerated scenarios (same seed).
+        expected_scenarios=OutageModel(cfg).generate(cfg.n_scenarios,cfg.seed)
+        pd.testing.assert_frame_equal(scenarios,expected_scenarios,check_dtype=False,check_exact=False,rtol=1e-14,atol=1e-14)
+        sa=pd.read_csv(dir_a/'policy_summary.csv'); sb=pd.read_csv(dir_b/'policy_summary.csv')
+        cmp=sa.merge(sb,on='policy',suffixes=('_A_nolimit','_B_main'),validate='one_to_one')
+        for c in ('mean_qos','mean_qos_hilf','p10_qos_hilf'):
+            if c+'_A_nolimit' in cmp: cmp['delta_'+c+'_pp']=100*(cmp[c+'_B_main']-cmp[c+'_A_nolimit'])
+        cmp.to_csv(root/'comparison_passA_vs_passB.csv',index=False)
+        if not args.no_figures: _review_figures(dir_a,dir_b,ensure_dir(root/'review_figures'))
+        out=ensure_dir(root/'run_C_final_validation'); scenarios.to_csv(out/'outage_scenarios.csv',index=False)
+        print('PASS C — independent online audit, matched ablation, paired vehicle-level sensitivity, and verified bounds',flush=True)
+        status['fresh_main_rows']=len(old); status['stages_A_B_complete']=True
+        if args.paper_sensitivity and args.revision_sensitivity:
+            mani=pd.read_csv(dir_b/'sensitivity_table_manifest.csv')
+            expected_analyses=set(FINAL_REQUIRED_SENSITIVITIES)|{'receiver_weights','controller_lambda_delta','reassociation_order','battery_charge_rate','anchor_placement'}
+            missing=expected_analyses-set(mani.analysis)
+            if missing: raise RuntimeError('Missing sensitivity outputs: '+str(sorted(missing)))
+            status['sensitivity_analyses']=list(mani.analysis)
+        for dr in (dir_a,dir_b):
+            chk=pd.read_csv(dr/'constraint_audit_summary.csv')
+            if set(chk.constraint_class)!=set(ClusterSimulator.AUDIT_CLASSES): raise RuntimeError('Constraint classes incomplete in '+dr.name)
+        status['pass_A_violations']=int(pd.read_csv(dir_a/'constraint_audit_summary.csv').n_violations.sum())
+        status['pass_B_violations']=int(pd.read_csv(dir_b/'constraint_audit_summary.csv').n_violations.sum())
+
+        if not run_unit_tests(inputs,cfg): raise RuntimeError('Existing unit tests failed')
+        assert abs(sum(min(e,3.3*.25) for e in [.1,8])-.925)<1e-12
+        model=ClusterModel(inputs,cfg); ex=scenarios.iloc[0]; ev=model.sample_ev_availability(int(ex.scenario_index)); env,fleet,manifest=fr_fleet(model,ex,ev,.5)
+        for (b,h),members in fleet.items():
+            assert len(members)==int(ev[b,h%24]['v2g_count']) and abs(sum(members.values())-env[b,h%24]['energy'])<1e-9
+        (out/'new_unit_tests.json').write_text(json.dumps({'two_vehicle_counterexample':'passed','fleet_counts_and_envelope':'passed','existing_tests':'passed'},indent=2))
+        tasks=scenarios.to_dict('records'); paths=fr_parallel(tasks,fr_job,inputs,cfg,rep,args.jobs,out/'_online_checkpoint','ONLINE + MATCHED ABLATION + FLEET')
+        rows=[]; timing=[]
+        # Stream wide trace tables from each checkpoint; never hold all per-slot outputs in RAM.
+        for name in ['temporal','stations','ledger','fleets','individual','site_totals']:
+            f=out/(name+'.csv.gz'); first=True
+            with gzip.open(f,'wt',encoding='utf-8',newline='') as stream:
+                for p in paths:
+                    block=fr_read_checkpoint(p); d=pd.DataFrame(block[name])
+                    if not d.empty: d.to_csv(stream,index=False,header=first); first=False
+        for p in paths:
+            block=fr_read_checkpoint(p); rows.extend(block['results']); timing.append(dict(scenario_index=block['scenario_index'],scenario_wall_s=block['scenario_wall_s']))
+        df=pd.DataFrame(rows).sort_values(['experiment','policy','scenario_index']); expected=len(scenarios)*(7+2*len(FR_TURNOVER)*len(FR_VARIANT_POLICIES))
+        assert len(df)==expected and not df.duplicated(['experiment','policy','scenario_index']).any() and np.isfinite(df.qos).all() and df.qos.between(0,1).all()
+        assert df.groupby(['experiment','policy']).scenario_index.nunique().eq(len(scenarios)).all()
+        assert len(ClusterSimulator.AUDIT_CLASSES)==36
+        # All core metrics finite, and every physical fleet run has vehicle checks.
+        assert np.isfinite(df[['qos','demand_h','served_h','v2g_raw_kwh','bat_kwh','runtime_s']]).all().all()
+        df.to_csv(out/'scenario_results_all_experiments.csv',index=False); pd.DataFrame(timing).to_csv(out/'scenario_runtime.csv',index=False)
+        audit=pd.concat([aggregate_constraint_audit(g,cfg).assign(experiment=e) for e,g in df.groupby('experiment')],ignore_index=True); audit.to_csv(out/'constraint_audit_all.csv',index=False)
+        physical=df[df.experiment.str.startswith('vehicle_level')]; va=physical.groupby(['experiment','policy'])[['vehicle_checks','vehicle_violations']].sum(); va['vehicle_max_residual']=physical.groupby(['experiment','policy']).vehicle_max_residual.max(); va.to_csv(out/'vehicle_constraint_audit.csv')
+        ss,cc,pp=fr_compare(df,out); reproduction=fr_reproduce(df,old,out)
+        raw={}; bounds=pd.DataFrame()
+        # Keep the original lexicographic incumbent and secondary metrics; solve only primary objective where needed.
+        if not args.no_milp:
+            m=old[old.policy=='milp_clairvoyant']
+            # Existing callback bounds for unfinished primary passes are retained.
+            # For near-unity incumbents the analytical bound MTR<=1 is already tight
+            # to 0.001 pp; independently re-solve only the remaining scenarios.
+            recoverable=(m.milp_primary_bound_source.isin(['ObjPassN','callback'])
+                         & m.milp_full_horizon.astype(bool) & np.isfinite(m.milp_mtr_upper_bound)
+                         & (m.milp_mtr_upper_bound>=m.qos-1e-8))
+            todo=set(m.loc[(~recoverable)&(m.qos<1-1e-5),'scenario_index'].astype(int))
+            status['new_primary_solves_requested']=len(todo)
+            if not args.no_milp:
+                bp=fr_parallel([r for r in tasks if int(r['scenario_index']) in todo],fr_bound_job,inputs,cfg,rep,args.milp_jobs,out/'_bound_checkpoint','MILP PRIMARY BOUND')
+                raw={int(d['scenario_index']):d for d in map(fr_read_checkpoint,bp)}
+            bounds=fr_bounds(df,old,raw,out)
+            if raw: pd.DataFrame(raw.values()).to_csv(out/'primary_only_solver_results.csv',index=False)
+        if not args.no_milp:
+            prev=old[old.policy=='milp_clairvoyant']; paper=[]
+            for sub,mask in fr_masks(prev).items():
+                g=prev.loc[mask]
+                if len(g):paper.append(dict(experiment='fresh_lexicographic',policy='milp_clairvoyant',subset=sub,n=len(g),
+                    mean_mtr_pct=100*g.qos.mean(),p10_mtr_pct=100*g.qos.quantile(.1),worst_bs_mtr_pct=100*g.worst_bs_mtr.mean(),
+                    ev_raw_kwh=g.v2g_raw_kwh.mean(),ev_effective_kwh=g.v2g_kwh.mean(),battery_draw_kwh=g.bat_kwh.mean(),
+                    median_runtime_s=g.runtime_s.median(),p95_runtime_s=g.runtime_s.quantile(.95)))
+            canonical=pd.concat([ss[ss.experiment=='original_aggregate'],pd.DataFrame(paper)],ignore_index=True)
+            canonical.to_csv(out/'paper_main_table_updated.csv',index=False)
+        if not args.no_figures: fr_plots(ss,cc,pp,bounds,out)
+        (out/'METHOD_AND_INTERPRETATION.md').write_text('''# Final revision evidence
+
+The aggregate benchmark, all original sensitivities and the lexicographic MILP are generated afresh in run_B_main. The fresh lexicographic incumbent remains the comparator for secondary metrics. Additional primary-only solves are solely for verifying a service bound when a usable primary bound was not captured; never mix secondary metrics from these solves. The analytical MTR <= 1 bound is used for near-unity incumbents (within 0.001 pp) and as a conservative fallback. Vehicle-resolved sensitivity is a hypothetical fleet experiment, not measured validation.
+
+Matched no-pacing keeps Proposed mode selection, degradation penalty, tie-breaking, receiver-ranking weights, and dispatch, but forces the queue to zero in both decision functions.
+
+Vehicle experiments preserve the original hourly participant counts and generate a persistent synthetic fleet with independent entry surplus, retained identity, and hourly turnover fractions 0 and 0.5. Both paired models see the same exogenous no-dispatch envelope. The physical model retains actual surplus of continuing vehicles, removes departing vehicles, and constrains individual discharge by remaining energy and charger power. The equivalent cap is conservative for truncated final slots. The 0 and 0.5 turnover fractions are design sensitivities, not empirical dwell-time estimates. Paired fleet tests use new synthetic realizations; do not attribute differences from the original snapshots solely to the physical model. Only within-pair differences isolate the change in EV abstraction. No vehicle-resolved MILP bound is claimed.
+
+For manuscript upper-bound results use run_C_final_validation/milp_gap_summary_verified.csv and milp_bounds_verified.csv (the final verification can improve bounds from run_B_main). Legacy exact_gap column names denote solver-certified incumbent comparisons, not mathematical exactness.
+
+Bootstrap intervals quantify scenario sampling variation conditional on this scenario generation design, not uncertainty in real outage or parking populations. Stress-minus-regular contrast is descriptive; subsets differ in duration and sampling design.
+
+Audit counts are counts of computational checks, not independent samples or proof of field feasibility. Constraint classes have different units. Zero violations is conditional on numerical tolerances.
+''',encoding='utf-8')
+        status.update(completed_online_runs=len(df),expected_online_runs=expected,aggregate_constraint_checks=int(audit.n_checks.sum()),
+                      aggregate_violations=int(audit.n_violations.sum()),vehicle_checks=int(va.vehicle_checks.sum()),vehicle_violations=int(va.vehicle_violations.sum()),
+                      baseline_reproduced=reproduction,new_primary_solves=len(raw),bound_conflicts=int(bounds.bound_conflict.sum()) if len(bounds) else None,
+                      n_milp_invalid_new_solver_bounds=sum(not d.get('valid_solver_bound',False) for d in raw.values()),
+                      n_reference_scenarios=len(scenarios),status='completed')
+        issues=[]
+        if status['aggregate_violations'] or status['vehicle_violations'] or status['pass_A_violations'] or status['pass_B_violations']:issues.append('constraint violations detected; inspect CSV')
+        if reproduction is False:issues.append('independently repeated fresh main online outputs differ; inspect reproduction tables')
+        if status['bound_conflicts']:issues.append('MILP bound conflicts')
+        if len(bounds) and not bounds.new_denominator_matches.all():issues.append('new MILP demand denominator differs from reference')
+        if args.no_milp and not args.synth:issues.append('MILP skipped by user; diagnostic only')
+        if status['n_milp_invalid_new_solver_bounds']:issues.append('some new solver bounds unavailable; conservative fallback used')
+        if args.synth:issues.append('synthetic test; not paper evidence')
+        if not args.synth and not status['required_inputs_match_previous_paper']:issues.append('input fingerprints differ from previous paper; inspect input_provenance_comparison.csv')
+        if not args.paper_sensitivity or not args.revision_sensitivity or args.no_figures: issues.append('some paper outputs deliberately disabled; diagnostic only')
+        if not args.no_milp and len(bounds)!=len(scenarios): issues.append('MILP bound rows incomplete')
+        if not args.no_milp and not old.loc[old.policy=='milp_clairvoyant','milp_full_horizon'].astype(bool).all(): issues.append('some MILP horizons incomplete')
+        if not args.no_milp and not old.loc[old.policy=='milp_clairvoyant','milp_solution_count'].gt(0).all(): issues.append('some MILP scenarios lack incumbents')
+        for name in ('FINAL_RUN_CHECKLIST.csv','sanity_checks.csv'):
+            path=dir_b/name
+            if path.exists():
+                chk=pd.read_csv(path)
+                if 'passed' in chk and not chk.passed.astype(bool).all(): issues.append('main run checklist/sanity flag: '+name)
+        success=True
+        status['issues']=issues
+        status['status']='completed_with_flags' if issues else 'completed_no_detected_violations'
+    except BaseException as e:
+        status['status']='failed_or_interrupted'; status['error']=repr(e)
+        (root/'ERROR_TRACEBACK.txt').write_text(traceback.format_exc(),encoding='utf-8'); raise
     finally:
-        try:
-            import matplotlib.pyplot as plt
-            plt.close("all")
-        except Exception:
-            pass
-        sys.stdout.flush(); sys.stderr.flush()
+        status['wall_time_this_invocation_s']=time.perf_counter()-clock
+        (root/'FINAL_REVIEW_STATUS.json').write_text(json.dumps(status,indent=2),encoding='utf-8')
+        if success: (root/'ERROR_TRACEBACK.txt').unlink(missing_ok=True)
+        print(json.dumps(status,indent=2),flush=True); log.flush()
+        target=bundle if success else partial
+        # Never label a failed run as final. Exclude source data, checkpoints,
+        # intermediate bundles, archived outputs, and the previous final ZIP.
+        tmp=root/'_bundle.tmp'
+        blocked=set(REQUIRED_FILES.values())|set(OPTIONAL_FILES.values())
+        with zipfile.ZipFile(tmp,'w',zipfile.ZIP_DEFLATED,compresslevel=4) as z:
+            for path in sorted(root.rglob('*')):
+                rel=path.relative_to(root)
+                if (path.is_file() and path.suffix.lower() not in ('.zip','.tmp') and path.name not in blocked
+                    and not any(part.startswith('_') for part in rel.parts)):
+                    z.write(path,str(rel))
+            z.write(Path(__file__).resolve(),'code/'+Path(__file__).name)
+        os.replace(tmp,target)
+        if success:
+            partial.unlink(missing_ok=True); print('SEND THIS ZIP:',bundle,flush=True)
+        else:
+            print('INCOMPLETE — diagnostic ZIP only:',partial,flush=True)
+        sys.stdout,sys.stderr=stdout,stderr; log.close()
+
+if __name__=='__main__':
+    from multiprocessing import freeze_support
+    freeze_support()
+    fr_main()

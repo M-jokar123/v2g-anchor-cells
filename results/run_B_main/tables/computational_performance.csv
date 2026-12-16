@@ -1,3 +1,0 @@
-method,role,n_scenarios,runtime_basis,median_end_to_end_s,p95_end_to_end_s,median_solver_s,p95_solver_s,median_decision_ms_per_interval,p95_decision_ms_per_interval,control_interval_s,p95_decision_fraction_of_interval,certified_fraction,time_limit_fraction,nonoptimal_fraction
-Proposed,Causal online controller,400,End-to-end policy execution,0.27227570000104606,2.0395227949953543,,,58.88811666616176,231.4808549977896,900.0,0.00025720094999754403,,,
-Offline MILP benchmark,Offline full-information benchmark,400,Gurobi solve and end-to-end scenario execution,0.06512289999591303,303.4418722850049,0.031000137329101562,300.41214994192126,,,900.0,,0.815,0.185,0.185

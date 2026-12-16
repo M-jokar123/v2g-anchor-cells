@@ -1,5 +1,5 @@
 {
-  "version": "v2gran-4.4.0-revision1",
+  "version": "v2gran-4.6.0-full-from-scratch",
   "technical_package_complete": true,
   "blocking_failures": [],
   "scientific_sanity_all_passed": true,
@@ -20,5 +20,5 @@
     "controller_ablation"
   ],
   "n_main_scenarios": 400,
-  "generated_utc": "2026-12-12T13:46:43.455670+00:00"
+  "generated_utc": "2026-12-15T17:17:25.329253+00:00"
 }
